@@ -1,0 +1,784 @@
+import { ElIcon as xe, ElOption as ye, ElSelect as Ce, ElButton as ke, ElHeader as Ve, ElCollapseItem as ze, ElCollapse as Te, ElScrollbar as Ee, ElTooltip as Pe, ElFormItem as qe, ElSlider as Ie, ElColorPicker as Ne, ElSwitch as Se, ElRadio as Me, ElRadioGroup as $e, ElForm as De, ElCard as je, ElDialog as Be } from "element-plus/es";
+import { a as Ue } from "./index.vue_vue_type_style_index_0_lang-ec4b5118.js";
+import { _ as Ae } from "./edit-draw-af039856.js";
+import { _ as Fe } from "./edit-friendspay-message-35a59848.js";
+import { _ as Le } from "./edit-friendspay-money-fdcf99dc.js";
+import { _ as Re } from "./edit-headimg-6e7f860b.js";
+import { _ as Oe } from "./edit-image-025e7d2d.js";
+import { _ as He } from "./edit-nickname-19a83392.js";
+import { _ as Ge } from "./edit-page-2827cfd8.js";
+import { _ as We } from "./edit-qrcode-3e66a837.js";
+import { _ as Ze } from "./edit-text-d551f1f8.js";
+import { _ as Je } from "./preview-draw-25b2d4c7.js";
+import { _ as Xe } from "./preview-friendspay-message-5e2f7ad6.js";
+import { _ as Ye } from "./preview-friendspay-money-9e6ccffd.js";
+import { _ as Qe } from "./preview-headimg-9c42680f.js";
+import { _ as Ke } from "./preview-image-fb920e6d.js";
+import { _ as eo } from "./preview-nickname-a5356f2e.js";
+import { _ as oo } from "./preview-qrcode-51f52ac1.js";
+import { _ as to } from "./preview-text-5c0783c2.js";
+import { _ as so } from "./edit-discount-desc-27925dea.js";
+import { _ as no } from "./edit-goods-image-483b970f.js";
+import { _ as io } from "./edit-goods-name-8aae819a.js";
+import { _ as ro } from "./edit-group-open-num-97d6683d.js";
+import { _ as lo } from "./edit-group-success-num-1c7c7bbf.js";
+import { _ as ao } from "./edit-min-price-6e1fa572.js";
+import { _ as _o } from "./edit-original-desc-36cf7e66.js";
+import { _ as po } from "./edit-original-price-39962804.js";
+import { _ as co } from "./edit-price-d57428ea.js";
+import { _ as mo } from "./preview-discount-desc-8baa04a7.js";
+import { _ as uo } from "./preview-goods-image-2ac0fbd0.js";
+import { _ as vo } from "./preview-goods-name-797d9a0e.js";
+import { _ as go } from "./preview-group-open-num-0b25de08.js";
+import { _ as fo } from "./preview-group-success-num-7dd5882c.js";
+import { _ as wo } from "./preview-min-price-12133b05.js";
+import { _ as bo } from "./preview-original-desc-296614d3.js";
+import { _ as ho } from "./preview-original-price-69db3d60.js";
+import { _ as xo } from "./preview-price-1e1e1bbe.js";
+import { _ as yo } from "./edit-goods-image-dc9c035a.js";
+import { _ as Co } from "./edit-goods-market-price-f49e94f4.js";
+import { _ as ko } from "./edit-goods-name-6abe2596.js";
+import { _ as Vo } from "./edit-goods-price-938ce1b0.js";
+import { _ as zo } from "./preview-goods-image-fd40d9ed.js";
+import { _ as To } from "./preview-goods-market-price-31eb8603.js";
+import { _ as Eo } from "./preview-goods-name-662e99ee.js";
+import { _ as Po } from "./preview-goods-price-b82e8057.js";
+import { _ as qo } from "./edit-o2o-goods-image-0794d2a3.js";
+import { _ as Io } from "./edit-o2o-goods-name-0dc54288.js";
+import { _ as No } from "./edit-o2o-goods-price-91cdf841.js";
+import { _ as So } from "./preview-o2o-goods-image-59fedece.js";
+import { _ as Mo } from "./preview-o2o-goods-name-41c51950.js";
+import { _ as $o } from "./preview-o2o-goods-price-1248a64d.js";
+import { _ as Do } from "./edit-goods-image-8a013d58.js";
+import { _ as jo } from "./edit-goods-name-a2e0cb8a.js";
+import { _ as Bo } from "./edit-group-open-num-03d0d655.js";
+import { _ as Uo } from "./edit-group-success-num-427fc215.js";
+import { _ as Ao } from "./edit-price-29975e91.js";
+import { _ as Fo } from "./preview-goods-image-33b00fb2.js";
+import { _ as Lo } from "./preview-goods-name-c6f65de4.js";
+import { _ as Ro } from "./preview-group-open-num-13a7edfe.js";
+import { _ as Oo } from "./preview-group-success-num-422dce6e.js";
+import { _ as Ho } from "./preview-price-7c362313.js";
+import { _ as Go } from "./edit-active-time-40e0a1ca.js";
+import { _ as Wo } from "./edit-goods-image-850da8d7.js";
+import { _ as Zo } from "./edit-goods-name-5fcd6206.js";
+import { _ as Jo } from "./edit-seckill-market-price-c3355b56.js";
+import { _ as Xo } from "./edit-seckill-price-fa4e28b5.js";
+import { _ as Yo } from "./preview-active-time-c25b9be5.js";
+import { _ as Qo } from "./preview-goods-image-cf1ec1d3.js";
+import { _ as Ko } from "./preview-goods-name-3bb4efb7.js";
+import { _ as et } from "./preview-seckill-market-price-b11f6d8a.js";
+import { _ as ot } from "./preview-seckill-price-e32ef6bc.js";
+import { _ as tt } from "./edit-goods-image-52c7e3c0.js";
+import { _ as st } from "./edit-goods-market-price-793502f8.js";
+import { _ as nt } from "./edit-goods-name-57324390.js";
+import { _ as it } from "./edit-goods-price-afe6affa.js";
+import { _ as rt } from "./preview-goods-image-38fa51d5.js";
+import { _ as lt } from "./preview-goods-market-price-117c6596.js";
+import { _ as at } from "./preview-goods-name-a3b8cfce.js";
+import { _ as _t } from "./preview-goods-price-3ebd71c2.js";
+import { _ as pt } from "./edit-giftcard-blessing-ce907b3e.js";
+import { _ as ct } from "./edit-giftcard-image-d8e5c0e9.js";
+import { _ as dt } from "./edit-giftcard-name-62fa17c7.js";
+import { _ as mt } from "./edit-giftcard-validity-3966649f.js";
+import { _ as ut } from "./preview-giftcard-blessing-2534d2fc.js";
+import { _ as vt } from "./preview-giftcard-image-98fcfbc7.js";
+import { _ as gt } from "./preview-giftcard-name-4abddb8e.js";
+import { _ as ft } from "./preview-giftcard-validity-b46a1984.js";
+import { _ as wt } from "./edit-tourism-goods-image-ab4ad4f7.js";
+import { _ as bt } from "./edit-tourism-goods-name-1563253a.js";
+import { _ as ht } from "./edit-tourism-goods-price-d2a3ce5d.js";
+import { _ as xt } from "./preview-tourism-goods-image-fd50b927.js";
+import { _ as yt } from "./preview-tourism-goods-name-c552e39f.js";
+import { _ as Ct } from "./preview-tourism-goods-price-eb6ce142.js";
+import { defineComponent as kt, inject as Vt, ref as f, reactive as ee, watch as zt, openBlock as p, createElementBlock as m, createVNode as n, withCtx as l, createElementVNode as i, unref as o, toDisplayString as v, Fragment as x, renderList as z, createBlock as y, createTextVNode as j, createCommentVNode as k, normalizeStyle as oe, normalizeClass as N, withModifiers as S, resolveDynamicComponent as te, toRaw as se, pushScopeId as Tt, popScopeId as Et } from "vue";
+import { t as r } from "/admin/assets/shared/admin-lang.js";
+import { ArrowLeft as Pt } from "@element-plus/icons-vue";
+import { img as qt } from "/admin/assets/shared/core-shared.js";
+import { useRoute as It, useRouter as Nt } from "vue-router";
+import { ElMessageBox as ne } from "element-plus";
+import { u as St } from "./poster-bd89b7b5.js";
+import { initPoster as Mt, getPosterTemplate as $t, editPoster as Dt, addPoster as jt, getPreviewPoster as Bt } from "/admin/assets/shared/core-shared.js";
+import { c as Ut } from "./cloneDeep-92b84570.js";
+import { _ as At } from "./_plugin-vue_export-helper-dad06003.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "./index-8a4c6e7c.js";
+import "/admin/assets/shared/core-shared.js";
+import "./goods_default-6afe236a.js";
+import "./goods_default-ef0d9456.js";
+import "./goods_default-73d50e43.js";
+import "./goods_default-6c5f5e3e.js";
+import "./goods_default-cb4e5cb4.js";
+import "./goods_default-530cd6e0.js";
+import "pinia";
+const ie = (M) => (Tt("data-v-ccf498ef"), M = M(), Et(), M), Ft = { class: "main-container flex-1" }, Lt = { class: "pl-[5px] text-[14px]" }, Rt = { class: "text-white ml-[10px] mr-[20px] flex items-center" }, Ot = /* @__PURE__ */ ie(() => /* @__PURE__ */ i("span", { class: "mr-[5px] text-[rgba(255,255,255,.5)]" }, "｜", -1)), Ht = { class: "mr-[5px] text-[14px]" }, Gt = { class: "flex items-center" }, Wt = { class: "text-white mr-[10px] text-base" }, Zt = { class: "w-[180px]" }, Jt = /* @__PURE__ */ ie(() => /* @__PURE__ */ i("div", { class: "flex-1" }, null, -1)), Xt = { class: "full-container flex flex-row flex-1 bg-page" }, Yt = { class: "component-list w-[290px]" }, Qt = { class: "flex flex-row flex-wrap" }, Kt = ["title", "onClick"], es = { class: "block text-[12px] truncate" }, os = { class: "preview-wrap flex-1 relative mt-[20px]" }, ts = { class: "diy-view-wrap w-[360px] shadow-lg mx-auto" }, ss = { class: "content-wrap" }, ns = { class: "title-wrap text-center text-[14px]" }, is = { class: "preview-block relative max-h-[640px]" }, rs = { class: "quick-action absolute text-center -right-[70px] top-[20px] w-[42px] rounded shadow-md" }, ls = ["id", "onMousedown", "onClick"], as = ["onMousedown"], _s = ["onMousedown"], ps = ["onMousedown"], cs = ["onMousedown"], ds = { class: "edit-attribute-wrap w-[400px]" }, ms = { class: "card-header flex justify-between items-center" }, us = { class: "title flex-1" }, vs = { class: "edit-component-wrap" }, gs = { class: "edit-attr-item-wrap" }, fs = { class: "mb-[10px]" }, ws = { class: "flex items-center" }, bs = ["onClick"], hs = ["title"], xs = { class: "text-sm mt-[10px] leading-[1.4] text-gray-400" }, ys = { class: "flex items-center" }, Cs = ["onClick"], ks = ["title"], Vs = { key: 0 }, zs = ["src"], Ts = /* @__PURE__ */ kt({
+  __name: "edit",
+  setup(M) {
+    Vt("setLayout")("decorate");
+    const e = St(), u = It(), re = Nt();
+    u && u.query && (u.query.id = u.query.id || 0, u.query.type = u.query.type || "", u.query.name = u.query.name || "", u.query.back = u.query.back || "/site/poster/list");
+    const $ = u.query.back, T = f(""), O = f(""), E = f([]), H = ee([]);
+    f("");
+    const G = f(H), le = (a) => {
+    }, ae = (a) => {
+      let t = {
+        transform: "",
+        zIndex: "",
+        top: "",
+        left: "",
+        right: "",
+        bottom: ""
+      };
+      switch (t.transform = `rotate(${a.angle}deg)`, t.zIndex = `${a.zIndex}`, a.y) {
+        case "top":
+          t.top = 0;
+          break;
+        case "center":
+          t.top = "50%", t.transform = t.transform + " translateY(-50%)";
+          break;
+        case "bottom":
+          t.bottom = 0;
+          break;
+        default:
+          t.top = a.y + "px";
+      }
+      switch (a.x) {
+        case "left":
+          t.left = 0;
+          break;
+        case "center":
+          t.left = "50%", t.transform = t.transform + " translateX(-50%)";
+          break;
+        case "right":
+          t.right = 0;
+          break;
+        default:
+          t.left = a.x + "px";
+      }
+      return t;
+    }, W = f([
+      {
+        name: "左",
+        src: "iconzuoduiqi1",
+        className: "left"
+      },
+      {
+        name: "中",
+        src: "iconshuipingjuzhong1",
+        className: "center"
+      },
+      {
+        name: "右",
+        src: "iconyouduiqi1",
+        className: "right"
+      }
+    ]), Z = f([
+      {
+        name: "上",
+        src: "icondingduiqi1",
+        className: "top"
+      },
+      {
+        name: "中",
+        src: "iconchuizhijuzhong1",
+        className: "center"
+      },
+      {
+        name: "下",
+        src: "icondiduiqi1",
+        className: "bottom"
+      }
+    ]), J = (a, t) => {
+      e.editComponent[a] = t.className;
+    }, _e = f(!0), pe = () => {
+      _e.value ? (location.href = `${location.origin}${$}`, re.push($)) : ne.confirm(
+        r("leavePageTitleTips"),
+        r("leavePageContentTips"),
+        {
+          confirmButtonText: r("confirm"),
+          cancelButtonText: r("cancel"),
+          type: "warning",
+          autofocus: !1
+        }
+      ).then(() => {
+        location.href = `${location.origin}${$}`;
+      }).catch(() => {
+      });
+    }, X = /* @__PURE__ */ Object.assign({ "./components/edit-draw.vue": Ae, "./components/edit-friendspay-message.vue": Fe, "./components/edit-friendspay-money.vue": Le, "./components/edit-headimg.vue": Re, "./components/edit-image.vue": Oe, "./components/edit-nickname.vue": He, "./components/edit-page.vue": Ge, "./components/edit-qrcode.vue": We, "./components/edit-text.vue": Ze, "./components/preview-draw.vue": Je, "./components/preview-friendspay-message.vue": Xe, "./components/preview-friendspay-money.vue": Ye, "./components/preview-headimg.vue": Qe, "./components/preview-image.vue": Ke, "./components/preview-nickname.vue": eo, "./components/preview-qrcode.vue": oo, "./components/preview-text.vue": to }), Y = /* @__PURE__ */ Object.assign({ "/src/addon/friend_help/views/poster/components/edit-discount-desc.vue": so, "/src/addon/friend_help/views/poster/components/edit-goods-image.vue": no, "/src/addon/friend_help/views/poster/components/edit-goods-name.vue": io, "/src/addon/friend_help/views/poster/components/edit-group-open-num.vue": ro, "/src/addon/friend_help/views/poster/components/edit-group-success-num.vue": lo, "/src/addon/friend_help/views/poster/components/edit-min-price.vue": ao, "/src/addon/friend_help/views/poster/components/edit-original-desc.vue": _o, "/src/addon/friend_help/views/poster/components/edit-original-price.vue": po, "/src/addon/friend_help/views/poster/components/edit-price.vue": co, "/src/addon/friend_help/views/poster/components/preview-discount-desc.vue": mo, "/src/addon/friend_help/views/poster/components/preview-goods-image.vue": uo, "/src/addon/friend_help/views/poster/components/preview-goods-name.vue": vo, "/src/addon/friend_help/views/poster/components/preview-group-open-num.vue": go, "/src/addon/friend_help/views/poster/components/preview-group-success-num.vue": fo, "/src/addon/friend_help/views/poster/components/preview-min-price.vue": wo, "/src/addon/friend_help/views/poster/components/preview-original-desc.vue": bo, "/src/addon/friend_help/views/poster/components/preview-original-price.vue": ho, "/src/addon/friend_help/views/poster/components/preview-price.vue": xo, "/src/addon/home_service/views/poster/components/edit-goods-image.vue": yo, "/src/addon/home_service/views/poster/components/edit-goods-market-price.vue": Co, "/src/addon/home_service/views/poster/components/edit-goods-name.vue": ko, "/src/addon/home_service/views/poster/components/edit-goods-price.vue": Vo, "/src/addon/home_service/views/poster/components/preview-goods-image.vue": zo, "/src/addon/home_service/views/poster/components/preview-goods-market-price.vue": To, "/src/addon/home_service/views/poster/components/preview-goods-name.vue": Eo, "/src/addon/home_service/views/poster/components/preview-goods-price.vue": Po, "/src/addon/o2o/views/poster/components/edit-o2o-goods-image.vue": qo, "/src/addon/o2o/views/poster/components/edit-o2o-goods-name.vue": Io, "/src/addon/o2o/views/poster/components/edit-o2o-goods-price.vue": No, "/src/addon/o2o/views/poster/components/preview-o2o-goods-image.vue": So, "/src/addon/o2o/views/poster/components/preview-o2o-goods-name.vue": Mo, "/src/addon/o2o/views/poster/components/preview-o2o-goods-price.vue": $o, "/src/addon/pintuan/views/poster/components/edit-goods-image.vue": Do, "/src/addon/pintuan/views/poster/components/edit-goods-name.vue": jo, "/src/addon/pintuan/views/poster/components/edit-group-open-num.vue": Bo, "/src/addon/pintuan/views/poster/components/edit-group-success-num.vue": Uo, "/src/addon/pintuan/views/poster/components/edit-price.vue": Ao, "/src/addon/pintuan/views/poster/components/preview-goods-image.vue": Fo, "/src/addon/pintuan/views/poster/components/preview-goods-name.vue": Lo, "/src/addon/pintuan/views/poster/components/preview-group-open-num.vue": Ro, "/src/addon/pintuan/views/poster/components/preview-group-success-num.vue": Oo, "/src/addon/pintuan/views/poster/components/preview-price.vue": Ho, "/src/addon/seckill/views/poster/components/edit-active-time.vue": Go, "/src/addon/seckill/views/poster/components/edit-goods-image.vue": Wo, "/src/addon/seckill/views/poster/components/edit-goods-name.vue": Zo, "/src/addon/seckill/views/poster/components/edit-seckill-market-price.vue": Jo, "/src/addon/seckill/views/poster/components/edit-seckill-price.vue": Xo, "/src/addon/seckill/views/poster/components/preview-active-time.vue": Yo, "/src/addon/seckill/views/poster/components/preview-goods-image.vue": Qo, "/src/addon/seckill/views/poster/components/preview-goods-name.vue": Ko, "/src/addon/seckill/views/poster/components/preview-seckill-market-price.vue": et, "/src/addon/seckill/views/poster/components/preview-seckill-price.vue": ot, "/src/addon/shop/views/poster/components/edit-goods-image.vue": tt, "/src/addon/shop/views/poster/components/edit-goods-market-price.vue": st, "/src/addon/shop/views/poster/components/edit-goods-name.vue": nt, "/src/addon/shop/views/poster/components/edit-goods-price.vue": it, "/src/addon/shop/views/poster/components/preview-goods-image.vue": rt, "/src/addon/shop/views/poster/components/preview-goods-market-price.vue": lt, "/src/addon/shop/views/poster/components/preview-goods-name.vue": at, "/src/addon/shop/views/poster/components/preview-goods-price.vue": _t, "/src/addon/shop_giftcard/views/poster/components/edit-giftcard-blessing.vue": pt, "/src/addon/shop_giftcard/views/poster/components/edit-giftcard-image.vue": ct, "/src/addon/shop_giftcard/views/poster/components/edit-giftcard-name.vue": dt, "/src/addon/shop_giftcard/views/poster/components/edit-giftcard-validity.vue": mt, "/src/addon/shop_giftcard/views/poster/components/preview-giftcard-blessing.vue": ut, "/src/addon/shop_giftcard/views/poster/components/preview-giftcard-image.vue": vt, "/src/addon/shop_giftcard/views/poster/components/preview-giftcard-name.vue": gt, "/src/addon/shop_giftcard/views/poster/components/preview-giftcard-validity.vue": ft, "/src/addon/tourism/views/poster/components/edit-tourism-goods-image.vue": wt, "/src/addon/tourism/views/poster/components/edit-tourism-goods-name.vue": bt, "/src/addon/tourism/views/poster/components/edit-tourism-goods-price.vue": ht, "/src/addon/tourism/views/poster/components/preview-tourism-goods-image.vue": xt, "/src/addon/tourism/views/poster/components/preview-tourism-goods-name.vue": yt, "/src/addon/tourism/views/poster/components/preview-tourism-goods-price.vue": Ct });
+    Y && Object.assign(X, Y);
+    const B = {};
+    for (const [a, t] of Object.entries(X)) {
+      const _ = a.split("/").pop().split(".")[0];
+      B[_] = t.default;
+    }
+    const V = ee([]), ce = () => {
+      $t({
+        addon: e.addon,
+        type: e.type
+      }).then((a) => {
+        a.data && (V.splice(0, V.length, ...a.data), e.id && (T.value = V.findIndex((t) => t.type == e.type)));
+      });
+    };
+    zt(
+      () => T.value,
+      (a, t) => {
+        O.value = t;
+      }
+    );
+    const de = (a) => {
+      if (e.value.length)
+        ne.confirm(r("changeTemplatePosterTips"), r("warning"), {
+          confirmButtonText: r("confirm"),
+          cancelButtonText: r("cancel"),
+          type: "warning"
+        }).then(() => {
+          if (e.changeCurrentIndex(-99), a !== "") {
+            let t = V[a].data;
+            e.global = t.global, t.value.length && (e.value = t.value);
+          } else
+            e.init();
+        }).catch(() => {
+          T.value = O.value;
+        });
+      else if (a !== "") {
+        let t = V[a].data;
+        e.global = t.global, t.value.length && (e.value = t.value);
+      } else
+        e.init();
+    };
+    Mt({
+      id: u.query.id,
+      type: u.query.type,
+      name: u.query.name
+    }).then(async (a) => {
+      const t = a.data;
+      if (e.init(), e.id = t.id, e.name = t.name, e.channel = t.channel, e.status = t.status, e.isDefault = t.is_default, e.addon = t.addon, e.type = t.type, e.typeName = t.poster_type.name, t.value) {
+        const g = t.value;
+        e.global = g.global, g.value.length && (e.value = g.value);
+      }
+      E.value = t.component;
+      for (const g in E.value) {
+        H.push(g);
+        for (const _ in E.value[g].list) {
+          const w = Ut(E.value[g].list[_]);
+          w.id = e.generateRandom(), w.componentName = _, w.componentTitle = w.title, delete w.title, delete w.icon, e.components.push(w);
+        }
+      }
+      ce();
+    });
+    const C = f(!1), me = (a) => {
+      if (!e.verify() || C.value)
+        return;
+      C.value = !0, e.value.forEach((_, w, D) => {
+        const P = document.getElementById(_.id);
+        if (P && (_.width = P.offsetWidth, _.height = P.offsetHeight, _.type == "draw")) {
+          let h = [_.x * 1, _.y * 1], F = [(_.x + _.width) * 1, _.y * 1], L = [(_.x + _.width) * 1, (_.y + _.height) * 1], q = [_.x * 1, (_.y + _.height) * 1];
+          _.points = [h, F, L, q];
+        }
+        delete _.verify;
+      });
+      let t = {
+        id: e.id,
+        name: e.name,
+        type: e.type,
+        status: e.status,
+        is_default: e.isDefault,
+        channel: e.channel,
+        addon: e.addon,
+        value: JSON.stringify({
+          global: se(e.global),
+          value: se(e.value)
+        })
+      };
+      (e.id ? Dt : jt)(t).then((_) => {
+        _.code == 1 && (e.id ? C.value = !1 : location.href = `${location.origin}${$}`, a && a(_.data.id));
+      }).catch(() => {
+        C.value = !1;
+      }).finally(() => {
+      });
+    }, U = f(!1), A = f(""), ue = () => {
+      C.value || (C.value = !0, Bt({
+        id: e.id,
+        type: e.type
+      }).then((a) => {
+        a.data && (A.value = a.data, U.value = !0), C.value = !1;
+      }));
+    };
+    return (a, t) => {
+      const g = xe, _ = ye, w = Ce, D = ke, P = Ve, h = Ue, F = ze, L = Te, q = Ee, I = Pe, b = qe, R = Ie, Q = Ne, ve = Se, ge = Me, fe = $e, we = De, be = je, he = Be;
+      return p(), m("div", Ft, [
+        n(P, { class: "flex items-center h-[60px] bg-primary px-[20px]" }, {
+          default: l(() => [
+            i("div", {
+              class: "text-white cursor-pointer flex items-center",
+              onClick: pe
+            }, [
+              n(g, { size: "14" }, {
+                default: l(() => [
+                  n(o(Pt))
+                ]),
+                _: 1
+              }),
+              i("span", Lt, v(o(r)("back")), 1)
+            ]),
+            i("div", Rt, [
+              Ot,
+              i("span", Ht, v(o(r)("decorating")) + "：" + v(o(e).typeName), 1)
+            ]),
+            i("div", Gt, [
+              i("span", Wt, v(o(r)("templatePosterPlaceholder")), 1),
+              i("div", Zt, [
+                n(w, {
+                  size: "small",
+                  modelValue: T.value,
+                  "onUpdate:modelValue": t[0] || (t[0] = (s) => T.value = s),
+                  placeholder: o(r)("templatePosterPlaceholder"),
+                  onChange: de
+                }, {
+                  default: l(() => [
+                    n(_, {
+                      label: o(r)("templatePosterEmpty"),
+                      value: ""
+                    }, null, 8, ["label"]),
+                    (p(!0), m(x, null, z(V, (s, d) => (p(), y(_, {
+                      label: s.name,
+                      value: d,
+                      key: d
+                    }, null, 8, ["label", "value"]))), 128))
+                  ]),
+                  _: 1
+                }, 8, ["modelValue", "placeholder"])
+              ])
+            ]),
+            Jt,
+            o(e).id ? (p(), y(D, {
+              key: 0,
+              onClick: t[1] || (t[1] = (s) => ue())
+            }, {
+              default: l(() => [
+                j(v(o(r)("preview")), 1)
+              ]),
+              _: 1
+            })) : k("", !0),
+            n(D, {
+              onClick: t[2] || (t[2] = (s) => me())
+            }, {
+              default: l(() => [
+                j(v(o(r)("save")), 1)
+              ]),
+              _: 1
+            })
+          ]),
+          _: 1
+        }),
+        i("div", Xt, [
+          i("div", Yt, [
+            n(q, { class: "px-[10px]" }, {
+              default: l(() => [
+                n(L, {
+                  modelValue: G.value,
+                  "onUpdate:modelValue": t[3] || (t[3] = (s) => G.value = s),
+                  onChange: le
+                }, {
+                  default: l(() => [
+                    (p(!0), m(x, null, z(E.value, (s, d) => (p(), y(F, {
+                      key: d,
+                      title: s.title,
+                      name: d
+                    }, {
+                      default: l(() => [
+                        i("ul", Qt, [
+                          (p(!0), m(x, null, z(s.list, (c, K) => (p(), m("li", {
+                            key: K,
+                            class: "w-2/6 text-center cursor-pointer h-[65px]",
+                            title: c.title,
+                            onClick: (Ps) => o(e).addComponent(K, c)
+                          }, [
+                            c.icon ? (p(), y(h, {
+                              key: 0,
+                              name: c.icon,
+                              size: "20px",
+                              class: "inline-block mt-[3px]"
+                            }, null, 8, ["name"])) : (p(), y(h, {
+                              key: 1,
+                              name: "iconfont iconkaifazujian",
+                              size: "20px",
+                              class: "inline-block mt-[3px]"
+                            })),
+                            i("span", es, v(c.title), 1)
+                          ], 8, Kt))), 128))
+                        ])
+                      ]),
+                      _: 2
+                    }, 1032, ["title", "name"]))), 128))
+                  ]),
+                  _: 1
+                }, 8, ["modelValue"])
+              ]),
+              _: 1
+            })
+          ]),
+          i("div", os, [
+            n(q, null, {
+              default: l(() => [
+                n(D, {
+                  class: "page-btn absolute right-[20px]",
+                  onClick: t[4] || (t[4] = (s) => o(e).changeCurrentIndex(-99))
+                }, {
+                  default: l(() => [
+                    j(v(o(r)("posterSet")), 1)
+                  ]),
+                  _: 1
+                }),
+                i("div", ts, [
+                  i("div", {
+                    class: "preview-head bg-no-repeat bg-center bg-cover cursor-pointer h-[64px]",
+                    onClick: t[5] || (t[5] = (s) => o(e).changeCurrentIndex(-99))
+                  }, [
+                    i("div", ss, [
+                      i("div", ns, v(o(e).name), 1)
+                    ])
+                  ]),
+                  i("div", is, [
+                    i("ul", rs, [
+                      n(I, {
+                        effect: "light",
+                        content: o(r)("moveUpComponentZIndex"),
+                        placement: "right"
+                      }, {
+                        default: l(() => [
+                          n(h, {
+                            name: "iconfont iconjiantoushang",
+                            size: "20px",
+                            class: "block cursor-pointer leading-[40px]",
+                            onClick: o(e).moveUpComponent
+                          }, null, 8, ["onClick"])
+                        ]),
+                        _: 1
+                      }, 8, ["content"]),
+                      n(I, {
+                        effect: "light",
+                        content: o(r)("moveDownComponentZIndex"),
+                        placement: "right"
+                      }, {
+                        default: l(() => [
+                          n(h, {
+                            name: "iconfont iconjiantouxia",
+                            size: "20px",
+                            class: "block cursor-pointer leading-[40px]",
+                            onClick: o(e).moveDownComponent
+                          }, null, 8, ["onClick"])
+                        ]),
+                        _: 1
+                      }, 8, ["content"]),
+                      n(I, {
+                        effect: "light",
+                        content: o(r)("copyComponent"),
+                        placement: "right"
+                      }, {
+                        default: l(() => [
+                          n(h, {
+                            name: "iconfont iconcopy-line",
+                            size: "20px",
+                            class: "block cursor-pointer leading-[40px]",
+                            onClick: o(e).copyComponent
+                          }, null, 8, ["onClick"])
+                        ]),
+                        _: 1
+                      }, 8, ["content"]),
+                      n(I, {
+                        effect: "light",
+                        content: o(r)("delComponent"),
+                        placement: "right"
+                      }, {
+                        default: l(() => [
+                          n(h, {
+                            name: "iconfont icondelete-line",
+                            size: "20px",
+                            class: "block cursor-pointer leading-[40px]",
+                            onClick: o(e).delComponent
+                          }, null, 8, ["onClick"])
+                        ]),
+                        _: 1
+                      }, 8, ["content"]),
+                      n(I, {
+                        effect: "light",
+                        content: o(r)("resetComponent"),
+                        placement: "right"
+                      }, {
+                        default: l(() => [
+                          n(h, {
+                            name: "iconfont iconloader-line",
+                            size: "20px",
+                            class: "block cursor-pointer leading-[40px]",
+                            onClick: o(e).resetComponent
+                          }, null, 8, ["onClick"])
+                        ]),
+                        _: 1
+                      }, 8, ["content"])
+                    ]),
+                    i("div", {
+                      class: "preview-iframe",
+                      style: oe(o(e).getGlobalStyle()),
+                      onClick: t[6] || (t[6] = (s) => o(e).changeCurrentIndex(-99))
+                    }, [
+                      (p(!0), m(x, null, z(o(e).value, (s, d) => (p(), m("div", {
+                        class: N(["item-wrap area-box select-none max-w-[720px] cursor-move", { selected: o(e).currentIndex == d }]),
+                        id: s.id,
+                        key: s.id,
+                        style: oe(ae(s)),
+                        onMousedown: (c) => o(e).mouseDown(c, s.id, d),
+                        onClick: S((c) => o(e).changeCurrentIndex(d, s), ["stop"])
+                      }, [
+                        (p(), y(te(B["preview-" + s.path]), { value: s }, null, 8, ["value"])),
+                        i("span", {
+                          class: "box1",
+                          onMousedown: S((c) => o(e).resizeMouseDown(c, s, d), ["stop"])
+                        }, null, 40, as),
+                        i("span", {
+                          class: "box2",
+                          onMousedown: S((c) => o(e).resizeMouseDown(c, s, d), ["stop"])
+                        }, null, 40, _s),
+                        i("span", {
+                          class: "box3",
+                          onMousedown: S((c) => o(e).resizeMouseDown(c, s, d), ["stop"])
+                        }, null, 40, ps),
+                        i("span", {
+                          class: "box4",
+                          onMousedown: S((c) => o(e).resizeMouseDown(c, s, d), ["stop"])
+                        }, null, 40, cs)
+                      ], 46, ls))), 128))
+                    ], 4)
+                  ])
+                ])
+              ]),
+              _: 1
+            })
+          ]),
+          i("div", ds, [
+            n(q, null, {
+              default: l(() => [
+                n(be, {
+                  class: "box-card",
+                  shadow: "never"
+                }, {
+                  header: l(() => {
+                    var s;
+                    return [
+                      i("div", ms, [
+                        i("span", us, v(o(e).currentIndex == -99 ? o(r)("posterSet") : (s = o(e).editComponent) == null ? void 0 : s.componentTitle), 1)
+                      ])
+                    ];
+                  }),
+                  default: l(() => [
+                    i("div", vs, [
+                      o(e).currentComponent ? (p(), y(te(B[o(e).currentComponent]), {
+                        key: 0,
+                        value: o(e).value[o(e).currentIndex]
+                      }, {
+                        common: l(() => [
+                          i("div", gs, [
+                            i("h3", fs, v(o(r)("componentStyleTitle")), 1),
+                            n(we, {
+                              "label-width": "100px",
+                              class: "px-[10px]"
+                            }, {
+                              default: l(() => [
+                                n(b, {
+                                  label: o(r)("zIndex")
+                                }, {
+                                  default: l(() => [
+                                    i("span", null, v(o(e).editComponent.zIndex), 1)
+                                  ]),
+                                  _: 1
+                                }, 8, ["label"]),
+                                o(e).editComponent.type == "text" ? (p(), m(x, { key: 0 }, [
+                                  n(b, {
+                                    label: o(r)("textFontSize")
+                                  }, {
+                                    default: l(() => [
+                                      n(R, {
+                                        modelValue: o(e).editComponent.fontSize,
+                                        "onUpdate:modelValue": t[7] || (t[7] = (s) => o(e).editComponent.fontSize = s),
+                                        "show-input": "",
+                                        size: "small",
+                                        class: "ml-[10px]",
+                                        min: 14,
+                                        max: 100
+                                      }, null, 8, ["modelValue"])
+                                    ]),
+                                    _: 1
+                                  }, 8, ["label"]),
+                                  n(b, {
+                                    label: o(r)("textColor")
+                                  }, {
+                                    default: l(() => [
+                                      n(Q, {
+                                        modelValue: o(e).editComponent.fontColor,
+                                        "onUpdate:modelValue": t[8] || (t[8] = (s) => o(e).editComponent.fontColor = s)
+                                      }, null, 8, ["modelValue"])
+                                    ]),
+                                    _: 1
+                                  }, 8, ["label"]),
+                                  n(b, {
+                                    label: o(r)("weight")
+                                  }, {
+                                    default: l(() => [
+                                      n(ve, {
+                                        modelValue: o(e).editComponent.weight,
+                                        "onUpdate:modelValue": t[9] || (t[9] = (s) => o(e).editComponent.weight = s)
+                                      }, null, 8, ["modelValue"])
+                                    ]),
+                                    _: 1
+                                  }, 8, ["label"]),
+                                  n(b, {
+                                    label: o(r)("lineHeight")
+                                  }, {
+                                    default: l(() => [
+                                      n(R, {
+                                        modelValue: o(e).editComponent.lineHeight,
+                                        "onUpdate:modelValue": t[10] || (t[10] = (s) => o(e).editComponent.lineHeight = s),
+                                        "show-input": "",
+                                        size: "small",
+                                        class: "ml-[10px]",
+                                        min: 0,
+                                        max: 50
+                                      }, null, 8, ["modelValue"])
+                                    ]),
+                                    _: 1
+                                  }, 8, ["label"])
+                                ], 64)) : k("", !0),
+                                o(e).editComponent.type == "image" ? (p(), y(b, {
+                                  key: 1,
+                                  label: o(r)("width")
+                                }, {
+                                  default: l(() => [
+                                    n(R, {
+                                      modelValue: o(e).editComponent.width,
+                                      "onUpdate:modelValue": t[11] || (t[11] = (s) => o(e).editComponent.width = s),
+                                      "show-input": "",
+                                      size: "small",
+                                      class: "ml-[10px]",
+                                      min: 30,
+                                      max: o(e).getMaxWidth()
+                                    }, null, 8, ["modelValue", "max"])
+                                  ]),
+                                  _: 1
+                                }, 8, ["label"])) : k("", !0),
+                                o(e).editComponent.type == "draw" ? (p(), m(x, { key: 2 }, [
+                                  n(b, {
+                                    label: o(r)("drawType")
+                                  }, {
+                                    default: l(() => [
+                                      n(fe, {
+                                        modelValue: o(e).editComponent.drawType,
+                                        "onUpdate:modelValue": t[12] || (t[12] = (s) => o(e).editComponent.drawType = s)
+                                      }, {
+                                        default: l(() => [
+                                          n(ge, { label: "Polygon" }, {
+                                            default: l(() => [
+                                              j(v(o(r)("polygon")), 1)
+                                            ]),
+                                            _: 1
+                                          })
+                                        ]),
+                                        _: 1
+                                      }, 8, ["modelValue"])
+                                    ]),
+                                    _: 1
+                                  }, 8, ["label"]),
+                                  n(b, {
+                                    label: o(r)("bgColor")
+                                  }, {
+                                    default: l(() => [
+                                      n(Q, {
+                                        modelValue: o(e).editComponent.bgColor,
+                                        "onUpdate:modelValue": t[13] || (t[13] = (s) => o(e).editComponent.bgColor = s)
+                                      }, null, 8, ["modelValue"])
+                                    ]),
+                                    _: 1
+                                  }, 8, ["label"])
+                                ], 64)) : k("", !0),
+                                o(e).editComponent.type != "draw" && o(e).editComponent.type != "image" && o(e).editComponent.type != "qrcode" ? (p(), m(x, { key: 3 }, [
+                                  n(b, {
+                                    label: o(r)("horizontalAlignment")
+                                  }, {
+                                    default: l(() => [
+                                      i("ul", ws, [
+                                        (p(!0), m(x, null, z(W.value, (s, d) => (p(), m("li", {
+                                          class: N(["w-[50px] h-[32px] flex items-center justify-center border-solid  border-[1px] border-[#eee] cursor-pointer", { "border-r-transparent": W.value.length != d + 1 }, s.className == o(e).editComponent.x ? "!border-[var(--el-color-primary)]" : ""]),
+                                          onClick: (c) => J("x", s)
+                                        }, [
+                                          i("span", {
+                                            class: N(["iconfont !text-[20px]", s.src]),
+                                            title: s.name
+                                          }, null, 10, hs)
+                                        ], 10, bs))), 256))
+                                      ]),
+                                      i("div", xs, v(o(r)("AlignTips")), 1)
+                                    ]),
+                                    _: 1
+                                  }, 8, ["label"]),
+                                  n(b, {
+                                    label: o(r)("verticalAlignment")
+                                  }, {
+                                    default: l(() => [
+                                      i("ul", ys, [
+                                        (p(!0), m(x, null, z(Z.value, (s, d) => (p(), m("li", {
+                                          class: N(["w-[50px] h-[32px] flex items-center justify-center border-solid  border-[1px] border-[#eee] cursor-pointer", { "border-r-transparent": Z.value.length != d + 1 }, s.className == o(e).editComponent.y ? "!border-[var(--el-color-primary)]" : ""]),
+                                          onClick: (c) => J("y", s)
+                                        }, [
+                                          i("span", {
+                                            class: N(["iconfont !text-[20px]", s.src]),
+                                            title: s.name
+                                          }, null, 10, ks)
+                                        ], 10, Cs))), 256))
+                                      ])
+                                    ]),
+                                    _: 1
+                                  }, 8, ["label"])
+                                ], 64)) : k("", !0)
+                              ]),
+                              _: 1
+                            })
+                          ])
+                        ]),
+                        _: 1
+                      }, 8, ["value"])) : k("", !0)
+                    ])
+                  ]),
+                  _: 1
+                })
+              ]),
+              _: 1
+            })
+          ])
+        ]),
+        n(he, {
+          modelValue: U.value,
+          "onUpdate:modelValue": t[14] || (t[14] = (s) => U.value = s),
+          title: o(r)("previewDialogTitle"),
+          width: "400px",
+          height: "640px"
+        }, {
+          default: l(() => [
+            A.value ? (p(), m("div", Vs, [
+              i("img", {
+                src: o(qt)(A.value),
+                class: "w-[360px] h-[640px]"
+              }, null, 8, zs)
+            ])) : k("", !0)
+          ]),
+          _: 1
+        }, 8, ["modelValue", "title"])
+      ]);
+    };
+  }
+});
+const Ui = /* @__PURE__ */ At(Ts, [["__scopeId", "data-v-ccf498ef"]]);
+export {
+  Ui as default
+};

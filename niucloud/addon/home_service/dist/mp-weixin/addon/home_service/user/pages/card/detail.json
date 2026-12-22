@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "次卡详情",
+  "usingComponents": {
+    "u-swiper": "../../../../../node-modules/uview-plus/components/u-swiper/u-swiper",
+    "u-button": "../../../../../node-modules/uview-plus/components/u-button/u-button",
+    "u-parse": "../../../../../node-modules/uview-plus/components/u-parse/u-parse",
+    "u-popup": "../../../../../node-modules/uview-plus/components/u-popup/u-popup",
+    "pay": "../../../../../components/pay/pay",
+    "loading-page": "../../../../../components/loading-page/loading-page"
+  }
+}

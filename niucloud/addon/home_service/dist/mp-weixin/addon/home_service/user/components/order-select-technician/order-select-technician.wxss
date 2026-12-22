@@ -1,0 +1,1 @@
+.scroll-view.data-v-0ce064ff{height:100%}button.data-v-0ce064ff:disabled{background-color:#ccc!important;color:#fff!important}button.data-v-0ce064ff:active{opacity:.8}.body-bottom.data-v-0ce064ff{padding-bottom:calc(20rpx + env(safe-area-inset-bottom,0));padding-bottom:calc(20rpx + constant(safe-area-inset-bottom,0))}.border-style-xizing.data-v-0ce064ff{border:4rpx solid #fff}

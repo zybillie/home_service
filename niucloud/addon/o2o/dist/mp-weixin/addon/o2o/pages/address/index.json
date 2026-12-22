@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "地址",
+  "usingComponents": {
+    "mescroll-empty": "../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

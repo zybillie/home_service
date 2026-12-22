@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "u--image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-icon": "../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "tabbar": "../../../../../components/tabbar/tabbar",
+    "carousel-search": "./components/carousel-search/index",
+    "mescroll-body": "../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

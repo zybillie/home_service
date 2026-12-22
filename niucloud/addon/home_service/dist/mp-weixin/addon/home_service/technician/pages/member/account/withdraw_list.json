@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "提现",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-swipe-action-item": "../../../../../../node-modules/uview-plus/components/u-swipe-action-item/u-swipe-action-item"
+  }
+}

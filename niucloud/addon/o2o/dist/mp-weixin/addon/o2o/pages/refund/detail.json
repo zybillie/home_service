@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "退款详情",
+  "usingComponents": {
+    "u-icon": "../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "up-image": "../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-modal": "../../../../node-modules/uview-plus/components/u-modal/u-modal",
+    "loading-page": "../../../../components/loading-page/loading-page"
+  }
+}

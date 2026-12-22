@@ -1,0 +1,1 @@
+.bg-color{background:linear-gradient(90deg,#F1F2F4 25%,#e6e6e6 37%,#F1F2F4 50%);background-size:400% 100%;border-radius:6rpx}@keyframes loading{0%{background-position:100% 50%}to{background-position:0 50%}}.animate{animation:loading 1.8s ease infinite}

@@ -1,0 +1,1 @@
+"use strict";const e=require("../../../../utils/request.js");exports.getNoticeList=function(t){return e.request.get("home_service/technician/notice/list",t)},exports.getNoticeStatus=function(t){return e.request.get("home_service/technician/notice/source",t)};

@@ -1,0 +1,21 @@
+{
+  "pageTitle": "切换机构",
+  "filter": "筛选",
+  "sort": "排序",
+  "open": "营业中",
+  "closed": "已停业",
+  "defaultStore": "当前机构",
+  "waitService": "待分配",
+  "timeout": "超时",
+  "afterSale": "售后",
+  "todayOrders": "今日单量",
+  "monthIncome": "月收入",
+  "confirmSelection": "确认选择",
+  "noStoreData": "暂无机构数据",
+  "storeSwitchSuccess": "机构切换成功",
+  "storeSwitchFailed": "机构切换失败",
+  "getStoreListFailed": "获取机构列表失败",
+  "storeNamePlaceholder": "机构名称示意文字内容展示",
+  "addressPlaceholder": "山西省太原市小店区平阳路时代广场宇信感应产业大厦8层814",
+  "businessHoursPlaceholder": "05:00-22:00"
+}

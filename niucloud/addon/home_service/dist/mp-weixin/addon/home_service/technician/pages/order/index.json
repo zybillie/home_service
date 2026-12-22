@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "订单列表",
+  "usingComponents": {
+    "loading-page": "../../../../../components/loading-page/loading-page",
+    "order-popup": "../../components/orderPopup/orderPopup",
+    "technician-header": "../../components/technician-header/technician-header",
+    "tabbar": "../../components/tabbar/tabbar",
+    "mescroll-body": "../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

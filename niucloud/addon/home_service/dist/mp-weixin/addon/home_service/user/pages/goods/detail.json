@@ -1,0 +1,24 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "服务详情",
+  "usingComponents": {
+    "u-swiper": "../../../../../node-modules/uview-plus/components/u-swiper/u-swiper",
+    "u-avatar": "../../../../../node-modules/uview-plus/components/u-avatar/u-avatar",
+    "u-rate": "../../../../../node-modules/uview-plus/components/u-rate/u-rate",
+    "u-icon": "../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "u-scroll-list": "../../../../../node-modules/uview-plus/components/u-scroll-list/u-scroll-list",
+    "up-image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "nc-contact": "../../../../../components/nc-contact/nc-contact",
+    "u-button": "../../../../../node-modules/uview-plus/components/u-button/u-button",
+    "u-parse": "../../../../../node-modules/uview-plus/components/u-parse/u-parse",
+    "loading-page": "../../../../../components/loading-page/loading-page",
+    "u-popup": "../../../../../node-modules/uview-plus/components/u-popup/u-popup",
+    "pay": "../../../../../components/pay/pay",
+    "ns-goods-sku": "../../components/ns-goods-sku/ns-goods-sku",
+    "uni-table": "../../components/uni-table/components/uni-table/uni-table",
+    "uni-tr": "../../components/uni-table/components/uni-tr/uni-tr",
+    "uni-th": "../../components/uni-table/components/uni-th/uni-th",
+    "uni-td": "../../components/uni-table/components/uni-td/uni-td",
+    "share-poster": "../../../../../components/share-poster/share-poster"
+  }
+}

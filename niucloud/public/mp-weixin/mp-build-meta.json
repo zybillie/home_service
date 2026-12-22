@@ -1,0 +1,9 @@
+{
+  "kind": "framework",
+  "buildId": "e2f72d6434a6",
+  "commonManifest": {
+    "common/vendor.js": "f849fb9582ebc4f60441756565d3bef44c1369e4e537cb84208a50e458812acd"
+  },
+  "time": "2026-07-31T10:34:30.651Z",
+  "gitCommit": "dba4c5d0ebbed5e5e95eff78eabbc5fa550a9076"
+}

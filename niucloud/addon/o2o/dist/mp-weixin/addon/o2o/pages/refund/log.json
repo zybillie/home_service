@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "协商记录",
+  "usingComponents": {
+    "loading-page": "../../../../components/loading-page/loading-page"
+  }
+}

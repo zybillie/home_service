@@ -1,0 +1,1 @@
+.class-select.data-v-c9b3f704{position:relative;font-weight:700}.class-select.data-v-c9b3f704:after{content:"";position:absolute;bottom:0;height:6rpx;background-color:var(--primary-color);width:90%;left:50%;transform:translate(-50%)}.data-v-c9b3f704 .u-tabbar__placeholder{display:none!important}.data-v-c9b3f704 .mescroll-empty{margin-top:0rpx!important}

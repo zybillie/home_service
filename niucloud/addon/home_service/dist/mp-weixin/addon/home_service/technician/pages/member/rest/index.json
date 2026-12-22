@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "排班管理",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-picker": "../../../../../../node-modules/uview-plus/components/u-picker/u-picker",
+    "u-datetime-picker": "../../../../../../node-modules/uview-plus/components/u-datetime-picker/u-datetime-picker",
+    "loading-page": "../../../../../../components/loading-page/loading-page"
+  }
+}

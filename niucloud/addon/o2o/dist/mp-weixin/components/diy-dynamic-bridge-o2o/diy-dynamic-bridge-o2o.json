@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "o2o-goods-list": "../../addon/o2o/components/diy/o2o-goods-list/index",
+    "o2o-member-info": "../../addon/o2o/components/diy/o2o-member-info/index",
+    "o2o-order-info": "../../addon/o2o/components/diy/o2o-order-info/index",
+    "o2o-search": "../../addon/o2o/components/diy/o2o-search/index",
+    "o2o-technician": "../../addon/o2o/components/diy/o2o-technician/index"
+  }
+}

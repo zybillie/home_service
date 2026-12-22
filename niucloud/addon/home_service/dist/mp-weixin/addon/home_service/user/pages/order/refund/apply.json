@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "申请售后",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-radio": "../../../../../../node-modules/uview-plus/components/u-radio/u-radio",
+    "u-radio-group": "../../../../../../node-modules/uview-plus/components/u-radio-group/u-radio-group",
+    "loading-page": "../../../../../../components/loading-page/loading-page",
+    "upload-img": "../../../components/upload-img/upload-img"
+  }
+}

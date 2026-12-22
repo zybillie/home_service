@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-tabs": "../../../../../node-modules/uview-plus/components/u-tabs/u-tabs",
+    "u-popup": "../../../../../node-modules/uview-plus/components/u-popup/u-popup"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "发票申请",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-radio": "../../../../../../node-modules/uview-plus/components/u-radio/u-radio",
+    "u-radio-group": "../../../../../../node-modules/uview-plus/components/u-radio-group/u-radio-group",
+    "u-checkbox": "../../../../../../node-modules/uview-plus/components/u-checkbox/u-checkbox",
+    "u-checkbox-group": "../../../../../../node-modules/uview-plus/components/u-checkbox-group/u-checkbox-group",
+    "loading-page": "../../../../../../components/loading-page/loading-page"
+  }
+}

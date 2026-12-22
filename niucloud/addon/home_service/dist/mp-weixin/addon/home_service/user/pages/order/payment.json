@@ -1,0 +1,15 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "待付款订单",
+  "usingComponents": {
+    "top-tabbar": "../../../../../components/top-tabbar/top-tabbar",
+    "u-icon": "../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "up-image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-tabbar": "../../../../../node-modules/uview-plus/components/u-tabbar/u-tabbar",
+    "pay": "../../../../../components/pay/pay",
+    "loading-page": "../../../../../components/loading-page/loading-page",
+    "order-select-time": "../../components/order-select-time/order-select-time",
+    "order-select-technician": "../../components/order-select-technician/order-select-technician",
+    "select-coupon": "../../components/select-coupon/select-coupon"
+  }
+}

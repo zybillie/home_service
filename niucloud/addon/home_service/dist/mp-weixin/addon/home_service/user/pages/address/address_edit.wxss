@@ -1,0 +1,1 @@
+.address-edit.data-v-cb1a9b8b .u-form-item__body__left__content__label{font-size:28rpx!important}.address-edit.data-v-cb1a9b8b .u-form-item__body__right{display:flex}.footer.data-v-cb1a9b8b{height:calc(100rpx + var(--top-m) + var(--top-m) + constant(safe-area-inset-bottom))!important;height:calc(100rpx + var(--top-m) + var(--top-m) + env(safe-area-inset-bottom))!important}

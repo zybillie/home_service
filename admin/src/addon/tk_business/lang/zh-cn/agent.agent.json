@@ -1,0 +1,23 @@
+{
+      "levelId": "代理等级",
+      "levelIdPlaceholder": "全部",
+      "realName": "实际姓名",
+      "realNamePlaceholder": "请输入实际姓名",
+      "password": "用户密码",
+      "passwordPlaceholder": "请输入用户密码",
+      "username": "用户名",
+      "usernamePlaceholder": "请输入用户名",
+      "mobile": "联系电话",
+      "mobilePlaceholder": "请输入联系电话",
+      "money": "余额",
+      "moneyPlaceholder": "请输入余额",
+      "createTime": "添加时间",
+      "createTimePlaceholder": "请输入添加时间",
+      "status": "状态",
+      "statusPlaceholder": "请输入状态",
+      "addAgent": "添加代理",
+      "updateAgent": "编辑代理",
+      "agentDeleteTips": "确定要删除该数据吗？",
+      "startDate": "请选择开始时间",
+      "endDate": "请选择结束时间"
+}

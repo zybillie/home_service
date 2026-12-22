@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-count-down": "../../../../../../node-modules/uview-plus/components/u-count-down/u-count-down",
+    "u--image": "../../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-rate": "../../../../../../node-modules/uview-plus/components/u-rate/u-rate",
+    "pay": "../../../../../../components/pay/pay",
+    "loading-page": "../../../../../../components/loading-page/loading-page",
+    "mescroll-body": "../../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

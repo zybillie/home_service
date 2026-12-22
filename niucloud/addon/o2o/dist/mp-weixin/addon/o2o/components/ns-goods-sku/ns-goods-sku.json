@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "up-image": "../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-number-box": "../../../../node-modules/uview-plus/components/u-number-box/u-number-box",
+    "u-button": "../../../../node-modules/uview-plus/components/u-button/u-button",
+    "u-popup": "../../../../node-modules/uview-plus/components/u-popup/u-popup"
+  }
+}

@@ -1,0 +1,384 @@
+import { ElButton as J, ElInput as K, ElFormItem as Q, ElOption as W, ElSelect as X, ElDatePicker as Z, ElForm as ee, ElCard as te, ElTableColumn as ae, ElImage as le, ElTable as ne, ElPagination as se, ElLoadingDirective as oe } from "element-plus/es";
+import { defineComponent as ie, ref as v, reactive as re, openBlock as d, createElementBlock as P, createVNode as n, withCtx as s, createElementVNode as u, toDisplayString as r, unref as l, createTextVNode as c, Fragment as me, renderList as ce, createBlock as g, withDirectives as de, createCommentVNode as b } from "vue";
+import { _ as S } from "./goods_default-bd0cc1e2.js";
+import { c as ue, d as pe, f as _e, t as fe } from "./task-c951f4dd.js";
+import { t as a } from "/admin/assets/shared/admin-lang.js";
+import { getTablePageStorage as C, img as he, setTablePageStorage as ge } from "/admin/assets/shared/core-shared.js";
+import { useRoute as ke, useRouter as ve } from "vue-router";
+import { ElMessageBox as V } from "element-plus";
+import { _ as be } from "./task-detail.vue_vue_type_script_setup_true_lang-9cb5e89e.js";
+import { c as ye } from "./cloneDeep-92b84570.js";
+import "/admin/assets/shared/core-shared.js";
+import "./level-b0257852.js";
+const xe = { class: "main-container" }, Pe = { class: "flex justify-between items-center" }, Ce = { class: "text-page-title" }, Ee = { class: "flex items-center cursor-pointer" }, Te = { class: "min-w-[50px] h-[50px] flex items-center justify-center" }, De = /* @__PURE__ */ u("div", { class: "image-slot" }, [
+  /* @__PURE__ */ u("img", {
+    class: "w-[50px] h-[50px]",
+    src: S,
+    fit: "contain"
+  })
+], -1), Fe = {
+  key: 1,
+  class: "w-[50px] h-[50px]",
+  src: S,
+  fit: "contain"
+}, Ve = { class: "ml-2" }, Se = { class: "mt-[16px] flex justify-end" }, Ae = /* @__PURE__ */ ie({
+  __name: "list",
+  setup(we) {
+    const w = ke(), y = ve(), B = w.meta.title, E = v(), p = v(!1), $ = (i) => {
+      i && (t.searchParam.name = "", t.searchParam.status = "", t.searchParam.create_time = [], i.resetFields(), _());
+    }, t = re({
+      page: 1,
+      limit: 10,
+      total: 0,
+      loading: !1,
+      data: [],
+      searchParam: {
+        name: "",
+        status: "",
+        create_time: []
+      }
+    }), _ = (i = 1) => {
+      t.loading = !0, t.page = i;
+      const o = ye(t.searchParam);
+      ue({
+        page: t.page,
+        limit: t.limit,
+        ...o
+      }).then((m) => {
+        t.data = m.data.data, t.total = m.data.total, t.loading = !1, ge(t.page, t.limit, o);
+      });
+    };
+    _(C(t.searchParam).page);
+    const T = v({});
+    (() => {
+      pe().then((i) => {
+        T.value = i.data;
+      });
+    })();
+    const N = () => {
+      y.push("/shop_fenxiao/task/task_edit");
+    }, x = v(null), j = (i) => {
+      const o = { id: i.id };
+      x.value.setFormData(o), x.value.showDialog = !0;
+    }, z = (i) => {
+      y.push("/shop_fenxiao/task/task_edit?id=" + i.id);
+    }, R = (i) => {
+      y.push("/shop_fenxiao/task/reward?id=" + i.id);
+    }, U = (i) => {
+      V.confirm(
+        a("taskDeleteTips"),
+        a("warning"),
+        {
+          confirmButtonText: a("confirm"),
+          cancelButtonText: a("cancel"),
+          type: "warning"
+        }
+      ).then(() => {
+        p.value || (p.value = !0, _e({
+          id: i.id
+        }).then(() => {
+          _(C(t.searchParam).page), p.value = !1;
+        }).catch(() => {
+          p.value = !1;
+        }));
+      });
+    }, L = (i) => {
+      V.confirm(
+        a("taskFinishTips"),
+        a("warning"),
+        {
+          confirmButtonText: a("confirm"),
+          cancelButtonText: a("cancel"),
+          type: "warning"
+        }
+      ).then(() => {
+        p.value || (p.value = !0, fe({
+          id: i.id
+        }).then(() => {
+          _(C(t.searchParam).page), p.value = !1;
+        }).catch(() => {
+          p.value = !1;
+        }));
+      });
+    };
+    return (i, o) => {
+      const m = J, M = K, k = Q, D = W, Y = X, I = Z, H = ee, F = te, f = ae, O = le, A = ne, q = se, G = oe;
+      return d(), P("div", xe, [
+        n(F, {
+          class: "card !border-none",
+          shadow: "never"
+        }, {
+          default: s(() => [
+            u("div", Pe, [
+              u("span", Ce, r(l(B)), 1),
+              n(m, {
+                type: "primary",
+                onClick: N
+              }, {
+                default: s(() => [
+                  c(r(l(a)("addTask")), 1)
+                ]),
+                _: 1
+              })
+            ]),
+            n(F, {
+              class: "card !border-none my-[10px] table-search-wrap",
+              shadow: "never"
+            }, {
+              default: s(() => [
+                n(H, {
+                  inline: !0,
+                  model: t.searchParam,
+                  ref_key: "searchFormRef",
+                  ref: E
+                }, {
+                  default: s(() => [
+                    n(k, {
+                      label: l(a)("taskName")
+                    }, {
+                      default: s(() => [
+                        n(M, {
+                          modelValue: t.searchParam.name,
+                          "onUpdate:modelValue": o[0] || (o[0] = (e) => t.searchParam.name = e),
+                          modelModifiers: { trim: !0 },
+                          placeholder: l(a)("taskNamePlaceholder"),
+                          maxlength: "60"
+                        }, null, 8, ["modelValue", "placeholder"])
+                      ]),
+                      _: 1
+                    }, 8, ["label"]),
+                    n(k, {
+                      label: l(a)("status")
+                    }, {
+                      default: s(() => [
+                        n(Y, {
+                          modelValue: t.searchParam.status,
+                          "onUpdate:modelValue": o[1] || (o[1] = (e) => t.searchParam.status = e),
+                          placeholder: l(a)("statusPlaceholder")
+                        }, {
+                          default: s(() => [
+                            n(D, {
+                              label: l(a)("all"),
+                              value: ""
+                            }, null, 8, ["label"]),
+                            (d(!0), P(me, null, ce(T.value, (e, h) => (d(), g(D, {
+                              key: h,
+                              label: e,
+                              value: h
+                            }, null, 8, ["label", "value"]))), 128))
+                          ]),
+                          _: 1
+                        }, 8, ["modelValue", "placeholder"])
+                      ]),
+                      _: 1
+                    }, 8, ["label"]),
+                    n(k, {
+                      label: l(a)("createTime")
+                    }, {
+                      default: s(() => [
+                        n(I, {
+                          modelValue: t.searchParam.create_time,
+                          "onUpdate:modelValue": o[2] || (o[2] = (e) => t.searchParam.create_time = e),
+                          type: "datetimerange",
+                          "value-format": "YYYY-MM-DD HH:mm:ss",
+                          "start-placeholder": l(a)("startDate"),
+                          "end-placeholder": l(a)("endDate")
+                        }, null, 8, ["modelValue", "start-placeholder", "end-placeholder"])
+                      ]),
+                      _: 1
+                    }, 8, ["label"]),
+                    n(k, null, {
+                      default: s(() => [
+                        n(m, {
+                          type: "primary",
+                          onClick: o[3] || (o[3] = (e) => _())
+                        }, {
+                          default: s(() => [
+                            c(r(l(a)("search")), 1)
+                          ]),
+                          _: 1
+                        }),
+                        n(m, {
+                          onClick: o[4] || (o[4] = (e) => $(E.value))
+                        }, {
+                          default: s(() => [
+                            c(r(l(a)("reset")), 1)
+                          ]),
+                          _: 1
+                        })
+                      ]),
+                      _: 1
+                    })
+                  ]),
+                  _: 1
+                }, 8, ["model"])
+              ]),
+              _: 1
+            }),
+            de((d(), g(A, {
+              data: t.data,
+              size: "large",
+              ref: "tableRef"
+            }, {
+              empty: s(() => [
+                u("span", null, r(t.loading ? "" : l(a)("emptyData")), 1)
+              ]),
+              default: s(() => [
+                n(f, {
+                  type: "selection",
+                  width: "55"
+                }),
+                n(f, {
+                  label: l(a)("taskName"),
+                  "min-width": "150"
+                }, {
+                  default: s(({ row: e }) => [
+                    u("div", Ee, [
+                      u("div", Te, [
+                        e.cover_thumb_mid && typeof e.cover_thumb_mid == "string" ? (d(), g(O, {
+                          key: 0,
+                          class: "w-[50px] h-[50px]",
+                          src: l(he)(e.cover_thumb_mid),
+                          fit: "contain"
+                        }, {
+                          error: s(() => [
+                            De
+                          ]),
+                          _: 2
+                        }, 1032, ["src"])) : (d(), P("img", Fe))
+                      ]),
+                      u("div", Ve, [
+                        u("span", null, r(e.name), 1)
+                      ])
+                    ])
+                  ]),
+                  _: 1
+                }, 8, ["label"]),
+                n(f, {
+                  label: l(a)("level"),
+                  "min-width": "100"
+                }, {
+                  default: s(({ row: e }) => [
+                    c(r(e.level_type == 1 && "全部等级" || e.level_type == 2 && Object.values(e.level_data).toString()), 1)
+                  ]),
+                  _: 1
+                }, 8, ["label"]),
+                n(f, {
+                  prop: "status_name",
+                  label: l(a)("state"),
+                  "min-width": "100"
+                }, null, 8, ["label"]),
+                n(f, {
+                  prop: "create_time",
+                  label: l(a)("createTime"),
+                  "min-width": "200"
+                }, {
+                  default: s(({ row: e }) => [
+                    c(r(e.create_time || "--"), 1)
+                  ]),
+                  _: 1
+                }, 8, ["label"]),
+                n(f, {
+                  label: l(a)("taskTime"),
+                  "min-width": "200"
+                }, {
+                  default: s(({ row: e }) => [
+                    c(r(e.start_time || "--") + " 至 " + r(e.time_type == 1 ? e.end_time : "长期有效"), 1)
+                  ]),
+                  _: 1
+                }, 8, ["label"]),
+                n(f, {
+                  label: l(a)("operation"),
+                  fixed: "right",
+                  align: "right",
+                  "min-width": "120"
+                }, {
+                  default: s(({ row: e }) => [
+                    e.status == 1 ? (d(), g(m, {
+                      key: 0,
+                      type: "primary",
+                      link: "",
+                      onClick: (h) => z(e)
+                    }, {
+                      default: s(() => [
+                        c(r(l(a)("edit")), 1)
+                      ]),
+                      _: 2
+                    }, 1032, ["onClick"])) : b("", !0),
+                    e.status != 1 ? (d(), g(m, {
+                      key: 1,
+                      type: "primary",
+                      link: "",
+                      onClick: (h) => R(e)
+                    }, {
+                      default: s(() => [
+                        c(r(l(a)("awardDetail")), 1)
+                      ]),
+                      _: 2
+                    }, 1032, ["onClick"])) : b("", !0),
+                    n(m, {
+                      type: "primary",
+                      link: "",
+                      onClick: (h) => j(e)
+                    }, {
+                      default: s(() => [
+                        c(r(l(a)("detail")), 1)
+                      ]),
+                      _: 2
+                    }, 1032, ["onClick"]),
+                    e.status != 3 ? (d(), g(m, {
+                      key: 2,
+                      type: "primary",
+                      link: "",
+                      onClick: (h) => L(e)
+                    }, {
+                      default: s(() => [
+                        c(r(l(a)("finish")), 1)
+                      ]),
+                      _: 2
+                    }, 1032, ["onClick"])) : b("", !0),
+                    e.status == 3 ? (d(), g(m, {
+                      key: 3,
+                      type: "primary",
+                      link: "",
+                      onClick: (h) => U(e)
+                    }, {
+                      default: s(() => [
+                        c(r(l(a)("delete")), 1)
+                      ]),
+                      _: 2
+                    }, 1032, ["onClick"])) : b("", !0)
+                  ]),
+                  _: 1
+                }, 8, ["label"])
+              ]),
+              _: 1
+            }, 8, ["data"])), [
+              [G, t.loading]
+            ]),
+            u("div", Se, [
+              n(q, {
+                "current-page": t.page,
+                "onUpdate:currentPage": o[5] || (o[5] = (e) => t.page = e),
+                "page-size": t.limit,
+                "onUpdate:pageSize": o[6] || (o[6] = (e) => t.limit = e),
+                layout: "total, sizes, prev, pager, next, jumper",
+                total: t.total,
+                onSizeChange: o[7] || (o[7] = (e) => _()),
+                onCurrentChange: _
+              }, null, 8, ["current-page", "page-size", "total"])
+            ])
+          ]),
+          _: 1
+        }),
+        n(be, {
+          ref_key: "taskDetailDialog",
+          ref: x
+        }, null, 512)
+      ]);
+    };
+  }
+});
+export {
+  Ae as default
+};

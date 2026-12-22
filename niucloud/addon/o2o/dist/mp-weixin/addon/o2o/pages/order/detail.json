@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "订单详情",
+  "usingComponents": {
+    "u-icon": "../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "u-steps-item": "../../../../node-modules/uview-plus/components/u-steps-item/u-steps-item",
+    "u-steps": "../../../../node-modules/uview-plus/components/u-steps/u-steps",
+    "up-image": "../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-avatar": "../../../../node-modules/uview-plus/components/u-avatar/u-avatar",
+    "u-empty": "../../../../node-modules/uview-plus/components/u-empty/u-empty",
+    "pay": "../../../../components/pay/pay",
+    "loading-page": "../../../../components/loading-page/loading-page"
+  }
+}

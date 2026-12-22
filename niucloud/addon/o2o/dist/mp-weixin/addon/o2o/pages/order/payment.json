@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "订单结算",
+  "usingComponents": {
+    "up-image": "../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-picker": "../../../../node-modules/uview-plus/components/u-picker/u-picker",
+    "u-tabbar": "../../../../node-modules/uview-plus/components/u-tabbar/u-tabbar",
+    "pay": "../../../../components/pay/pay",
+    "ns-select-time": "../../components/ns-select-time/index"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "key": "recharge",
+  "version": "1.0.0",
+  "sharedVersion": "admin-core-1.0.0",
+  "entry": "./index.js",
+  "langBase": "./lang/"
+}

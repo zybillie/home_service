@@ -1,0 +1,1 @@
+page{background-color:#f6f6f6}.border-style{border-bottom:2rpx solid #efefef}input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}

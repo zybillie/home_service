@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "次卡列表",
+  "usingComponents": {
+    "top-tabbar": "../../../../../components/top-tabbar/top-tabbar",
+    "u-icon": "../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "up-image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "mescroll-body": "../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

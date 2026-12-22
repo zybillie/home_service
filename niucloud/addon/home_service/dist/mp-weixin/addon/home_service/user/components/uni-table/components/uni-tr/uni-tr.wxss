@@ -1,0 +1,1 @@
+.uni-table-tr{display:table-row;transition:all .3s;box-sizing:border-box}.checkbox{width:52rpx;padding:0 16rpx 0 24rpx;display:table-cell;vertical-align:middle;color:#333;font-weight:500;border-bottom:2rpx #ebeef5 solid;font-size:28rpx}.tr-table--border{border-right:2rpx #ebeef5 solid}

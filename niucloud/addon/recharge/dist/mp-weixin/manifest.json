@@ -1,0 +1,83 @@
+{
+  "key": "recharge",
+  "kind": "mp-addon-package",
+  "roots": [
+    "addon/recharge"
+  ],
+  "buildId": "f1e8d740b888",
+  "gitCommit": "dba4c5d0ebbed5e5e95eff78eabbc5fa550a9076",
+  "time": "2026-07-31T08:08:55.748Z",
+  "subPackages": [
+    {
+      "root": "addon/recharge",
+      "pages": [
+        "pages/recharge",
+        "pages/recharge_record",
+        "pages/recharge_record_detail"
+      ]
+    }
+  ],
+  "sharedComponents": [],
+  "mainComponents": [
+    "loading-page/loading-page",
+    "mescroll/mescroll-body/mescroll-body",
+    "mescroll/mescroll-empty/mescroll-empty",
+    "pay/pay",
+    "select-date/select-date"
+  ],
+  "mainComponentDirs": [
+    "components/loading-page",
+    "components/mescroll",
+    "components/pay",
+    "components/select-date"
+  ],
+  "deps": {
+    "requirePaths": [
+      "addon/recharge/api/recharge.js",
+      "app/api/auth.js",
+      "app/api/member.js",
+      "app/api/system.js",
+      "app/stores/diy.js",
+      "common/vendor.js",
+      "components/mescroll/hooks/useMescroll.js",
+      "hooks/useLogin.js",
+      "hooks/useSubscribeMessage.js",
+      "locale/i18n.js",
+      "locale/index.js",
+      "locale/language.js",
+      "locale/route-path.js",
+      "stores/config.js",
+      "stores/member.js",
+      "stores/system.js",
+      "utils/addon-lang.js",
+      "utils/addon-module-registry.js",
+      "utils/addon-page-route.js",
+      "utils/common.js",
+      "utils/config.js",
+      "utils/pages.js",
+      "utils/request.js",
+      "utils/split-build.js",
+      "utils/uni-runtime.js"
+    ],
+    "forbiddenPaths": [],
+    "scannedFiles": [
+      "addon/recharge/api/recharge.js",
+      "addon/recharge/locale/zh-Hans/common.js",
+      "addon/recharge/locale/zh-Hans/pages.recharge.js",
+      "addon/recharge/locale/zh-Hans/pages.recharge_record.js",
+      "addon/recharge/locale/zh-Hans/pages.recharge_record_detail.js",
+      "addon/recharge/pages/recharge.js",
+      "addon/recharge/pages/recharge_record.js",
+      "addon/recharge/pages/recharge_record_detail.js"
+    ]
+  },
+  "commonManifest": {
+    "common/vendor.js": "3efe01094af27c5f1a2ffd36447a3169cee7d6e34a3ec037a2cad8b8c196f9d8"
+  },
+  "diyBridge": {
+    "key": "recharge",
+    "componentDir": "components/diy-dynamic-bridge-recharge",
+    "componentCount": 0,
+    "registry": {}
+  }
+}

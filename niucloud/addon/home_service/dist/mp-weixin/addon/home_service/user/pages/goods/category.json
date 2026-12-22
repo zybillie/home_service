@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "服务分类",
+  "usingComponents": {
+    "u-icon": "../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "up-image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u--image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "loading-page": "../../../../../components/loading-page/loading-page",
+    "tabbar": "../../../../../components/tabbar/tabbar",
+    "carousel-search": "./components/carousel-search/index",
+    "mescroll-body": "../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

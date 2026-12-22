@@ -1,0 +1,15 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "u-navbar": "../../../../../node-modules/uview-plus/components/u-navbar/u-navbar",
+    "u--image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-icon": "../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "u-avatar": "../../../../../node-modules/uview-plus/components/u-avatar/u-avatar",
+    "u-rate": "../../../../../node-modules/uview-plus/components/u-rate/u-rate",
+    "up-image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-scroll-list": "../../../../../node-modules/uview-plus/components/u-scroll-list/u-scroll-list",
+    "u-empty": "../../../../../node-modules/uview-plus/components/u-empty/u-empty",
+    "ns-goods-sku": "../../components/ns-goods-sku/ns-goods-sku"
+  }
+}

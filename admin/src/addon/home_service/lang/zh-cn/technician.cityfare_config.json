@@ -1,0 +1,21 @@
+{
+	"allowTechnicianConfigFare": "是否允许技师配置车费",
+	"allowTechnicianConfigFareDesc": "允许技师配置自己的服务车费",
+	"fareType": "车费类型",
+	"fareTypeFree": "免费",
+	"fareTypeOneWay": "单程",
+	"fareTypeRoundTrip": "双程",
+	"fareRules": "计费规则",
+	"baseKm": "起步公里数",
+	"pleaseInputBaseKm": "请输入起步公里数",
+	"baseKmMustBeGreaterThanOrEqualToZero": "起步公里数必须大于等于0",
+	"basePrice": "起步金额",
+	"pleaseInputBasePrice": "请输入起步金额",
+	"basePriceMustBeGreaterThanOrEqualToZero": "起步金额必须大于等于0",
+	"extraPricePerKm": "超出收费",
+	"pleaseInputExtraPricePerKm": "请输入超出每公里收费",
+	"extraPricePerKmMustBeGreaterThanOrEqualToZero": "超出每公里收费必须大于等于0",
+	"save": "保存",
+	"saveSuccess": "保存成功",
+	"getConfigFailed": "获取配置失败："
+}

@@ -1,0 +1,1 @@
+<view style="{{b}}" bindtap="{{c}}"><view class="w--100-p--"><image src="{{a}}" mode="widthFix" class="w--100-p-- block" /></view></view>

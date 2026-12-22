@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "充值",
+  "usingComponents": {
+    "pay": "../../../components/pay/pay",
+    "u-popup": "../../../node-modules/uview-plus/components/u-popup/u-popup",
+    "loading-page": "../../../components/loading-page/loading-page"
+  }
+}

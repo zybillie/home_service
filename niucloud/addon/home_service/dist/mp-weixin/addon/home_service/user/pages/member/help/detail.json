@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "帮助详情",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-parse": "../../../../../../node-modules/uview-plus/components/u-parse/u-parse",
+    "loading-page": "../../../../../../components/loading-page/loading-page"
+  }
+}

@@ -1,0 +1,23 @@
+{
+      "levelId": "代理等级",
+      "levelIdPlaceholder": "请输入代理等级",
+      "name": "等级名称",
+      "namePlaceholder": "请输入等级名称",
+      "logo": "图像",
+      "logoPlaceholder": "请输入图像",
+      "desc": "描述",
+      "descPlaceholder": "请输入描述",
+      "rate": "折扣",
+      "ratePlaceholder": "请输入折扣",
+      "status": "状态",
+      "statusPlaceholder": "请输入状态",
+      "sort": "排序",
+      "sortPlaceholder": "请输入排序",
+      "createTime": "添加时间",
+      "createTimePlaceholder": "请输入添加时间",
+      "addAgentLevel": "添加等级",
+      "updateAgentLevel": "编辑等级",
+      "agentLevelDeleteTips": "确定要删除该数据吗？",
+      "startDate": "请选择开始时间",
+      "endDate": "请选择结束时间"
+}

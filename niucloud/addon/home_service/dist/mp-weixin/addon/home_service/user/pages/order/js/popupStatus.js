@@ -1,0 +1,1 @@
+"use strict";const o=require("../../../../../../common/vendor.js").reactive({visible:!1,order:null,actionKey:""});function n(){o.visible=!1,o.order=null,o.actionKey="",o.onConfirm=void 0,o.onClose=void 0}exports.closePopup=n,exports.confirmPopup=function(e){try{"function"==typeof o.onConfirm&&o.onConfirm(e)}finally{n()}},exports.popupState=o;

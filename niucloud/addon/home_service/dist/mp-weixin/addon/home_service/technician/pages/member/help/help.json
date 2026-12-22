@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "帮助中心",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-empty": "../../../../../../node-modules/uview-plus/components/u-empty/u-empty",
+    "loading-page": "../../../../../../components/loading-page/loading-page"
+  }
+}

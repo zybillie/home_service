@@ -1,0 +1,1 @@
+"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const e="没有更多内容啦~",r={reserveBtn:"去抢购",noHomeAddress:e,soldOut:"已售",orderNo:"订单号",actualPayment:"实付款",orderDetail:"详情"};exports.actualPayment="实付款",exports.default=r,exports.noHomeAddress=e,exports.orderDetail="详情",exports.orderNo="订单号",exports.reserveBtn="去抢购",exports.soldOut="已售";

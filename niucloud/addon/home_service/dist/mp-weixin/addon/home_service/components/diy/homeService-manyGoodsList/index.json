@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "diy-home-goods-list": "../homeService-goods-list/index"
+  }
+}

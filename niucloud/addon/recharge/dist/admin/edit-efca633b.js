@@ -1,0 +1,8 @@
+import { _ as o } from "./edit.vue_vue_type_style_index_0_lang-fe282fb8.js";
+
+import "vue";
+import "/admin/assets/shared/admin-lang.js";
+import "/admin/assets/shared/core-shared.js";
+export {
+  o as default
+};

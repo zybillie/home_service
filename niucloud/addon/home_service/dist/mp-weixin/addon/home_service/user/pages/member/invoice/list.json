@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "发票列表",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-icon": "../../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "u-button": "../../../../../../node-modules/uview-plus/components/u-button/u-button",
+    "loading-page": "../../../../../../components/loading-page/loading-page",
+    "mescroll-body": "../../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

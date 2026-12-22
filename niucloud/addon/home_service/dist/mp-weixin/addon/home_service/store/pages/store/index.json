@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "机构端",
+  "usingComponents": {
+    "top-tabbar": "../../../../../components/top-tabbar/top-tabbar",
+    "u--image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "loading-page": "../../../../../components/loading-page/loading-page",
+    "tabbar": "../../components/tabbar/tabbar",
+    "qiun-data-charts": "../../components/qiun-data-charts/components/qiun-data-charts/qiun-data-charts"
+  }
+}

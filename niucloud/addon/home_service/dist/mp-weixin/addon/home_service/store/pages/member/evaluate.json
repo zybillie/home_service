@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "评价管理",
+  "usingComponents": {
+    "top-tabbar": "../../../../../components/top-tabbar/top-tabbar",
+    "u-rate": "../../../../../node-modules/uview-plus/components/u-rate/u-rate",
+    "u--image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "loading-page": "../../../../../components/loading-page/loading-page",
+    "mescroll-empty": "../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

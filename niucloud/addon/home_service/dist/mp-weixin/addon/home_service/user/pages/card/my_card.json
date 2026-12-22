@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "我的次卡",
+  "usingComponents": {
+    "u-navbar": "../../../../../node-modules/uview-plus/components/u-navbar/u-navbar",
+    "u-line-progress": "../../../../../node-modules/uview-plus/components/u-line-progress/u-line-progress",
+    "loading-page": "../../../../../components/loading-page/loading-page",
+    "mescroll-body": "../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

@@ -1,0 +1,150 @@
+import { ElPageHeader as F, ElCard as T, ElTableColumn as R, ElTable as j, ElLoadingDirective as q } from "element-plus/es";
+import { defineComponent as z, ref as f, withDirectives as A, openBlock as n, createElementBlock as o, createVNode as r, withCtx as x, unref as a, createElementVNode as e, toDisplayString as t, Fragment as d, renderList as m, createBlock as G } from "vue";
+import { t as l } from "/admin/assets/shared/admin-lang.js";
+import { useRoute as H, useRouter as M } from "vue-router";
+import { getVerifyDetail as O } from "/admin/assets/shared/core-shared.js";
+import { ElMessage as P } from "element-plus";
+import { ArrowLeft as S } from "@element-plus/icons-vue";
+import { img as $ } from "/admin/assets/shared/core-shared.js";
+const J = { class: "main-container" }, K = { class: "panel-title !text-sm" }, Q = { class: "flex items-center mt-[15px]" }, U = { class: "text-[14px] w-[130px] text-right mr-[20px]" }, W = { class: "text-[14px] text-[#666666]" }, X = { class: "flex items-center mt-[15px]" }, Y = { class: "text-[14px] w-[130px] text-right mr-[20px]" }, Z = /* @__PURE__ */ e("span", { class: "text-[14px] text-[#666666]" }, " 已核销 ", -1), I = { class: "flex items-center mt-[15px]" }, ee = { class: "text-[14px] w-[130px] text-right mr-[20px]" }, te = { class: "text-[14px] text-[#666666]" }, se = { class: "flex items-center mt-[15px]" }, ne = { class: "text-[14px] w-[130px] text-right mr-[20px]" }, ae = { class: "text-[14px] text-[#666666]" }, oe = { class: "text-[14px] w-[130px] text-right mr-[20px]" }, le = { class: "text-[14px] text-[#666666]" }, re = { class: "text-[14px] w-[130px] text-right mr-[20px]" }, ie = { class: "text-[14px] text-[#666666]" }, ce = { class: "panel-title !text-sm" }, xe = { class: "text-[14px] w-[130px] text-right mr-[20px]" }, _e = { class: "text-[14px] text-[#666666]" }, pe = { class: "panel-title !text-sm" }, de = { class: "flex" }, me = { class: "flex items-center shrink-0" }, ue = ["src"], he = { class: "flex flex-col" }, fe = { class: "multi-hidden text-[14px]" }, Be = /* @__PURE__ */ z({
+  __name: "verify_detail",
+  setup(ve) {
+    const b = H(), y = M(), C = b.meta.title, V = () => {
+      y.push("/marketing/verify");
+    }, u = f(!0), w = b.query.code, i = f({}), v = f({}), k = f([]);
+    return (async () => {
+      if (u.value = !0, w) {
+        const c = await (await O(w)).data;
+        if (!c || Object.keys(c).length == 0)
+          return P.error(l("memberNull")), setTimeout(() => {
+            y.go(-1);
+          }, 2e3), !1;
+        i.value = c, v.value = c.value.content || {}, k.value = c.value.list || [], u.value = !1;
+      } else
+        u.value = !1;
+    })(), (c, D) => {
+      const B = F, h = T, E = R, L = j, N = q;
+      return A((n(), o("div", J, [
+        r(h, {
+          class: "card !border-none",
+          shadow: "never"
+        }, {
+          default: x(() => [
+            r(B, {
+              content: a(C),
+              icon: a(S),
+              onBack: D[0] || (D[0] = (s) => V())
+            }, null, 8, ["content", "icon"])
+          ]),
+          _: 1
+        }),
+        r(h, {
+          class: "box-card mt-[15px] !border-none",
+          shadow: "never"
+        }, {
+          default: x(() => [
+            e("h3", K, t(a(l)("核销信息")), 1),
+            e("div", Q, [
+              e("span", U, t(a(l)("核销类型")), 1),
+              e("span", W, t(i.value.type_name), 1)
+            ]),
+            e("div", X, [
+              e("span", Y, t(a(l)("核销状态")), 1),
+              Z
+            ]),
+            e("div", I, [
+              e("span", ee, t(a(l)("核销人员")), 1),
+              e("span", te, t(i.value.member ? i.value.member.nickname : "--"), 1)
+            ]),
+            e("div", se, [
+              e("span", ne, t(a(l)("核销时间")), 1),
+              e("span", ae, t(i.value.create_time), 1)
+            ]),
+            (n(!0), o(d, null, m(v.value.fixed, (s, _) => (n(), o("div", {
+              class: "flex items-center mt-[15px]",
+              key: _
+            }, [
+              e("span", oe, t(s.title), 1),
+              e("span", le, t(s.value), 1)
+            ]))), 128)),
+            (n(!0), o(d, null, m(i.value.verify_info, (s, _) => (n(), o("div", { key: _ }, [
+              (n(!0), o(d, null, m(s, (p, g) => (n(), o("div", {
+                class: "flex items-center mt-[15px]",
+                key: g
+              }, [
+                e("span", re, t(p.name), 1),
+                e("span", ie, t(p.value), 1)
+              ]))), 128))
+            ]))), 128))
+          ]),
+          _: 1
+        }),
+        (n(!0), o(d, null, m(v.value.diy, (s, _) => (n(), G(h, {
+          class: "box-card mt-[15px] !border-none",
+          shadow: "never",
+          key: _
+        }, {
+          default: x(() => [
+            e("h3", ce, t(s.title), 1),
+            (n(!0), o(d, null, m(s.list, (p, g) => (n(), o("div", {
+              class: "flex items-center mt-[15px]",
+              key: g
+            }, [
+              e("span", xe, t(p.title), 1),
+              e("span", _e, t(p.value), 1)
+            ]))), 128))
+          ]),
+          _: 2
+        }, 1024))), 128)),
+        r(h, {
+          class: "box-card mt-[15px] !border-none",
+          shadow: "never"
+        }, {
+          default: x(() => [
+            e("h3", pe, t(a(l)("商品信息")), 1),
+            r(L, {
+              data: k.value,
+              size: "large"
+            }, {
+              default: x(() => [
+                r(E, {
+                  label: a(l)("商品名称"),
+                  align: "left",
+                  width: "300"
+                }, {
+                  default: x(({ row: s }) => [
+                    e("div", de, [
+                      e("div", me, [
+                        e("img", {
+                          class: "w-[50px] h-[50px] mr-[10px]",
+                          src: a($)(s.cover)
+                        }, null, 8, ue)
+                      ]),
+                      e("div", he, [
+                        e("p", fe, t(s.name), 1)
+                      ])
+                    ])
+                  ]),
+                  _: 1
+                }, 8, ["label"]),
+                r(E, {
+                  prop: "num",
+                  label: a(l)("数量"),
+                  "min-width": "50",
+                  align: "right"
+                }, null, 8, ["label"])
+              ]),
+              _: 1
+            }, 8, ["data"])
+          ]),
+          _: 1
+        })
+      ])), [
+        [N, u.value]
+      ]);
+    };
+  }
+});
+export {
+  Be as default
+};

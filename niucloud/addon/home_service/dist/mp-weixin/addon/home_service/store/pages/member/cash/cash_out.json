@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "提现记录",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "mescroll-body": "../../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

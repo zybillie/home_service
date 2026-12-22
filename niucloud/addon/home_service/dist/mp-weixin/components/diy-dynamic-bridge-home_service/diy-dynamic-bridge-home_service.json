@@ -1,0 +1,24 @@
+{
+  "component": true,
+  "usingComponents": {
+    "card-list": "../../addon/home_service/components/diy/card-list/index",
+    "home-service-banner": "../../addon/home_service/components/diy/homeService-banner/index",
+    "home-service-card": "../../addon/home_service/components/diy/homeService-card/index",
+    "home-service-card-list": "../../addon/home_service/components/diy/homeService-cardList/index",
+    "home-service-carousel-search": "../../addon/home_service/components/diy/homeService-carousel-search/index",
+    "home-service-goods-list": "../../addon/home_service/components/diy/homeService-goods-list/index",
+    "home-service-guarantee": "../../addon/home_service/components/diy/homeService-guarantee/index",
+    "home-service-low-cost": "../../addon/home_service/components/diy/homeService-lowCost/index",
+    "home-service-many-goods-list": "../../addon/home_service/components/diy/homeService-manyGoodsList/index",
+    "home-service-member-info": "../../addon/home_service/components/diy/homeService-member-info/index",
+    "home-service-order-info": "../../addon/home_service/components/diy/homeService-order-info/index",
+    "home-service-panic-buying": "../../addon/home_service/components/diy/homeService-panicBuying/index",
+    "home-service-rubik-cube": "../../addon/home_service/components/diy/homeService-rubikCube/index",
+    "home-service-search": "../../addon/home_service/components/diy/homeService-search/index",
+    "home-service-settle": "../../addon/home_service/components/diy/homeService-settle/index",
+    "home-service-subguarantee": "../../addon/home_service/components/diy/homeService-subguarantee/index",
+    "home-service-technician": "../../addon/home_service/components/diy/homeService-technician/index",
+    "home-service-technician-list": "../../addon/home_service/components/diy/homeService-technician-list/index",
+    "home-service-technician-list-recommed": "../../addon/home_service/components/diy/homeService-technician-list-recommed/index"
+  }
+}

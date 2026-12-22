@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "师傅派单",
+  "usingComponents": {
+    "top-tabbar": "../../../../../components/top-tabbar/top-tabbar",
+    "u-tabs": "../../../../../node-modules/uview-plus/components/u-tabs/u-tabs",
+    "u-picker": "../../../../../node-modules/uview-plus/components/u-picker/u-picker",
+    "u-icon": "../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "u--image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "loading-page": "../../../../../components/loading-page/loading-page",
+    "mescroll-body": "../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

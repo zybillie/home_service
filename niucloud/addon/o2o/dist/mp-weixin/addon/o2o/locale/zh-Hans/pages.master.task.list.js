@@ -1,0 +1,1 @@
+"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const e="服务日期:",t="联系客户",o="没有更多内容啦~",r={serviceDate:e,havePaid:"已支付",notPaid:"未支付",contact:t,checkCode:"服务码",nothingMore:o};exports.checkCode="服务码",exports.contact=t,exports.default=r,exports.havePaid="已支付",exports.notPaid="未支付",exports.nothingMore=o,exports.serviceDate=e;

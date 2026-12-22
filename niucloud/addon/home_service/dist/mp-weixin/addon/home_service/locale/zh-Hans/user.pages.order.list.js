@@ -1,0 +1,1 @@
+"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const e="实付金额：",o="订单金额：",t="未获取到订单信息",r="没有更多内容啦~",p={all:"全部",notPaid:"未支付",payMoney:e,orderMoney:o,emptyTips:t,nothingMore:r};exports.all="全部",exports.default=p,exports.emptyTips=t,exports.notPaid="未支付",exports.nothingMore=r,exports.orderMoney=o,exports.payMoney=e;

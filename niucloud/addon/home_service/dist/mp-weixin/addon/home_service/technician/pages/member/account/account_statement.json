@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "账户明细",
+  "usingComponents": {
+    "top-tabbar": "../../../../../../components/top-tabbar/top-tabbar",
+    "u-picker": "../../../../../../node-modules/uview-plus/components/u-picker/u-picker",
+    "u-datetime-picker": "../../../../../../node-modules/uview-plus/components/u-datetime-picker/u-datetime-picker",
+    "loading-page": "../../../../../../components/loading-page/loading-page",
+    "mescroll-body": "../../../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../../../components/mescroll/mescroll-empty/mescroll-empty",
+    "qiun-data-charts": "../../../components/qiun-data-charts/components/qiun-data-charts/qiun-data-charts"
+  }
+}

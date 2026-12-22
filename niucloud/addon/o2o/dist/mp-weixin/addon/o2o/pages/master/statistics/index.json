@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "技师中心",
+  "usingComponents": {
+    "up-image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "u-icon": "../../../../../node-modules/uview-plus/components/u-icon/u-icon",
+    "loading-page": "../../../../../components/loading-page/loading-page"
+  }
+}

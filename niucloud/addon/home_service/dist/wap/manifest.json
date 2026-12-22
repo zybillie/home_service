@@ -1,0 +1,7 @@
+{
+  "key": "home_service",
+  "version": "1.0.0",
+  "sharedVersion": "wap-core-1.0.0",
+  "entry": "./index.js",
+  "localeBase": "./locale/"
+}

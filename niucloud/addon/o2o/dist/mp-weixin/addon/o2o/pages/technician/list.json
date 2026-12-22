@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "技师列表",
+  "usingComponents": {
+    "top-tabbar": "../../../../components/top-tabbar/top-tabbar",
+    "u-avatar": "../../../../node-modules/uview-plus/components/u-avatar/u-avatar",
+    "tabbar": "../../../../components/tabbar/tabbar",
+    "mescroll-body": "../../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

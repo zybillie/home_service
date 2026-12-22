@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "个人中心",
+  "usingComponents": {
+    "loading-page": "../../../../components/loading-page/loading-page",
+    "weixin-privacy-popup": "../../../../components/wx-privacy-popup/wx-privacy-popup",
+    "tabbar": "../../../../components/tabbar/tabbar",
+    "diy-group": "../../../components/diy/group/index"
+  }
+}

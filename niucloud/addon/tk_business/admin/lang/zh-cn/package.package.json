@@ -1,0 +1,22 @@
+{
+      "packageId": "项目ID",
+      "name": "名称",
+      "namePlaceholder": "请输入名称",
+      "desc": "描述",
+      "image": "图像",
+      "banner": "轮播图",
+      "unit": "单位",
+      "unitPlaceholder": "请输入单位",
+      "num": "数量",
+      "content": "详情",
+      "value": "包含套餐",
+      "price": "价格",
+      "sort": "排序",
+      "createTime": "添加时间",
+      "createTimePlaceholder": "请输入添加时间",
+      "addPackage": "添加套餐",
+      "updatePackage": "编辑套餐",
+      "packageDeleteTips": "确定要删除该数据吗？",
+      "startDate": "请选择开始时间",
+      "endDate": "请选择结束时间"
+}

@@ -1,0 +1,1 @@
+.footer.data-v-cccf05c5{height:calc(100rpx + var(--top-m) + var(--top-m) + constant(safe-area-inset-bottom))!important;height:calc(100rpx + var(--top-m) + var(--top-m) + env(safe-area-inset-bottom))!important}.body-bottom.data-v-cccf05c5{padding-bottom:calc(80rpx + env(safe-area-inset-bottom))!important}

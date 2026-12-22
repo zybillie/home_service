@@ -1,0 +1,1 @@
+"use strict";const e=require("../../../../utils/request.js");exports.getEvaluateList=function(s){return e.request.get("home_service/order/evaluate",s)},exports.submitEvaluate=function(s){return e.request.post("home_service/order/evaluate",s,{showErrorMessage:!0,showSuccessMessage:!0})};

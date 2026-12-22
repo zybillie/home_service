@@ -1,0 +1,1 @@
+"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const e="区域师傅排名",n="机构师傅排名",o="加载中...",i={regionTechnicianRank:e,storeTechnicianRank:n,loading:o};exports.default=i,exports.loading=o,exports.regionTechnicianRank=e,exports.storeTechnicianRank=n;

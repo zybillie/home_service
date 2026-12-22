@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "首页",
+  "usingComponents": {
+    "loading-page": "../../../../components/loading-page/loading-page",
+    "collect-tip": "../../../../components/collect-tip/collect-tip",
+    "weixin-privacy-popup": "../../../../components/wx-privacy-popup/wx-privacy-popup",
+    "tabbar": "../../../../components/tabbar/tabbar",
+    "diy-group": "../../../components/diy/group/index"
+  }
+}

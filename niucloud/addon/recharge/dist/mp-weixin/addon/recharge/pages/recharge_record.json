@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "充值记录",
+  "usingComponents": {
+    "select-date": "../../../components/select-date/select-date",
+    "mescroll-body": "../../../components/mescroll/mescroll-body/mescroll-body",
+    "mescroll-empty": "../../../components/mescroll/mescroll-empty/mescroll-empty"
+  }
+}

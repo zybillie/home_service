@@ -1,0 +1,1 @@
+"use strict";const e=require("../common/vendor.js"),s=require("../app/api/system.js");exports.useSubscribeMessage=()=>({request:c=>{(0,s.getWeappTemplateId)(c).then(({data:s})=>{e.index.requestSubscribeMessage({tmplIds:s,success:e=>{console.log("requestSubscribeMessage:success",e)},fail:e=>{console.log("requestSubscribeMessage:fail",e)}})}).catch()}});

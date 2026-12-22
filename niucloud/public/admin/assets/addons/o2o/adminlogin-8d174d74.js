@@ -1,0 +1,169 @@
+import { ElSwitch as F, ElFormItem as w, ElCard as L, ElForm as B, ElButton as C, ElLoadingDirective as D } from "element-plus/es";
+import { _ as I } from "./index-db456756.js";
+import { defineComponent as y, ref as g, reactive as U, openBlock as f, createElementBlock as k, withDirectives as T, createBlock as N, withCtx as n, createVNode as o, createElementVNode as s, toDisplayString as d, unref as l, createTextVNode as R } from "vue";
+import { t as a } from "/admin/assets/shared/admin-lang.js";
+import { getConfigLogin as S, setConfigLogin as j } from "/admin/assets/shared/core-shared.js";
+import { useRoute as A } from "vue-router";
+import { c as O } from "./cloneDeep-8a1bb496.js";
+import "/admin/assets/shared/core-shared.js";
+
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "./_plugin-vue_export-helper-dad06003.js";
+const $ = { class: "main-container" }, q = { class: "text-[16px] text-[#1D1F3A] font-bold mb-4" }, z = { class: "panel-title !text-[14px] bg-[#F4F5F7] p-3 border-[#E6E6E6] border-solid border-b-[1px]" }, G = { class: "form-tip" }, H = { class: "box-card mt-[20px] !border-none" }, J = { class: "panel-title !text-[14px] bg-[#F4F5F7] p-3 border-[#E6E6E6] border-solid border-b-[1px]" }, K = { class: "form-tip" }, M = { class: "text-[12px] text-[#a9a9a9]" }, P = { class: "text-[12px] text-[#a9a9a9]" }, Q = { class: "fixed-footer-wrap" }, W = { class: "fixed-footer" }, ce = /* @__PURE__ */ y({
+  __name: "adminlogin",
+  setup(X) {
+    const b = A().meta.title, m = g(!0), u = g(), t = U({
+      is_captcha: 0,
+      is_site_captcha: 0,
+      bg: "",
+      site_bg: "",
+      site_login_logo: "",
+      site_login_bg_img: ""
+    });
+    (async () => {
+      const _ = await (await S()).data;
+      Object.keys(t).forEach((e) => {
+        t[e] = _[e];
+      }), m.value = !1;
+    })();
+    const v = async (_) => {
+      m.value || !_ || await _.validate((e) => {
+        if (e) {
+          const p = O(t);
+          j(p).then(() => {
+            m.value = !1;
+          }).catch(() => {
+            m.value = !1;
+          });
+        }
+      });
+    };
+    return (_, e) => {
+      const p = F, r = w, c = I, x = L, V = B, h = C, E = D;
+      return f(), k("div", $, [
+        T((f(), N(V, {
+          class: "page-form",
+          model: t,
+          "label-width": "150px",
+          ref_key: "ruleFormRef",
+          ref: u
+        }, {
+          default: n(() => [
+            o(x, {
+              class: "box-card !border-none",
+              shadow: "never"
+            }, {
+              default: n(() => [
+                s("h3", q, d(l(b)), 1),
+                s("h3", z, d(l(a)("admin")), 1),
+                o(r, {
+                  label: l(a)("isCaptcha")
+                }, {
+                  default: n(() => [
+                    o(p, {
+                      modelValue: t.is_captcha,
+                      "onUpdate:modelValue": e[0] || (e[0] = (i) => t.is_captcha = i),
+                      "active-value": 1,
+                      "inactive-value": 0
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }, 8, ["label"]),
+                o(r, {
+                  label: l(a)("bgImg")
+                }, {
+                  default: n(() => [
+                    o(c, {
+                      modelValue: t.bg,
+                      "onUpdate:modelValue": e[1] || (e[1] = (i) => t.bg = i)
+                    }, null, 8, ["modelValue"]),
+                    s("div", G, d(l(a)("adminBgImgTip")), 1)
+                  ]),
+                  _: 1
+                }, 8, ["label"]),
+                s("div", H, [
+                  s("h3", J, d(l(a)("site")), 1),
+                  o(r, {
+                    label: l(a)("isCaptcha")
+                  }, {
+                    default: n(() => [
+                      o(p, {
+                        modelValue: t.is_site_captcha,
+                        "onUpdate:modelValue": e[2] || (e[2] = (i) => t.is_site_captcha = i),
+                        "active-value": 1,
+                        "inactive-value": 0
+                      }, null, 8, ["modelValue"])
+                    ]),
+                    _: 1
+                  }, 8, ["label"]),
+                  o(r, {
+                    label: l(a)("bgImg")
+                  }, {
+                    default: n(() => [
+                      o(c, {
+                        modelValue: t.site_bg,
+                        "onUpdate:modelValue": e[3] || (e[3] = (i) => t.site_bg = i)
+                      }, null, 8, ["modelValue"]),
+                      s("div", K, d(l(a)("siteBgImgTip")), 1)
+                    ]),
+                    _: 1
+                  }, 8, ["label"]),
+                  o(r, {
+                    label: l(a)("siteLoginLogo")
+                  }, {
+                    default: n(() => [
+                      s("div", null, [
+                        o(c, {
+                          modelValue: t.site_login_logo,
+                          "onUpdate:modelValue": e[4] || (e[4] = (i) => t.site_login_logo = i)
+                        }, null, 8, ["modelValue"]),
+                        s("p", M, d(l(a)("siteLoginLogoTips")), 1)
+                      ])
+                    ]),
+                    _: 1
+                  }, 8, ["label"]),
+                  o(r, {
+                    label: l(a)("siteLoginBgImg")
+                  }, {
+                    default: n(() => [
+                      s("div", null, [
+                        o(c, {
+                          modelValue: t.site_login_bg_img,
+                          "onUpdate:modelValue": e[5] || (e[5] = (i) => t.site_login_bg_img = i)
+                        }, null, 8, ["modelValue"]),
+                        s("p", P, d(l(a)("siteLoginBgImgTips")), 1)
+                      ])
+                    ]),
+                    _: 1
+                  }, 8, ["label"])
+                ])
+              ]),
+              _: 1
+            })
+          ]),
+          _: 1
+        }, 8, ["model"])), [
+          [E, m.value]
+        ]),
+        s("div", Q, [
+          s("div", W, [
+            o(h, {
+              type: "primary",
+              onClick: e[6] || (e[6] = (i) => v(u.value))
+            }, {
+              default: n(() => [
+                R(d(l(a)("save")), 1)
+              ]),
+              _: 1
+            })
+          ])
+        ])
+      ]);
+    };
+  }
+});
+export {
+  ce as default
+};

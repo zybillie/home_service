@@ -1,0 +1,1 @@
+"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const e="请输入搜索关键词",r="全部分类",o="没有更多内容啦~",t={searchKeywordPlaceholder:e,allCategory:r,reserveBtn:"预约",soldOut:"已售",nothingMore:o};exports.allCategory=r,exports.default=t,exports.nothingMore=o,exports.reserveBtn="预约",exports.searchKeywordPlaceholder=e,exports.soldOut="已售";

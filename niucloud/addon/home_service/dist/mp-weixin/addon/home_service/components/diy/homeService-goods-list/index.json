@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "up-image": "../../../../../node-modules/uview-plus/components/u-image/u-image",
+    "x-skeleton": "../../../../../components/x-skeleton/x-skeleton"
+  }
+}
