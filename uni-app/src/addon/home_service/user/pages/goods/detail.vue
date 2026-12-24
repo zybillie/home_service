@@ -68,8 +68,10 @@
 							<text class="price-font text-[24rpx] text-[#999] line-through font-400 ml-[10rpx]"
 								v-if="detail.goods_original_price && detail.goods_original_price != goodsPrice"><text
 									class="text-[24rpx] price-font">￥</text>{{ Number(detail.goods_original_price).toFixed(2) }}</text>
-							<!-- <image v-if="priceType == 'member_price'" class="h-[28rpx] ml-[12rpx] w-[60rpx]"
-								:src="img('addon/home_service/VIP.png')" mode="heightFix" /> -->
+							<view v-if="showMemberBadge" class="hs-member-badge ml-[12rpx]">
+								<text class="hs-member-badge__label">会员价</text>
+								<text class="hs-member-badge__price">￥{{ Number(detail.member_price).toFixed(2) }}</text>
+							</view>
 						</view>
 						<!-- <view class="text-[24rpx] flex ml-[20rpx]">
 			                <text class="text-[var(--primary-color)] rounded-[6rpx] py-[6rpx] bg-[var(--primary-color-light)] px-[10rpx]">{{ detail.goods.buy_type_name }}</text>
@@ -94,18 +96,75 @@
 				</view>
 			</view>
 
+			<!-- 拼团 / 秒杀 活动条 -->
+			<view v-if="activityInfo" class="hs-act-bar mx-[24rpx] mb-[20rpx]" :class="activityInfo.type === 'seckill' ? 'hs-act-bar--seckill' : 'hs-act-bar--pintuan'" @click="goActivity">
+				<view class="flex items-center flex-1 min-w-0">
+					<text class="hs-act-bar__tag">{{ activityInfo.type === 'seckill' ? '限时秒杀' : (activityInfo.pintuan_num ? activityInfo.pintuan_num + '人拼团' : '拼团优惠') }}</text>
+					<view class="flex items-baseline ml-[14rpx]">
+						<text class="text-[24rpx]">￥</text>
+						<text class="text-[40rpx] font-bold price-font">{{ Number(activityInfo.price).toFixed(2) }}</text>
+						<text v-if="activityInfo.original_price && Number(activityInfo.original_price) > Number(activityInfo.price)" class="text-[22rpx] line-through ml-[10rpx] hs-act-bar__origin">￥{{ Number(activityInfo.original_price).toFixed(2) }}</text>
+					</view>
+				</view>
+				<view class="flex flex-col items-end" v-if="activityInfo.end_time">
+					<text class="text-[20rpx] hs-act-bar__cd-label">距结束</text>
+					<view class="flex items-center mt-[4rpx]">
+						<text v-if="countdown.days > 0" class="hs-act-bar__cd-day">{{ countdown.days }}天</text>
+						<text class="hs-act-bar__cd">{{ countdown.hh }}</text>
+						<text class="hs-act-bar__sep">:</text>
+						<text class="hs-act-bar__cd">{{ countdown.mm }}</text>
+						<text class="hs-act-bar__sep">:</text>
+						<text class="hs-act-bar__cd">{{ countdown.ss }}</text>
+					</view>
+				</view>
+				<text class="nc-iconfont nc-icon-youV6xx text-[24rpx] ml-[10rpx]"></text>
+			</view>
+
+			<!-- 领券行 -->
+			<view v-if="couponList.length" class="mx-[24rpx] mb-[20rpx] bg-[#ffffff] rounded-lg px-[24rpx] h-[84rpx] flex items-center" @click="openCouponPopup">
+				<text class="text-[26rpx] font-500 mr-[20rpx] text-[#333]">领券</text>
+				<view class="flex-1 flex items-center overflow-hidden">
+					<view v-for="(c, ci) in couponList.slice(0, 3)" :key="c.id" class="hs-coupon-tag mr-[12rpx]">{{ couponTagText(c) }}</view>
+				</view>
+				<text class="text-[24rpx] text-[var(--primary-color)] mr-[6rpx]">{{ couponAllReceived ? '已领取' : '领取' }}</text>
+				<text class="nc-iconfont nc-icon-youV6xx text-[26rpx] text-[var(--text-color-light6)]"></text>
+			</view>
+
+			<!-- PICC 保障条 -->
+			<view v-if="insuranceInfo && insuranceInfo.is_open == 1" class="mx-[24rpx] mb-[20rpx] hs-ins-bar flex items-center" @click="goInsurance">
+				<text class="hs-ins-bar__badge">{{ insuranceInfo.badge_text || 'PICC承保' }}</text>
+				<text class="flex-1 text-[24rpx] text-[#5a4a2a] ml-[14rpx] truncate">{{ insuranceInfo.coverage_text || insuranceInfo.desc_text || '中国人保 PICC 服务责任保障' }}</text>
+				<text class="nc-iconfont nc-icon-youV6xx text-[24rpx] text-[#9a8456]"></text>
+			</view>
+
 			<view class="mx-[24rpx] bg-[#ffffff] p-[24rpx] rounded-lg mb-[24rpx]">
-				<view class="text-[#333333] text-[30rpx] font-[600] ">{{ detail.goods.category_name }}</view>
+				<view class="flex items-center justify-between">
+					<view class="text-[#333333] text-[30rpx] font-[600] ">{{ detail.goods.category_name }}</view>
+					<view v-if="detail.goods.buy_type == 'buy' && detail.skuList && detail.skuList.length > 1" class="text-[22rpx] text-[var(--primary-color)]">多规格可选 · 点击切换</view>
+					<view v-else-if="detail.goods.buy_type == 'reservation'" class="text-[22rpx] text-[#999]">预约后师傅按价目表报价</view>
+				</view>
 				<view class="flex flex-wrap">
 					<view
 						class="bg-[#F6F6F6] rounded-[10rpx] rounded--[10rpx] border-[1px] border-[#F5FFF6] rounded-[4rpx] mr-[24rpx] px-[15rpx] border-solid text-[26rpx] py-[10rpx] !rounded-[8rpx] mt-[24rpx]"
-						@click="toOrder(detail)"
+						@click="selectSpecPill(item)"
 						:style="{borderColor: item.sku_name == detail.sku_name ? 'var(--primary-color)' : '#F5FFF6',color: item.sku_name == detail.sku_name ? 'var(--primary-color)' : '#333',backgroundColor: item.sku_name == detail.sku_name ? '#F5FFF6' : '#F6F6F6'}"
 						v-for="(item,index) in detail.skuList">
 						{{ item.sku_name }}
 					</view>
 				</view>
 			</view>
+			<!-- 服务时长 / 购买须知 -->
+			<view v-if="durationText || detail.goods.buy_info" class="mx-[24rpx] bg-[#ffffff] px-[24rpx] py-[6rpx] rounded-lg mb-[24rpx]">
+				<view v-if="durationText" class="flex items-center py-[18rpx]" :class="{ 'hs-row-line': detail.goods.buy_info }">
+					<text class="text-[26rpx] text-[#999] w-[140rpx]">服务时长</text>
+					<text class="text-[26rpx] text-[#333] flex-1">{{ durationText }}</text>
+				</view>
+				<view v-if="detail.goods.buy_info" class="flex items-start py-[18rpx]">
+					<text class="text-[26rpx] text-[#999] w-[140rpx]">购买须知</text>
+					<text class="text-[26rpx] text-[#333] flex-1 leading-[38rpx]">{{ detail.goods.buy_info }}</text>
+				</view>
+			</view>
+
 			<view class="px-[24rpx]">
 				<view class="rounded-lg bg-[#fff] mb-[20rpx]">
 					<view @click="buyFn" v-if="detail.skuList && detail.skuList?.length>1"
@@ -127,10 +186,14 @@
 				</view>
 				<view class="rounded-lg bg-[#fff] mb-[24rpx] px-[25rpx] pt-[30rpx] pb-[6rpx]" v-if="detail.goods.buy_type == 'reservation' && detail.goods?.price_list?.length"
 					>
-					<view class="flex justify-between items-center mb-[25rpx]">
+					<view class="flex justify-between items-center mb-[25rpx]" @click="priceListOpen = !priceListOpen">
 						<view class="text-[30rpx] font-bold">价目表</view>
+						<view class="text-[24rpx] text-[#999] flex items-center">
+							<text>{{ priceListOpen ? '收起' : '展开' }}</text>
+							<text class="nc-iconfont nc-icon-youV6xx text-[22rpx] ml-[6rpx] hs-arrow" :class="{ 'hs-arrow--open': priceListOpen }"></text>
+						</view>
 					</view>
-					<view class="my-[15rpx]">
+					<view class="my-[15rpx]" v-show="priceListOpen">
 						<view class="scheduling-content mt-2">
 						    <view v-if="detail.goods.price_list && detail.goods?.price_list?.length">
 						        <uni-table border stripe :emptyText="t('noMore')">
@@ -189,10 +252,11 @@
 												<u-icon name="star" v-else></u-icon>
 											</view>
 										</view>
-										<view class="flex items-center">
-											<view class="text-[#999] text-[24rpx]">
+										<view class="flex items-center flex-wrap">
+											<view class="text-[#999] text-[24rpx] mr-[10rpx]" v-if="item.level && item.level.level_name && item.level.level_name != '默认等级'">
 												{{item.level.level_name}}
 											</view>
+											<text v-for="(q, qi) in techQualifications(item)" :key="qi" class="hs-tech-qual mr-[8rpx]">{{ q }}</text>
 										</view>
 									</view>
 								</view>
@@ -203,7 +267,8 @@
 										{{ item.category_name }}
 									</view>
 								</view>
-								<view class="flex mt-[25rpx] justify-between  w-[50vw]">
+								<view class="hs-tech-quote mt-[16rpx]">{{ techQuoteNote }}</view>
+								<view class="flex mt-[16rpx] justify-between  w-[50vw]">
 									<view class="flex items-center w-[100%]">
 										<view
 											class="pr-[10rpx] bg-[#F5FFF6] p-[10rpx] !text-[var(--primary-color)] rounded-[5rpx] text-[26rpx] mr-[15rpx]">
@@ -313,8 +378,9 @@
 					</view>
 				</view>
 				<view class="my-[24rpx] py-[30rpx] px-[25rpx] bg-[#fff] rounded-lg">
-					<view class="text-[30rpx] text-[#111] pb-[25rpx] border-bottom-style mb-[25rpx]">
-						一键下单  按约上门
+					<view class="text-[30rpx] text-[#111] pb-[25rpx] border-bottom-style mb-[25rpx] flex items-center justify-between">
+						<text>{{ detail.goods.buy_type == 'reservation' ? '预约服务流程' : '一口价服务流程' }}</text>
+						<text class="text-[22rpx] text-[#999] font-normal">{{ detail.goods.buy_type == 'reservation' ? '先预约 · 师傅报价 · 确认后服务' : '明码标价 · 下单即约 · 按约上门' }}</text>
 					</view>
 					<view class="flex justify-between  mb-[40rpx]">
 						<view class="flex flex-col justify-center items-center">
@@ -326,7 +392,7 @@
 								01
 							</view>
 							<view class="text-[26rpx]">
-								提交订单
+								{{ detail.goods.buy_type == 'reservation' ? '提交预约' : '提交订单' }}
 							</view>
 						</view>
 						<view class="h-[90rpx] flex items-center justify-center">
@@ -342,7 +408,7 @@
 								02
 							</view>
 							<view class="text-[26rpx]">
-								预约时间
+								{{ detail.goods.buy_type == 'reservation' ? '师傅上门报价' : '选择上门时间' }}
 							</view>
 						</view>
 						<view class="h-[90rpx] flex items-center justify-center">
@@ -358,7 +424,7 @@
 								03
 							</view>
 							<view class="text-[26rpx]">
-								支付订单
+								{{ detail.goods.buy_type == 'reservation' ? '确认报价并支付' : '支付订单' }}
 							</view>
 						</view>
 						<view class="h-[90rpx] flex items-center justify-center">
@@ -374,7 +440,7 @@
 								04
 							</view>
 							<view class="text-[26rpx]">
-								开始服务
+								{{ detail.goods.buy_type == 'reservation' ? '开始服务' : '师傅上门服务' }}
 							</view>
 						</view>
 					</view>
@@ -440,6 +506,29 @@
 						</view>
 					</view>
 				</view>
+				<view v-if="serviceProcess.length" class="my-[24rpx] py-[30rpx] px-[25rpx] bg-[#fff] rounded-lg">
+					<view class="text-[30rpx] text-[#111] pb-[25rpx] border-bottom-style mb-[20rpx] flex items-center justify-between">
+						<text>流程说明</text>
+						<text class="text-[22rpx] text-[#999] font-normal">{{ detail.goods.buy_type == 'reservation' ? '预约服务' : '一口价服务' }}</text>
+					</view>
+					<view v-for="(sp, spi) in serviceProcess" :key="spi" class="flex items-start mb-[18rpx]">
+						<view class="hs-step-num mr-[14rpx]">{{ sp.step || (spi + 1) }}</view>
+						<view class="flex-1">
+							<view class="text-[26rpx] text-[#333] font-500">{{ sp.title }}</view>
+							<view v-if="sp.desc" class="text-[24rpx] text-[#888] leading-[36rpx] mt-[4rpx]">{{ sp.desc }}</view>
+						</view>
+					</view>
+				</view>
+				<view class="my-[24rpx] py-[30rpx] px-[25rpx] bg-[#fff] rounded-lg">
+					<view class="text-[30rpx] text-[#111] pb-[25rpx] border-bottom-style mb-[20rpx]">服务与验收标准</view>
+					<view v-for="(st, si) in acceptanceStandards" :key="si" class="flex items-start mb-[18rpx]">
+						<view class="hs-std-dot mt-[12rpx] mr-[14rpx]"></view>
+						<view class="flex-1">
+							<view class="text-[26rpx] text-[#333] font-500">{{ st.title }}</view>
+							<view class="text-[24rpx] text-[#888] leading-[36rpx] mt-[4rpx]">{{ st.desc }}</view>
+						</view>
+					</view>
+				</view>
 				<view class="flex justify-between bg-white px-3 py-2 fixed bottom-0 left-0 right-0 body-bottom z-index-9">
 					<view class="flex items-center">
 						<view class="flex flex-col items-center mr-[44rpx]"
@@ -481,7 +570,17 @@
                         <text class="text-[24rpx] text-[#454545] mt-1">收藏</text>
                     </view> -->
 					</view>
-					<u-button :customStyle="{ marginLeft:'8rpx', borderRadius:'38rpx',flex: '1'}"
+					<view v-if="showDualAction" class="flex flex-1 ml-[8rpx] hs-dual-btn">
+						<view class="hs-dual-btn__single" @click="toOrder(detail)">
+							<text class="text-[22rpx]">￥{{ Number(detail.price).toFixed(2) }}</text>
+							<text class="text-[26rpx] font-500">单独购买</text>
+						</view>
+						<view class="hs-dual-btn__activity" @click="goActivity">
+							<text class="text-[22rpx]">￥{{ Number(activityInfo.price).toFixed(2) }}</text>
+							<text class="text-[26rpx] font-500">{{ activityInfo.type === 'seckill' ? '秒杀抢购' : '发起拼团' }}</text>
+						</view>
+					</view>
+					<u-button v-else :customStyle="{ marginLeft:'8rpx', borderRadius:'38rpx',flex: '1'}"
 						:color="detail.goods.status ? 'var(--primary-color)' :'#999'" size="16"
 						:text="detail.goods.status ? (detail.goods.buy_type == 'reservation' ? t('bookNow') : t('orderNow')) : t('delisted')"
 						@click="toOrder(detail)"></u-button>
@@ -540,6 +639,31 @@
 				</view>
 			</view>
 		</u-popup>
+		<!-- 领券弹窗 -->
+		<u-popup :show="couponPopupOpen" mode="bottom" :closeable="true" closeIconSize="40rpx" :round="10" @close="couponPopupOpen=false">
+			<view class="bg-white rounded-t-[24rpx] px-[30rpx] pt-[30rpx] pb-[40rpx]">
+				<view class="text-center text-[32rpx] font-bold text-[#333333] mb-[24rpx]">领取优惠券</view>
+				<scroll-view scroll-y class="hs-coupon-scroll">
+					<view v-for="c in couponList" :key="c.id" class="hs-coupon-item flex items-center mb-[20rpx]">
+						<view class="hs-coupon-item__left flex flex-col items-center justify-center">
+							<view class="flex items-baseline">
+								<text class="text-[24rpx]">￥</text>
+								<text class="text-[44rpx] font-bold price-font">{{ c.coupon_price || Number(c.price) }}</text>
+							</view>
+							<text class="text-[20rpx] mt-[4rpx]">{{ Number(c.min_condition_money) > 0 ? '满' + Number(c.min_condition_money) + '可用' : '无门槛' }}</text>
+						</view>
+						<view class="flex-1 px-[20rpx] min-w-0">
+							<view class="text-[28rpx] text-[#333] font-500 truncate">{{ c.title }}</view>
+							<view class="text-[22rpx] text-[#999] mt-[8rpx]">{{ c.type_name || '优惠券' }}<text v-if="c.end_time"> · 至 {{ couponEndText(c) }}</text></view>
+						</view>
+						<view class="hs-coupon-item__btn" :class="{ 'hs-coupon-item__btn--done': (c.is_receive == 1 || c.is_receive === true || c.can_receive === false || (c.limit_count > 0 && (c.member_receive_count >= c.limit_count || c.received_count >= c.limit_count))) }" @click="claimCoupon(c)">
+							{{ ((c.is_receive == 1 || c.is_receive === true || c.can_receive === false || (c.limit_count > 0 && (c.member_receive_count >= c.limit_count || c.received_count >= c.limit_count)))) ? '已领取' : '立即领取' }}
+						</view>
+					</view>
+					<view v-if="!couponList.length" class="text-center text-[26rpx] text-[#999] py-[40rpx]">暂无可领取的优惠券</view>
+				</scroll-view>
+			</view>
+		</u-popup>
 		<pay ref="payRef" @close="payClose"></pay>
 	</view>
 </template>
@@ -550,6 +674,9 @@
 	import { useLogin } from '@/hooks/useLogin';
 	import { img, redirect, getToken, handleOnloadParams } from '@/utils/common';
 	import { getGoodsDetail, getNearbyTechs, getCardList, getEvaluateList,addbrowseGoods } from '@/addon/home_service/user/api/goods';
+	import { getCouponList, receiveCoupon } from '@/addon/home_service/user/api/coupon';
+	import request from '@/utils/request';
+	import { getInsuranceInfo, getPintuanList, getSeckillList } from '@/addon/home_service/user/api/marketing';
     import { getCollect, setCollect, cancelCollect,collectTechnician,cancelTechnicianCollect } from '@/addon/home_service/user/api/collect';
 	import useMemberStore from '@/stores/member'
 	import { getCardDetail ,orderCreate} from '@/addon/home_service/user/api/card';
@@ -856,6 +983,7 @@
 				return false
 			}
 			detail.value = res.data
+			loadDetailExtras()
 			getNearbyTechsFn()
 			getCardListFn()
 			getEvaluateListFn()
@@ -986,6 +1114,244 @@
 
 	/************* 分享海报-end **************/
 
+
+	// ===================== 商品详情 P0+P1 对齐（价格活动 / 领券 / PICC / 规格 / 标准） =====================
+	const toNum = (v : any) => { const n = Number(v); return isNaN(n) ? 0 : n }
+
+	// 会员价角标：会员价低于售价时展示
+	const showMemberBadge = computed(() => {
+		const mp = toNum(detail.value?.member_price)
+		const p = toNum(detail.value?.price)
+		return mp > 0 && p > 0 && mp < p
+	})
+
+	// 活动节点：优先使用详情接口返回的 activity；缺失时从拼团 / 秒杀列表按 goods_id 匹配（兼容后端未下发 activity）
+	const fallbackActivity = ref<any>(null)
+	const normalizeActivity = (a : any) => {
+		if (!a || typeof a !== 'object') return null
+		const type = String(a.type || a.activity_type || (a.seckill_id ? 'seckill' : (a.pintuan_id ? 'pintuan' : '')))
+		if (type !== 'pintuan' && type !== 'seckill') return null
+		const price = a.min_price ?? a.activity_price ?? a.price ?? (type === 'seckill' ? a.seckill_price : a.pintuan_price)
+		if (!toNum(price)) return null
+		let end = Number(a.end_time_stamp || a.end_time || 0)
+		if (!end && Number(a.countdown) > 0) end = Math.floor(Date.now() / 1000) + Number(a.countdown)
+		if (end > 1e12) end = Math.floor(end / 1000)
+		return {
+			type,
+			id: a.activity_id || (type === 'seckill' ? a.seckill_id : a.pintuan_id) || a.id,
+			price: toNum(price).toFixed(2),
+			original_price: a.original_price ?? a.goods_price ?? detail.value?.price,
+			end_time: end > 0 ? end : 0,
+			pintuan_num: a.pintuan_num || 0,
+			is_single_buy: a.is_single_buy
+		}
+	}
+	const activityInfo = computed(() => {
+		const d : any = detail.value || {}
+		const raw = d.activity || d.goods?.activity || d.activity_info
+		if (raw) {
+			const list = Array.isArray(raw) ? raw : (Array.isArray(raw.list) ? raw.list : [raw])
+			for (const it of list) {
+				const n = normalizeActivity(it)
+				if (n) return n
+			}
+		}
+		return fallbackActivity.value
+	})
+	const loadFallbackActivity = async () => {
+		const gid = Number(detail.value?.goods_id)
+		if (!gid) return
+		const now = Math.floor(Date.now() / 1000)
+		try {
+			const sk : any = await getSeckillList({ page: 1, limit: 50 })
+			for (const act of (sk?.data?.data || [])) {
+				if (act.real_status != 1) continue
+				const g = (act.goods_list || []).find((x : any) => Number(x.goods_id) === gid)
+				if (g) {
+					fallbackActivity.value = normalizeActivity({ ...act, ...g, type: 'seckill', seckill_id: act.seckill_id, end_time: act.end_time })
+					if (fallbackActivity.value) { startCountdown(); return }
+				}
+			}
+		} catch (e) {}
+		try {
+			const pt : any = await getPintuanList({ page: 1, limit: 50 })
+			for (const act of (pt?.data?.data || [])) {
+				if (Number(act.goods_id) !== gid) continue
+				if (act.real_status != 1) continue
+				if (act.end_time && Number(act.end_time) < now) continue
+				fallbackActivity.value = normalizeActivity({ ...act, type: 'pintuan' })
+				if (fallbackActivity.value) { startCountdown(); return }
+			}
+		} catch (e) {}
+	}
+	const showDualAction = computed(() => {
+		return !!activityInfo.value && detail.value?.goods?.buy_type == 'buy' && !!detail.value?.goods?.status
+	})
+	const goActivity = () => {
+		const a : any = activityInfo.value
+		if (!a) return
+		if (a.type === 'seckill') {
+			redirect({ url: '/addon/home_service/user/pages/marketing/seckill/detail', param: { seckill_id: a.id, goods_id: detail.value.goods_id, sku_id: detail.value.sku_id } })
+		} else {
+			redirect({ url: '/addon/home_service/user/pages/marketing/pintuan/detail', param: { pintuan_id: a.id, goods_id: detail.value.goods_id, sku_id: detail.value.sku_id } })
+		}
+	}
+
+	// 倒计时
+	const nowTs = ref(Math.floor(Date.now() / 1000))
+	let countdownTimer : any = null
+	const countdown = computed(() => {
+		const end = Number(activityInfo.value?.end_time || 0)
+		let left = end > 0 ? Math.max(0, end - nowTs.value) : 0
+		const days = Math.floor(left / 86400)
+		left -= days * 86400
+		const pad = (n : number) => (n < 10 ? '0' + n : String(n))
+		return { days, hh: pad(Math.floor(left / 3600)), mm: pad(Math.floor((left % 3600) / 60)), ss: pad(left % 60) }
+	})
+	const stopCountdown = () => {
+		if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null }
+	}
+	const startCountdown = () => {
+		stopCountdown()
+		if (!activityInfo.value?.end_time) return
+		nowTs.value = Math.floor(Date.now() / 1000)
+		countdownTimer = setInterval(() => {
+			nowTs.value = Math.floor(Date.now() / 1000)
+			if (Number(activityInfo.value?.end_time || 0) <= nowTs.value) stopCountdown()
+		}, 1000)
+	}
+
+	// 领券
+	const couponList = ref<any[]>([])
+	const couponPopupOpen = ref(false)
+	const couponTagText = (c : any) => {
+		const price = Number(c.coupon_price || c.price || 0)
+		const min = Number(c.coupon_min_price || c.min_condition_money || 0)
+		return min > 0 ? ('满' + min + '减' + price) : (price + '元无门槛券')
+	}
+	const couponEndText = (c : any) => {
+		const e = c?.valid_type == 2 && c?.valid_end_time ? c.valid_end_time : c?.end_time
+		if (!e) return ''
+		const n = Number(e)
+		if (!isNaN(n) && n > 0) {
+			const d = new Date(n > 1e12 ? n : n * 1000)
+			const pad = (x : number) => (x < 10 ? '0' + x : String(x))
+			return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+		}
+		return String(e).slice(0, 10)
+	}
+	const couponAllReceived = computed(() => couponList.value.length > 0 && couponList.value.every((c : any) => (c.is_receive == 1 || c.is_receive === true || c.can_receive === false || (c.limit_count > 0 && (c.member_receive_count >= c.limit_count || c.received_count >= c.limit_count)))))
+	const loadCoupons = () => {
+		const gid = detail.value?.goods_id
+		if (!gid) return
+		const params : any = { goods_id: gid, page: 1, limit: 20 }
+		if (detail.value?.goods?.goods_category) params.category_id = detail.value.goods.goods_category
+		const legacy = () => getCouponList(params).then((res : any) => {
+			const d = res?.data
+			couponList.value = Array.isArray(d) ? d : (d?.data || [])
+		}).catch(() => { couponList.value = [] })
+		request.get('home_service/goods/' + gid + '/coupons', {}, { showErrorMessage: false } as any).then((res : any) => {
+			const d = res?.data
+			if (d && Array.isArray(d.list)) couponList.value = d.list
+			else if (Array.isArray(d)) couponList.value = d
+			else legacy()
+		}).catch(() => { legacy() })
+	}
+	const openCouponPopup = () => { couponPopupOpen.value = true }
+	const claimingCoupon = ref(false)
+	const claimCoupon = (c : any) => {
+		if ((c.is_receive == 1 || c.is_receive === true || c.can_receive === false || (c.limit_count > 0 && (c.member_receive_count >= c.limit_count || c.received_count >= c.limit_count)))) return
+		if (!getToken()) {
+			couponPopupOpen.value = false
+			useLogin().setLoginBack({ url: '/addon/home_service/user/pages/goods/detail', param: { sku_id: detail.value?.sku_id, goods_id: detail.value?.goods_id } })
+			return
+		}
+		if (claimingCoupon.value) return
+		claimingCoupon.value = true
+		receiveCoupon({ coupon_id: c.id, number: 1 }).then(() => {
+			c.is_receive = 1
+			c.member_receive_count = Number(c.member_receive_count || 0) + 1
+		}).catch(() => {}).finally(() => { claimingCoupon.value = false })
+	}
+
+	// PICC 保障
+	const insuranceInfo = ref<any>(null)
+	const loadInsurance = () => {
+		getInsuranceInfo().then((res : any) => { insuranceInfo.value = res?.data || null }).catch(() => { insuranceInfo.value = null })
+	}
+	const goInsurance = () => {
+		redirect({ url: '/addon/home_service/user/pages/marketing/insurance/info' })
+	}
+
+	// 服务时长 / 价目表 / 规格
+	const durationText = computed(() => {
+		const g : any = detail.value?.goods || {}
+		if (g.duration_text) return String(g.duration_text)
+		const d = toNum(g.duration)
+		if (d <= 0) return ''
+		if (d >= 60 && d % 60 === 0) return '约 ' + (d / 60) + ' 小时'
+		if (d > 60) return '约 ' + Math.floor(d / 60) + ' 小时 ' + (d % 60) + ' 分钟'
+		return '约 ' + d + ' 分钟'
+	})
+	const priceListOpen = ref(true)
+	const selectSpecPill = (item : any) => {
+		if (!item || !item.sku_id) return
+		specSelectFn(item.sku_id)
+	}
+
+	// 服务流程说明（后端 service_process：[{step,title,desc}]）
+	const serviceProcess = computed(() => {
+		const d : any = detail.value || {}
+		const arr = d.service_process || d.goods?.service_process
+		return Array.isArray(arr) ? arr : []
+	})
+
+	// 服务与验收标准
+	const acceptanceStandards = computed(() => {
+		const g : any = detail.value?.goods || {}
+		const apiStd = g.service_standard || detail.value?.service_standard || g.acceptance_standard || detail.value?.acceptance_standard
+		if (Array.isArray(apiStd) && apiStd.length) {
+			return apiStd.map((x : any) => typeof x === 'string' ? { title: x, desc: '' } : { title: x.item || x.title || x.name || '', desc: x.standard || x.desc || x.content || '' })
+		}
+		const list : any[] = []
+		if (g.buy_type == 'reservation') {
+			list.push({ title: '上门检测后报价', desc: '师傅上门检测确认服务项目，按价目表明码报价，用户确认后再施工。' })
+			list.push({ title: '报价透明', desc: '未经用户确认不增加收费项目，附加费用需在订单中单独确认支付。' })
+		} else {
+			list.push({ title: '按所选规格服务', desc: '按订单所选规格与服务时长提供服务，服务内容与页面描述一致。' })
+			list.push({ title: '价格透明', desc: '一口价明码标价，除页面公示的附加费用外不收取其他费用。' })
+		}
+		const gl = Array.isArray(g.guarantee_list) ? g.guarantee_list : []
+		gl.forEach((x : any) => { if (x?.guarantee_title) list.push({ title: x.guarantee_title, desc: x.guarantee_content || '' }) })
+		list.push({ title: '客户验收', desc: '服务完成后由客户现场验收，验收不合格可要求免费返工或申请平台售后。' })
+		return list
+	})
+
+	// 附近师傅资质标签与报价说明
+	const techQualifications = (item : any) => {
+		const tags : string[] = []
+		if (Array.isArray(item?.qualification_tags)) return item.qualification_tags.slice(0, 3)
+		if (item?.real_name) tags.push('实名认证')
+		if (item?.certificate) tags.push('持证上岗')
+		if (item?.category_name?.length) tags.push('技能认证')
+		return tags.slice(0, 3)
+	}
+	const techQuoteNote = computed(() => {
+		return detail.value?.goods?.buy_type == 'reservation'
+			? '报价说明：师傅上门检测后按价目表报价，确认后再施工'
+			: '报价说明：平台一口价明码标价，按所选规格结算'
+	})
+
+	const loadDetailExtras = () => {
+		fallbackActivity.value = null
+		loadCoupons()
+		loadInsurance()
+		const d : any = detail.value || {}
+		if (d.activity || d.goods?.activity || d.activity_info) startCountdown()
+		else loadFallbackActivity()
+	}
+	// ===================== P0+P1 end =====================
+
 	// 价格类型
 	const priceType = ref('') //''=>原价，discount_price=>折扣价，member_price=>会员价
 
@@ -1005,6 +1371,7 @@
 
 	// 关闭预览图片
 	onUnload(() => {
+		stopCountdown()
 		// #ifdef  H5 || APP
 		try {
 			uni.closePreviewImage()
@@ -1143,4 +1510,158 @@
 	.border-style{
 		border: 1rpx solid var(--primary-color)
 	}
+	/* ===== 商品详情 P0+P1 对齐样式 ===== */
+	.hs-member-badge {
+		display: inline-flex;
+		align-items: center;
+		border-radius: 6rpx;
+		overflow: hidden;
+		border: 1rpx solid #E8C28A;
+		line-height: 1;
+	}
+	.hs-member-badge__label {
+		background: linear-gradient(90deg, #3A2E22 0%, #5A4632 100%);
+		color: #F6D9A8;
+		font-size: 20rpx;
+		padding: 6rpx 8rpx;
+		font-weight: 500;
+	}
+	.hs-member-badge__price {
+		background: #FEF3E7;
+		color: #8A5A1E;
+		font-size: 22rpx;
+		padding: 5rpx 8rpx;
+		font-weight: 600;
+	}
+	.hs-act-bar {
+		display: flex;
+		align-items: center;
+		padding: 18rpx 22rpx;
+		border-radius: 16rpx;
+		color: #fff;
+	}
+	.hs-act-bar--pintuan { background: linear-gradient(90deg, #FF6A3D 0%, #FF3D5E 100%); }
+	.hs-act-bar--seckill { background: linear-gradient(90deg, #FF3B30 0%, #FF7A00 100%); }
+	.hs-act-bar__tag {
+		font-size: 22rpx;
+		padding: 4rpx 10rpx;
+		border-radius: 6rpx;
+		background: rgba(255, 255, 255, 0.22);
+		white-space: nowrap;
+	}
+	.hs-act-bar__origin { opacity: 0.8; }
+	.hs-act-bar__cd-label { opacity: 0.9; }
+	.hs-act-bar__cd {
+		background: rgba(0, 0, 0, 0.22);
+		border-radius: 6rpx;
+		font-size: 22rpx;
+		padding: 2rpx 6rpx;
+		min-width: 30rpx;
+		text-align: center;
+	}
+	.hs-act-bar__cd-day { font-size: 22rpx; margin-right: 6rpx; }
+	.hs-act-bar__sep { font-size: 22rpx; margin: 0 4rpx; }
+	.hs-coupon-tag {
+		flex-shrink: 0;
+		font-size: 22rpx;
+		color: #FF4D2D;
+		border: 1rpx solid #FFB3A6;
+		background: #FFF5F2;
+		border-radius: 6rpx;
+		padding: 4rpx 10rpx;
+		line-height: 1.3;
+	}
+	.hs-ins-bar {
+		padding: 16rpx 22rpx;
+		border-radius: 16rpx;
+		background: linear-gradient(90deg, #FFF8EA 0%, #FFFDF7 100%);
+		border: 1rpx solid #F1E0BC;
+	}
+	.hs-ins-bar__badge {
+		flex-shrink: 0;
+		font-size: 20rpx;
+		font-weight: 600;
+		color: #fff;
+		background: linear-gradient(90deg, #C8963E 0%, #A8742A 100%);
+		border-radius: 6rpx;
+		padding: 4rpx 10rpx;
+	}
+	.hs-row-line { border-bottom: 1rpx solid #f5f5f5; }
+	.hs-arrow { display: inline-block; transform: rotate(90deg); transition: transform 0.2s; }
+	.hs-arrow--open { transform: rotate(-90deg); }
+	.hs-tech-qual {
+		font-size: 20rpx;
+		color: #1F8A5B;
+		background: #EAF8F1;
+		border-radius: 4rpx;
+		padding: 2rpx 8rpx;
+		line-height: 1.4;
+	}
+	.hs-tech-quote {
+		font-size: 22rpx;
+		color: #8A6A2A;
+		background: #FFF9EE;
+		border-radius: 6rpx;
+		padding: 8rpx 12rpx;
+	}
+	.hs-step-num {
+		width: 32rpx;
+		height: 32rpx;
+		border-radius: 50%;
+		background: var(--primary-color-light, #EAF8F1);
+		color: var(--primary-color);
+		font-size: 20rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		margin-top: 4rpx;
+	}
+	.hs-std-dot {
+		width: 12rpx;
+		height: 12rpx;
+		border-radius: 50%;
+		background: var(--primary-color);
+		flex-shrink: 0;
+	}
+	.hs-dual-btn {
+		height: 76rpx;
+		border-radius: 38rpx;
+		overflow: hidden;
+	}
+	.hs-dual-btn__single, .hs-dual-btn__activity {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		line-height: 1.2;
+	}
+	.hs-dual-btn__single { background: #FFF1E6; color: #FF6A00; }
+	.hs-dual-btn__activity { background: linear-gradient(90deg, #FF6A3D 0%, #FF3D3D 100%); color: #fff; }
+	.hs-coupon-scroll { max-height: 60vh; }
+	.hs-coupon-item {
+		border-radius: 14rpx;
+		overflow: hidden;
+		background: #FFF7F5;
+		border: 1rpx solid #FFE0D9;
+		min-height: 140rpx;
+	}
+	.hs-coupon-item__left {
+		width: 180rpx;
+		align-self: stretch;
+		background: linear-gradient(135deg, #FF6A3D 0%, #FF3D5E 100%);
+		color: #fff;
+		padding: 16rpx 0;
+	}
+	.hs-coupon-item__btn {
+		flex-shrink: 0;
+		margin-right: 20rpx;
+		font-size: 24rpx;
+		color: #fff;
+		background: #FF4D2D;
+		border-radius: 28rpx;
+		padding: 10rpx 22rpx;
+	}
+	.hs-coupon-item__btn--done { background: #D8D8D8; color: #fff; }
 </style>

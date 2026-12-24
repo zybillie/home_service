@@ -152,7 +152,7 @@ export function useDiyGroup(params: any = {}) {
     })
     onHide(() => {
         isPagesHide.value = true;
-        diyStore.global.bottomTabBar.isShow = false
+        if (diyStore.global && diyStore.global.bottomTabBar) { diyStore.global.bottomTabBar.isShow = false }
     })
 
     // 监听滚动事件

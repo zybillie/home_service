@@ -155,7 +155,7 @@ export function useDiyGroup(params: any = {}) {
     })
     onHide(() => {
         isPagesHide.value = true;
-        diyStore.global.bottomTabBar.isShow = false
+        if (diyStore.global && diyStore.global.bottomTabBar) { diyStore.global.bottomTabBar.isShow = false }
     })
 
     const scrollValStr = ref()
