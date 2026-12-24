@@ -1,6 +1,65 @@
 <template>
     <view :style="warpCss" class="goods-carousel-search-wrap">
-        <view class="relative">
+        <!-- 万师傅 1:1 顶栏 + 搜索栏 + 3.2:1 圆角扁横幅（全字段可 DIY 配置） -->
+        <view v-if="isWanshifuHeader" class="ws-header-1to1">
+            <view class="ws-header-1to1__brand">
+                <text class="ws-header-1to1__logo">{{ brandConfig.title }}</text>
+                <text v-if="brandConfig.slogan" class="ws-header-1to1__slogan">{{ brandConfig.slogan }}</text>
+                <view v-if="brandConfig.showBadge && (brandConfig.badgeHighlight || brandConfig.badgeSuffix)" class="ws-header-1to1__ai">
+                    <text v-if="brandConfig.badgeHighlight" class="ws-header-1to1__ai-hl">{{ brandConfig.badgeHighlight }}</text>{{ brandConfig.badgeSuffix }}
+                </view>
+            </view>
+            <view class="ws-header-1to1__search-row">
+                <view class="ws-header-1to1__loc" @click.stop="locationVal.reposition()">
+                    <text class="ws-header-1to1__loc-txt">{{ headerCityText }}</text>
+                    <text class="ws-header-1to1__loc-tri">▾</text>
+                </view>
+                <view class="ws-header-1to1__search-box" @click.stop="diyStore.toRedirect(diyComponent.search.link)">
+                    <text class="nc-iconfont nc-icon-sousuoV6xx ws-header-1to1__search-icon"></text>
+                    <text class="ws-header-1to1__placeholder">{{ diyComponent.search?.text || '疏通' }}</text>
+                    <view class="ws-header-1to1__search-btn">{{ diyComponent.search?.btnText || '搜索' }}</view>
+                </view>
+            </view>
+            <view v-if="diyComponent.swiper && diyComponent.swiper.control && diyComponent.swiper.list && diyComponent.swiper.list.length" class="ws-header-1to1__banner-wrap">
+                <swiper
+                    class="ws-header-1to1__swiper"
+                    autoplay="true"
+                    circular="true"
+                    :interval="(diyComponent.swiper.interval || 5) * 1000"
+                    :indicator-dots="diyComponent.swiper.list.length > 1"
+                    indicator-color="rgba(255,255,255,0.55)"
+                    indicator-active-color="#ffffff"
+                    @change="swiperChange"
+                >
+                    <swiper-item v-for="(item, index) in diyComponent.swiper.list" :key="item.id || index" @click="diyStore.toRedirect(item.link)">
+                        <image v-if="item.imageUrl" :src="img(item.imageUrl)" mode="aspectFill" class="ws-header-1to1__banner-img" />
+                    </swiper-item>
+                </swiper>
+            </view>
+        </view>
+
+        <!-- 轻喜到家 1:1 顶栏 + 一体化白底圆角搜索条（全字段可 DIY 配置，无顶部大图 Banner） -->
+        <view v-else-if="isQingxiHeader" class="qx-header-1to1">
+            <view class="qx-header-1to1__brand">
+                <text class="qx-header-1to1__logo">{{ brandConfig.title }}</text>
+                <view v-if="brandConfig.showBadge && (brandConfig.slogan || brandConfig.badgeHighlight)" class="qx-header-1to1__tag">
+                    <text v-if="brandConfig.slogan" class="qx-header-1to1__tag-txt">{{ brandConfig.slogan }}</text>
+                    <text v-if="brandConfig.badgeHighlight" class="qx-header-1to1__tag-sheng">{{ brandConfig.badgeHighlight }}</text>
+                </view>
+            </view>
+            <view class="qx-header-1to1__search-bar" @click.stop="diyStore.toRedirect(diyComponent.search.link)">
+                <view class="qx-header-1to1__loc" @click.stop="locationVal.reposition()">
+                    <text class="qx-header-1to1__loc-txt">{{ headerCityText }}</text>
+                    <text class="qx-header-1to1__loc-tri">⌄</text>
+                </view>
+                <view class="qx-header-1to1__divider"></view>
+                <text class="nc-iconfont nc-icon-sousuoV6xx qx-header-1to1__search-icon"></text>
+                <text class="qx-header-1to1__placeholder">{{ diyComponent.search.text || '37元找特惠保洁' }}</text>
+                <svg class="qx-header-1to1__mic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path d="M9 21h6"/></svg>
+            </view>
+        </view>
+
+        <view v-else class="relative">
 			<template v-if="diyStore.mode == 'decorate'">
 			   <view class="h-[46px] w-full">
 			   </view>
@@ -131,6 +190,42 @@ const systemStore = useSystemStore();
 const instance = getCurrentInstance();
 const props = defineProps(['component', 'index', 'global', 'scrollBool']);
 const diyStore = useDiyStore();
+const isWanshifuHeader = computed(() => {
+    const c = diyComponent.value;
+    return String(c?.id || '').startsWith('ws_') || c?.search?.style === 'wanshifu';
+});
+const isQingxiHeader = computed(() => {
+    const c = diyComponent.value;
+    return String(c?.id || '').startsWith('qx_') || c?.search?.style === 'qingxi';
+});
+const brandConfig = computed(() => {
+    const b = diyComponent.value?.brand || {};
+    if (isQingxiHeader.value) {
+        return {
+            title: b.title !== undefined ? b.title : '轻喜到家',
+            slogan: b.slogan !== undefined ? b.slogan : '家政年货节',
+            badgeHighlight: b.badgeHighlight !== undefined ? b.badgeHighlight : '省',
+            badgeSuffix: b.badgeSuffix !== undefined ? b.badgeSuffix : '',
+            showBadge: b.showBadge !== false
+        };
+    }
+    return {
+        title: b.title !== undefined ? b.title : '万师傅',
+        slogan: b.slogan !== undefined ? b.slogan : '价格透明·服务保障',
+        badgeHighlight: b.badgeHighlight !== undefined ? b.badgeHighlight : 'AI',
+        badgeSuffix: b.badgeSuffix !== undefined ? b.badgeSuffix : '版',
+        showBadge: b.showBadge !== false
+    };
+});
+const headerCityText = computed(() => {
+    const city = systemStore.diyAddressInfo?.city;
+    if (city && city !== '定位中') return city;
+    const def = systemStore.defaultPositionAddress;
+    if (def && def !== '定位中') return def;
+    if (diyComponent.value?.search?.defaultCity) return diyComponent.value.search.defaultCity;
+    return isQingxiHeader.value ? '南通市' : '崇川区';
+});
+
 const diyComponent = computed(() => {
     if (diyStore.mode == 'decorate') {
         return diyStore.value[props.index];
@@ -172,6 +267,7 @@ const setModuleLocation = () => {
             if (diyComponent.value?.swiper.swiperStyle != 'style-3') {
                 const query = uni.createSelectorQuery().in(instance);
                 query.select('.fixed-wrap').boundingClientRect((data: any) => {
+                    if (!data) return;
                     moduleHeight.value = (data.height || 0) + 'px';
                 }).exec();
             } else {
@@ -389,7 +485,7 @@ onMounted(() => {
     // 如果是小程序，获取右上角胶囊的尺寸信息，避免导航栏右侧内容与胶囊重叠(支付宝小程序非本API，尚未兼容)
     // #ifdef MP-WEIXIN || MP-BAIDU || MP-TOUTIAO || MP-QQ
     if (diyComponent.value?.positionWay == 'fixed') {
-        if (props.global.topStatusBar.isShow == false) {
+        if (props.global?.topStatusBar?.isShow == false) {
             navbarInnerStyle.value = ''
             let rightButtonWidth = systemStore.menuButtonInfo.width ? systemStore.menuButtonInfo.width * 2 + 'rpx' : '70rpx';
             navbarInnerStyle.value += 'padding-right:calc(' + rightButtonWidth + ' + 30rpx);';
@@ -445,8 +541,8 @@ const getDiyInfoFn = (id: any) => {
 
             let sources = JSON.parse(data.value);
             diyPageData.global = sources.global;
-            diyPageData.global.topStatusBar.isShow = false; // 子页面不需要展示顶部导航栏
-            diyPageData.global.bottomTabBar.isShow = false; // 子页面不需要展示底部导航
+            if (diyPageData.global?.topStatusBar) diyPageData.global.topStatusBar.isShow = false; // 子页面不需要展示顶部导航栏
+            if (diyPageData.global?.bottomTabBar) diyPageData.global.bottomTabBar.isShow = false; // 子页面不需要展示底部导航
             diyPageData.value = sources.value;
 
             diyPageData.value.forEach((item: any, index) => {
@@ -816,5 +912,208 @@ if (componentsScrollVal && (typeof componentsScrollVal == "object")) {
     .swiper-dot-box {
         bottom: 38rpx !important;
     }
+}
+
+/* ===== 1:1 万师傅顶栏 + 3.2:1 扁横幅 ===== */
+.ws-header-1to1 {
+    background: linear-gradient(180deg, #d9f2ff 0%, #eef9ff 68%, #f6f7f9 100%);
+    padding: 22rpx 24rpx 14rpx;
+    box-sizing: border-box;
+}
+.ws-header-1to1__brand {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    margin-bottom: 18rpx;
+}
+.ws-header-1to1__logo {
+    font-size: 40rpx;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: 1rpx;
+}
+.ws-header-1to1__slogan {
+    font-size: 25rpx;
+    font-weight: 600;
+    font-style: italic;
+    color: #1f2937;
+}
+.ws-header-1to1__ai {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 999rpx;
+    padding: 4rpx 16rpx;
+    font-size: 22rpx;
+    font-weight: 700;
+    color: #1f2937;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+.ws-header-1to1__ai-hl {
+    color: #16a34a;
+    margin-right: 2rpx;
+}
+.ws-header-1to1__search-row {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+}
+.ws-header-1to1__loc {
+    display: flex;
+    align-items: center;
+    gap: 4rpx;
+    flex-shrink: 0;
+}
+.ws-header-1to1__loc-txt {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #1f2937;
+    max-width: 140rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ws-header-1to1__loc-tri {
+    font-size: 20rpx;
+    color: #6b7280;
+}
+.ws-header-1to1__search-box {
+    flex: 1;
+    height: 70rpx;
+    background: #ffffff;
+    border: 2rpx solid #4cc3ff;
+    border-radius: 999rpx;
+    display: flex;
+    align-items: center;
+    padding: 4rpx 4rpx 4rpx 22rpx;
+    box-sizing: border-box;
+}
+.ws-header-1to1__search-icon {
+    font-size: 28rpx;
+    color: #9ca3af;
+    margin-right: 10rpx;
+}
+.ws-header-1to1__placeholder {
+    flex: 1;
+    font-size: 26rpx;
+    color: #9ca3af;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ws-header-1to1__search-btn {
+    height: 60rpx;
+    line-height: 60rpx;
+    padding: 0 30rpx;
+    border-radius: 999rpx;
+    background: #2fb5f8;
+    color: #ffffff;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+.ws-header-1to1__banner-wrap {
+    margin-top: 18rpx;
+    border-radius: 20rpx;
+    overflow: hidden;
+}
+.ws-header-1to1__swiper {
+    width: 100%;
+    height: 222rpx;
+    border-radius: 20rpx;
+    overflow: hidden;
+}
+.ws-header-1to1__banner-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 20rpx;
+}
+
+/* ===== 1:1 轻喜到家顶栏 + 一体化白底搜索条（无大图 Banner） ===== */
+.qx-header-1to1 {
+    background: linear-gradient(180deg, #fff5d9 0%, #fffbf0 72%, #ffffff 100%);
+    padding: 22rpx 20rpx 18rpx;
+    box-sizing: border-box;
+}
+.qx-header-1to1__brand {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    margin-bottom: 18rpx;
+}
+.qx-header-1to1__logo {
+    font-size: 40rpx;
+    font-weight: 800;
+    color: #1e293b;
+}
+.qx-header-1to1__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8rpx;
+    background: linear-gradient(90deg, #ff3b4e, #ff5f43);
+    color: #ffffff;
+    border-radius: 999rpx;
+    padding: 4rpx 14rpx;
+}
+.qx-header-1to1__tag-txt {
+    font-size: 22rpx;
+    font-weight: 700;
+}
+.qx-header-1to1__tag-sheng {
+    width: 30rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    text-align: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    font-size: 18rpx;
+    font-weight: 700;
+}
+.qx-header-1to1__search-bar {
+    height: 76rpx;
+    background: #ffffff;
+    border-radius: 999rpx;
+    padding: 0 24rpx;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4rpx 14rpx rgba(0, 0, 0, 0.04);
+    box-sizing: border-box;
+}
+.qx-header-1to1__loc {
+    display: flex;
+    align-items: center;
+    gap: 4rpx;
+    flex-shrink: 0;
+}
+.qx-header-1to1__loc-txt {
+    font-size: 27rpx;
+    font-weight: 600;
+    color: #1f2937;
+}
+.qx-header-1to1__loc-tri {
+    font-size: 22rpx;
+    color: #6b7280;
+}
+.qx-header-1to1__divider {
+    width: 2rpx;
+    height: 28rpx;
+    background: #e5e7eb;
+    margin: 0 18rpx;
+}
+.qx-header-1to1__search-icon {
+    font-size: 28rpx;
+    color: #9ca3af;
+    margin-right: 10rpx;
+}
+.qx-header-1to1__placeholder {
+    flex: 1;
+    font-size: 26rpx;
+    color: #9ca3af;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.qx-header-1to1__mic {
+    font-size: 26rpx;
+    color: #9ca3af;
+    margin-left: 10rpx;
 }
 </style>

@@ -5,7 +5,7 @@
 			<view class="wsf-ord-nav">
 				<text class="wsf-ord-title">订单</text>
 				<view class="wsf-ord-cart-btn" @click="redirect({ url: '/addon/home_service/user/pages/goods/category' })">
-					<text class="wsf-ord-cart-ico">🛒</text>
+					<text class="nc-iconfont nc-icon-gouwucheV6xx wsf-ord-cart-ico"></text>
 				</view>
 			</view>
 			<view class="wsf-ord-tabs">
@@ -41,7 +41,7 @@
 				<view class="wsf-ord-illus">
 					<view class="wsf-ord-balloon wsf-ord-balloon--lg"></view>
 					<view class="wsf-ord-balloon wsf-ord-balloon--sm"></view>
-					<text class="wsf-ord-person">🧍</text>
+					<text class="nc-iconfont nc-icon-wodeV6xx1 wsf-ord-person"></text>
 				</view>
 				<text class="wsf-ord-empty-tip">你还没有登录哦~</text>
 				<view class="wsf-ord-login-btn" @click="redirect({ url: '/app/pages/auth/login' })">
@@ -73,7 +73,7 @@
 		<!-- 右下角可选订阅通知浮标 -->
 		<view v-if="showWsfSubscribe" class="wsf-ord-sub-fab">
 			<text class="wsf-ord-sub-fab__close" @click.stop="showWsfSubscribe = false">×</text>
-			<text class="wsf-ord-sub-fab__ico">📱</text>
+			<text class="nc-iconfont nc-icon-xiaoxiV6xx wsf-ord-sub-fab__ico"></text>
 			<view class="wsf-ord-sub-fab__pill">
 				<text class="wsf-ord-sub-fab__text">订阅通知</text>
 			</view>
@@ -87,7 +87,7 @@
 			<text class="qx-cal-nav__title">服务日程</text>
 		</view>
 		<view class="qx-cal-addr-row" @click="redirect({ url: '/addon/home_service/user/pages/address/index' })">
-			<text class="qx-cal-addr-pin">📍</text>
+			<text class="nc-iconfont nc-icon-dingweiV6xx qx-cal-addr-pin"></text>
 			<text class="qx-cal-addr-text">服务地址</text>
 			<text class="qx-cal-addr-arrow">⌄</text>
 		</view>
@@ -118,7 +118,7 @@
 			</view>
 			<view class="qx-cal-legend">
 				<view class="qx-cal-legend-item">
-					<text class="qx-cal-legend-gift">🎁</text>
+					<text class="nc-iconfont nc-icon-liwuV6xx qx-cal-legend-gift"></text>
 					<text class="qx-cal-legend-text">待评价</text>
 				</view>
 				<view class="qx-cal-legend-item">
@@ -131,7 +131,7 @@
 		<!-- 日程空态区 -->
 		<view class="qx-cal-empty">
 			<view class="qx-cal-empty-box">
-				<text class="qx-cal-empty-ico">📦</text>
+				<text class="nc-iconfont nc-icon-dingdanliebiao qx-cal-empty-ico"></text>
 			</view>
 			<text v-if="isLoggedIn && list.length" class="qx-cal-empty-text">共 {{ list.length }} 条服务排班</text>
 		</view>
@@ -508,7 +508,8 @@
 		getOrderStatusFn();
 	
 		uni.setNavigationBarTitle({
-			title: '订单列表'
+			title: '订单列表',
+			fail: () => {}
 		});
 	});
 	onShow(() => {
@@ -517,7 +518,8 @@
 			getMescroll().resetUpScroll()
 		}
 		uni.setNavigationBarTitle({
-			title: '订单列表'
+			title: '订单列表',
+			fail: () => {}
 		});
 	})
 	const orderStateIndex = ref(0)

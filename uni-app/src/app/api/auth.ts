@@ -7,7 +7,7 @@ export function usernameLogin(data: AnyObject) {
     if (uni.getStorageSync('pid')) {
         data.pid = uni.getStorageSync('pid');
     }
-    return request.get('login', data, { showErrorMessage: true })
+    return request.post('login', data, { showErrorMessage: true })
 }
 
 /**

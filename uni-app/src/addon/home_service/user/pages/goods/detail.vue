@@ -1001,7 +1001,8 @@
 				url: detail.value.goods.goods_cover_thumb_mid
 			}
 			uni.setNavigationBarTitle({
-				title: detail.value.goods.goods_name
+				title: detail.value.goods.goods_name,
+				fail: () => {}
 			})
 
 			addbrowseGoodsFn()
@@ -1028,7 +1029,7 @@
 			goods_id:detail.value.goods_id 
 		}
 		addbrowseGoods(params).then((res)=>{
-		})
+		}).catch(() => {})
 	}
 	// 订单计算创建
 	let orderData = {
@@ -1374,7 +1375,8 @@
 		stopCountdown()
 		// #ifdef  H5 || APP
 		try {
-			uni.closePreviewImage()
+			const previewTask : any = uni.closePreviewImage({ fail: () => {} } as any)
+			if (previewTask && typeof previewTask.catch === 'function') previewTask.catch(() => {})
 		} catch (e) {
 
 		}

@@ -1,5 +1,189 @@
 <template>
-	<view class="min-h-screen category" :style="themeColor()">
+	<!-- 万师傅 1:1 全部服务/二级分类页 -->
+	<view v-if="siteStyle === 'wanshifu'" class="wsf-cat-page" :style="[themeColor(), catThemeVars]">
+		<view class="wsf-cat-header">
+			<view class="wsf-cat-search-row">
+				<view v-if="catConfig.show_city_selector !== false" class="wsf-cat-city" @click="redirect({ url: '/addon/home_service/user/pages/address/index' })">
+					<text class="wsf-cat-city__text">{{ headerCityText }}</text>
+					<text class="wsf-cat-city__arrow">▾</text>
+				</view>
+				<view class="wsf-cat-search-box">
+					<image class="wsf-cat-search-ico" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C27F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E" mode="aspectFit" />
+					<input
+						class="wsf-cat-search-ipt"
+						type="text"
+						v-model="searchName"
+						:placeholder="catConfig.search_placeholder || '打孔/开孔'"
+						confirm-type="search"
+						@confirm="searchNameFn"
+					/>
+				</view>
+			</view>
+
+			<!-- 一级分类横排 5 列图标 + 展开 -->
+			<view v-if="catConfig.show_top_level_bar !== false" class="wsf-cat-l1-wrap">
+				<scroll-view scroll-x="true" class="wsf-cat-l1-scroll" :show-scrollbar="false">
+					<view class="wsf-cat-l1-row">
+						<view
+							v-for="(item, idx) in wsfL1List"
+							:key="item.category_id || idx"
+							class="wsf-cat-l1-item"
+							:class="{ 'wsf-cat-l1-item--active': idx === cateIndex }"
+							@click="onWsfL1Click(item, idx)"
+						>
+							<view class="wsf-cat-l1-ico-wrap" :class="{ 'wsf-cat-l1-ico-wrap--active': idx === cateIndex }">
+								<image :src="img(item.image)" mode="aspectFit" class="wsf-cat-l1-ico" />
+							</view>
+							<view class="wsf-cat-l1-label" :class="{ 'wsf-cat-l1-label--active': idx === cateIndex }">
+								<text class="wsf-cat-l1-label__text">{{ item.category_name }}</text>
+							</view>
+						</view>
+					</view>
+				</scroll-view>
+				<view class="wsf-cat-expand-btn" @click="showWsfAllCats = !showWsfAllCats">
+					<text class="wsf-cat-expand-btn__text">展</text>
+					<text class="wsf-cat-expand-btn__text">开</text>
+					<text class="wsf-cat-expand-btn__ico">≡</text>
+				</view>
+			</view>
+		</view>
+
+		<!-- 展开全部一级分类弹层 -->
+		<view v-if="showWsfAllCats" class="wsf-cat-drawer-mask" @click="showWsfAllCats = false">
+			<view class="wsf-cat-drawer" @click.stop>
+				<view class="wsf-cat-drawer__head">
+					<text class="wsf-cat-drawer__title">全部服务分类</text>
+					<text class="wsf-cat-drawer__close" @click="showWsfAllCats = false">✕</text>
+				</view>
+				<view class="wsf-cat-drawer__grid">
+					<view
+						v-for="(item, idx) in wsfL1List"
+						:key="idx"
+						class="wsf-cat-drawer__item"
+						:class="{ 'wsf-cat-drawer__item--active': idx === cateIndex }"
+						@click="onWsfL1Click(item, idx); showWsfAllCats = false"
+					>
+						<text>{{ item.category_name }}</text>
+					</view>
+				</view>
+			</view>
+		</view>
+
+		<!-- 主体左右分栏：左二级导航 + 右 3 列实物图标网格 -->
+		<view class="wsf-cat-body">
+			<view class="wsf-cat-left">
+				<view
+					v-for="(sub, sIdx) in wsfL2List"
+					:key="sub.category_id || sIdx"
+					class="wsf-cat-left-item"
+					:class="{ 'wsf-cat-left-item--active': sIdx === subActive }"
+					@click="onWsfL2Click(sIdx, sub)"
+				>
+					<view v-if="sIdx === subActive" class="wsf-cat-left-bar"></view>
+					<text v-if="sub.badge" class="wsf-cat-left-badge">{{ sub.badge }}</text>
+					<text class="wsf-cat-left-text">{{ sub.category_name }}</text>
+				</view>
+			</view>
+
+			<view class="wsf-cat-right">
+				<view class="wsf-cat-grid" :style="catGridStyle">
+					<view
+						v-for="(g, gIdx) in wsfGridItems"
+						:key="g.goods_id || gIdx"
+						class="wsf-cat-grid-item"
+						@click="onWsfGridClick(g)"
+					>
+						<view class="wsf-cat-grid-img-box">
+							<image :src="img(g.image)" mode="aspectFit" class="wsf-cat-grid-img" />
+						</view>
+						<text class="wsf-cat-grid-title">{{ g.title }}</text>
+					</view>
+				</view>
+				<view class="h-[180rpx]"></view>
+			</view>
+		</view>
+
+		<!-- 底部悬浮客服条 + 购物车浮标 -->
+		<view v-if="showWsfFloatTip && catConfig.show_service_bar !== false" class="wsf-cat-float-tip">
+			<text class="wsf-cat-float-tip__text">{{ serviceBarParts.prefix }}</text>
+			<text v-if="serviceBarParts.link" class="wsf-cat-float-tip__link" @click="redirect({ url: '/addon/home_service/user/pages/member/help/help' })">{{ serviceBarParts.link }}</text>
+			<text class="wsf-cat-float-tip__close" @click="showWsfFloatTip = false">×</text>
+		</view>
+		<view v-if="catConfig.show_cart_fab !== false" class="wsf-cat-cart-fab" @click="redirect({ url: '/addon/home_service/user/pages/order/list' })">
+			<image class="wsf-cat-cart-fab__ico" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C27F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L21 7H6'/%3E%3C/svg%3E" mode="aspectFit" />
+		</view>
+		<view class="cat-tabbar-slot"><tabbar /></view>
+	</view>
+
+	<!-- 轻喜到家 1:1 全部商品/分类页 -->
+	<view v-else-if="siteStyle === 'qingxi'" class="qx-cat-page" :style="[themeColor(), catThemeVars]">
+		<view class="qx-cat-header">
+			<view class="qx-cat-title-bar">
+				<text class="qx-cat-title">{{ catConfig.page_title || '全部商品' }}</text>
+			</view>
+			<view class="qx-cat-search-bar">
+				<image class="qx-cat-search-ico" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A9099' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E" mode="aspectFit" />
+				<input
+					class="qx-cat-search-ipt"
+					type="text"
+					v-model="searchName"
+					:placeholder="catConfig.search_placeholder || '37元找特惠保洁'"
+					confirm-type="search"
+					@confirm="searchNameFn"
+				/>
+				<view class="qx-cat-search-divider"></view>
+				<image class="qx-cat-search-mic" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A9099' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5 10a7 7 0 0 0 14 0'/%3E%3Cline x1='12' y1='17' x2='12' y2='21'/%3E%3Cline x1='8' y1='21' x2='16' y2='21'/%3E%3C/svg%3E" mode="aspectFit" />
+			</view>
+		</view>
+
+		<view class="qx-cat-body">
+			<view class="qx-cat-left">
+				<view
+					v-for="(item, idx) in qxL1List"
+					:key="item.category_id || idx"
+					class="qx-cat-left-item"
+					:class="{ 'qx-cat-left-item--active': idx === cateIndex }"
+					@click="onQxL1Click(item, idx)"
+				>
+					<view v-if="idx === cateIndex" class="qx-cat-left-bar"></view>
+					<text class="qx-cat-left-text">{{ item.category_name }}</text>
+				</view>
+			</view>
+
+			<view class="qx-cat-right">
+				<view v-if="catConfig.show_banner !== false" class="qx-cat-banner-wrap" @click="redirect({ url: catConfig.banner_link || '/addon/home_service/user/pages/goods/list' })">
+					<image :src="img(qxCurrentBanner)" mode="aspectFill" class="qx-cat-banner" />
+				</view>
+
+				<view v-for="(sec, sIdx) in qxSections" :key="sIdx" class="qx-cat-section">
+					<view class="qx-cat-sec-head">
+						<view class="qx-cat-sec-line"></view>
+						<text class="qx-cat-sec-title">{{ sec.title }}</text>
+						<view class="qx-cat-sec-line"></view>
+					</view>
+					<view class="qx-cat-grid" :style="catGridStyle">
+						<view
+							v-for="(g, gIdx) in sec.items"
+							:key="g.goods_id || gIdx"
+							class="qx-cat-grid-item"
+							@click="onQxGridClick(g)"
+						>
+							<image :src="img(g.image)" mode="aspectFill" class="qx-cat-grid-img" />
+							<text class="qx-cat-grid-title">{{ g.title }}</text>
+						</view>
+					</view>
+				</view>
+				<view v-if="!qxSections.length" class="qx-cat-empty">
+					<text class="qx-cat-empty-text">{{ qxGoodsLoading ? '加载中...' : '该分类暂无服务' }}</text>
+				</view>
+				<view class="h-[140rpx]"></view>
+			</view>
+		</view>
+		<view class="cat-tabbar-slot"><tabbar /></view>
+	</view>
+
+	<!-- 默认 100000 原版分类页（保持不变） -->
+	<view v-else class="min-h-screen category" :style="themeColor()">
 		<carousel-search :scrollBool="1"   @typeKeyChange="handleTypeKeyChange"  @categoryChange="handleCategoryChange" />
 		<view class="search-box z-999 bg-[#fff] fixed top-0 left-0 right-0 box-border h-[100rpx] flex "
 			:style="{marginTop:navHeight + 'px'}">
@@ -18,7 +202,7 @@
 						  @click="firstLevelClick(item, index)">
 						<view class=" flex justify-center flex-col items-center relative px-[15rpx] text-[28rpx] leading-[1.8] " :style="{paddingLeft: index == 0 ? '0' : ''}">
 							<view class="name truncate max-w-[180rpx] leading-[1.5]">{{ item.category_name }}</view>
-							<image v-if="index == cateIndex" class="block w-[40rpx] h-[40rpx] absolute z-index-99 top-[20rpx]" :src="img('/addon/home_service/diy/index/manygoodslist_active.png')" mode=""></image>
+							<view v-if="index == cateIndex" class="w-[36rpx] h-[6rpx] rounded-full bg-[var(--primary-color)] mt-[4rpx]"></view>
 						</view>
 					</view>
 				</scroll-view>
@@ -40,7 +224,7 @@
 						</scroll-view>
 					</view>
 					<view class="pl-[182rpx] pt-[20rpx]" style="width: calc(100% - 182rpx)">
-						<view class="mr-[16rpx] !ml-[5rpx] mb-[20rpx]">
+						<view class="mr-[16rpx] !ml-[5rpx] mb-[20rpx]" v-if="tabsData[tabActive]?.adv_image_thumb_mid">
 							<up-image width="100%" height="200rpx" radius="10rpx" :src="img(tabsData[tabActive].adv_image_thumb_mid)"
 								mode="aspectFill">
 								<template #error>
@@ -145,16 +329,16 @@
 									<view class="flex flex-wrap">
 										<view class="relative z-10 flex flex-wrap">
 											<text v-for="(skill, idx) in technician.category_name"
-												class="text-[24rpx] bg-[#f5fff3] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx]"
+												class="text-[24rpx] bg-[var(--primary-color-light)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx]"
 												v-show="idx < 2">{{ skill.category_name }}</text>
 											<text v-if="technician.category_name.length >= 3 && !technician.showMoreTag"
 												@click.stop="technician.showMoreTag = true"
-												class="text-[24rpx] bg-[#f5fff3] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx]">...</text>
+												class="text-[24rpx] bg-[var(--primary-color-light)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx]">...</text>
 											<text v-for="(skill, idx) in technician.category_name"
-												class="text-[24rpx] bg-[#f5fff3] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx]"
+												class="text-[24rpx] bg-[var(--primary-color-light)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx]"
 												v-show="idx >= 2 && technician.showMoreTag">{{ skill.category_name }}</text>
 											<text v-if="technician.showMoreTag" @click.stop="technician.showMoreTag = false"
-												class="text-[24rpx] bg-[#f5fff3] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx] flex items-center leading-1"><text
+												class="text-[24rpx] bg-[var(--primary-color-light)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx] flex items-center leading-1"><text
 													class="iconfont iconshangV6xx-1"></text></text>
 										</view>
 									</view>
@@ -176,8 +360,8 @@
 
 <script setup lang="ts">
 	import { ref, computed, watch, nextTick } from 'vue'
-	import { img, redirect, getToken } from '@/utils/common'
-	import { getGoodsList, getCategory } from '@/addon/home_service/user/api/goods'
+	import { img, redirect, getToken, getSiteId } from '@/utils/common'
+	import { getGoodsList, getCategory, getCategoryConfig } from '@/addon/home_service/user/api/goods'
 	import carouselSearch from '@/addon/home_service/user/pages/goods/components/carousel-search/index.vue';
 	import MescrollBody from '@/components/mescroll/mescroll-body/mescroll-body.vue'
 	import MescrollEmpty from '@/components/mescroll/mescroll-empty/mescroll-empty.vue'
@@ -553,6 +737,228 @@
 			topScrollIntoView.value = 'a' + newIndex
 		})
 	})
+	// ====== 后台可配「分类页排版设置」实时驱动 ======
+	const catConfig = ref<Record<string, any>>({});
+	const loadCategoryConfig = () => {
+		getCategoryConfig().then((res: any) => {
+			if (res && res.data && typeof res.data === 'object') {
+				catConfig.value = res.data;
+				if (res.data.page_title && topTabbarData && typeof topTabbarData === 'object') {
+					topTabbarData.title = res.data.page_title;
+				}
+			}
+		}).catch(() => {});
+	};
+	loadCategoryConfig();
+
+	const siteStyle = computed(() => {
+		const tpl = String(catConfig.value.template || '');
+		if (tpl === 'wanshifu' || tpl === 'qingxi' || tpl === 'default') return tpl;
+		const sid = String(getSiteId('') || '');
+		if (sid === '100001') return 'wanshifu';
+		if (sid === '100002') return 'qingxi';
+		return 'default';
+	});
+
+	const catGridStyle = computed(() => {
+		const cols = Math.min(4, Math.max(2, Number(catConfig.value.grid_columns) || 3));
+		return { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` };
+	});
+
+	const catThemeVars = computed(() => {
+		const primary = catConfig.value.primary_color || (siteStyle.value === 'qingxi' ? '#1677FF' : '#00C27F');
+		return { '--cat-primary': primary };
+	});
+
+	const serviceBarParts = computed(() => {
+		const raw = String(catConfig.value.service_bar_text || '没找到想要的服务？试试联系客服>');
+		const idx = raw.indexOf('联系客服');
+		if (idx !== -1) {
+			return { prefix: raw.slice(0, idx).trim(), link: raw.slice(idx).replace('>', '›') };
+		}
+		return { prefix: raw, link: '' };
+	});
+
+	const headerCityText = computed(() => {
+		const addr: any = systemStore.diyAddressInfo || {};
+		const city = addr.district || addr.city || '';
+		if (!city || city.includes('定位')) return catConfig.value.default_city || '崇川区';
+		return city;
+	});
+
+	const showWsfAllCats = ref(false);
+	const showWsfFloatTip = ref(true);
+
+	const WSF_FALLBACK_L1 = [
+		{ category_id: 9, category_name: '上门安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_wsf/wsf_icon_01.png' },
+		{ category_id: 10, category_name: '专业维修', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_wsf/wsf_icon_02.png' },
+		{ category_id: 11, category_name: '清洗保洁', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_wsf/wsf_icon_03.png' },
+		{ category_id: 12, category_name: '房屋修缮', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_wsf/wsf_icon_04.png' },
+		{ category_id: 20, category_name: '疏通打孔', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_wsf/wsf_icon_14.png' }
+	];
+
+	const WSF_FALLBACK_L2 = [
+		{ category_id: 0, category_name: '热门服务' },
+		{ category_id: 1, category_name: '家电安装' },
+		{ category_id: 2, category_name: '电路灯具' },
+		{ category_id: 3, category_name: '厨卫洁具' },
+		{ category_id: 4, category_name: '家具安装', badge: '拆搬运扔' },
+		{ category_id: 5, category_name: '门/窗/锁' },
+		{ category_id: 6, category_name: '窗帘衣架' },
+		{ category_id: 7, category_name: '地面墙体' }
+	];
+
+	const WSF_CAT_ICONS = [
+		{ title: '宜家组装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_ikea.png' },
+		{ title: '空调安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_ac.png' },
+		{ title: '吸顶灯安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_lamp.png' },
+		{ title: '开关插座安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_switch.png' },
+		{ title: '线路新装/改造', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_wire.png' },
+		{ title: '装饰字画打孔安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_art.png' },
+		{ title: '厨房烟道口止逆阀安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_valve.png' },
+		{ title: '窗帘安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_curtain.png' },
+		{ title: '电视安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_tv.png' },
+		{ title: '马桶安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_toilet.png' },
+		{ title: '门安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_door.png' },
+		{ title: '柜类安装', image: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/wsf/wsf_cat_cabinet.png' }
+	];
+
+	const wsfL1List = computed(() => {
+		if (Array.isArray(tabsData.value) && tabsData.value.length) {
+			return tabsData.value.map((item: any, idx: number) => ({
+				...item,
+				image: item.image || WSF_FALLBACK_L1[idx % WSF_FALLBACK_L1.length].image
+			}));
+		}
+		return WSF_FALLBACK_L1;
+	});
+
+	const wsfL2List = computed(() => {
+		const cur: any = wsfL1List.value[cateIndex.value];
+		if (cur && Array.isArray(cur.children) && cur.children.length) {
+			return cur.children;
+		}
+		return WSF_FALLBACK_L2;
+	});
+
+	const wsfGridItems = computed(() => {
+		if (Array.isArray(list.value) && list.value.length >= 6) {
+			return list.value.map((g: any, idx: number) => ({
+				goods_id: g.goods_id,
+				goods_sku: g.goods_sku,
+				title: g.goods_name,
+				image: g.goods_cover_thumb_small || g.goods_cover || WSF_CAT_ICONS[idx % WSF_CAT_ICONS.length].image
+			}));
+		}
+		const base = WSF_CAT_ICONS;
+		const offset = (cateIndex.value * 2 + subActive.value) % base.length;
+		return [...base.slice(offset), ...base.slice(0, offset)];
+	});
+
+	const onWsfL1Click = (item: any, idx: number) => {
+		cateIndex.value = idx;
+		tabActive.value = idx;
+		subActive.value = 0;
+		category_id.value = item.category_id || '';
+	};
+
+	const onWsfL2Click = (idx: number, sub: any) => {
+		subActive.value = idx;
+		if (sub.category_id) category_id.value = sub.category_id;
+	};
+
+	const onWsfGridClick = (g: any) => {
+		if (g.goods_sku?.sku_id) {
+			redirect({ url: '/addon/home_service/user/pages/goods/detail', param: { sku_id: g.goods_sku.sku_id } });
+		} else {
+			redirect({ url: '/addon/home_service/user/pages/goods/list', param: { goods_name: g.title } });
+		}
+	};
+
+
+	// 轻喜到家 100002：左侧分类直接绑定后台真实分类（category_id 21~28），「热门服务」展示全部商品
+	const QX_HOT_TAB = { category_id: 0, category_name: '热门服务', banner: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/qx/qx_cat_banner_hot.png' };
+	const qxL1List = computed(() => {
+		const real = Array.isArray(tabsData.value)
+			? tabsData.value.filter((t: any) => t && Number(t.category_id) > 0)
+			: [];
+		return [QX_HOT_TAB, ...real];
+	});
+
+	const qxCurrentBanner = computed(() => {
+		if (cateIndex.value === 0 && catConfig.value.banner_img) return catConfig.value.banner_img;
+		const cur: any = qxL1List.value[cateIndex.value] || {};
+		if (cur.adv_image_thumb_mid) return cur.adv_image_thumb_mid;
+		if (cur.banner) return cur.banner;
+		return cateIndex.value === 0
+			? 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/qx/qx_cat_banner_hot.png'
+			: 'https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/upload/home_service/real_1to1/qx/qx_cat_banner_clean.png';
+	});
+
+	// 右侧商品来自 /home_service/goods?goods_category=<真实分类id>，按分类缓存
+	const qxGoodsMap = ref<Record<string, any[]>>({});
+	const qxGoodsLoading = ref(false);
+	const qxActiveCatId = computed(() => {
+		const cur: any = qxL1List.value[cateIndex.value] || {};
+		return Number(cur.category_id) || 0;
+	});
+	const loadQxGoods = (cid: number) => {
+		const key = String(cid || 0);
+		if (qxGoodsMap.value[key]) return;
+		qxGoodsLoading.value = true;
+		const data: any = { page: 1, limit: 50, show_type: 'list' };
+		if (cid) data.goods_category = cid;
+		getGoodsList(data).then((res: any) => {
+			const rows = Array.isArray(res?.data?.data) ? res.data.data : [];
+			qxGoodsMap.value = { ...qxGoodsMap.value, [key]: rows };
+		}).catch(() => {
+			qxGoodsMap.value = { ...qxGoodsMap.value, [key]: [] };
+		}).finally(() => {
+			qxGoodsLoading.value = false;
+		});
+	};
+	watch([siteStyle, qxL1List, cateIndex], () => {
+		if (siteStyle.value !== 'qingxi') return;
+		if (cateIndex.value >= qxL1List.value.length) cateIndex.value = 0;
+		loadQxGoods(qxActiveCatId.value);
+	}, { immediate: true });
+
+	const qxSections = computed(() => {
+		const rows = qxGoodsMap.value[String(qxActiveCatId.value)] || [];
+		const toItem = (g: any) => ({
+			goods_id: g.goods_id,
+			title: g.goods_name,
+			image: g.goods_cover_thumb_small || g.goods_cover_thumb_mid || g.goods_cover || ''
+		});
+		if (qxActiveCatId.value === 0) {
+			return qxL1List.value
+				.filter((t: any) => Number(t.category_id) > 0)
+				.map((t: any) => ({
+					title: t.category_name,
+					items: rows.filter((g: any) => Number(g.goods_category) === Number(t.category_id)).map(toItem)
+				}))
+				.filter((sec: any) => sec.items.length);
+		}
+		if (!rows.length) return [];
+		const cur: any = qxL1List.value[cateIndex.value] || {};
+		return [{ title: cur.category_name || '', items: rows.map(toItem) }];
+	});
+
+	const onQxL1Click = (item: any, idx: number) => {
+		cateIndex.value = idx;
+		tabActive.value = idx;
+		category_id.value = item.category_id || '';
+		loadQxGoods(Number(item.category_id) || 0);
+	};
+
+	const onQxGridClick = (g: any) => {
+		if (g.goods_id) {
+			redirect({ url: '/addon/home_service/user/pages/goods/detail', param: { goods_id: g.goods_id } });
+		} else {
+			redirect({ url: '/addon/home_service/user/pages/goods/list', param: { goods_name: g.title } });
+		}
+	};
+
 </script>
 
 <style lang="scss" scoped>
@@ -754,6 +1160,14 @@
 	    }
 	
 	}
+
+.wsf-cat-page, .qx-cat-page { height: 100vh !important; min-height: 100vh !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; box-sizing: border-box !important; }
+.wsf-cat-body, .qx-cat-body { flex: 1 !important; height: 0 !important; min-height: 0 !important; display: flex !important; overflow: hidden !important; padding-bottom: 0; box-sizing: border-box !important; }
+.wsf-cat-left, .qx-cat-left, .wsf-cat-right, .qx-cat-right { height: 100% !important; }
+.wsf-cat-left-item { height: 84rpx !important; min-height: 84rpx !important; padding: 0 12rpx !important; }
+.wsf-float-cs, .wsf-cs-bar, .wsf-float-bar { white-space: nowrap !important; flex-wrap: nowrap !important; }
+.wsf-float-cs text, .wsf-cs-bar text, .wsf-float-bar text { white-space: nowrap !important; }
+
 </style>
 <style>
 	/*  #ifdef  H5  */
@@ -797,4 +1211,554 @@
 	}
 	/* #endif */
 	
+</style>
+
+<style lang="scss" scoped>
+/* ====== 万师傅 1:1 全部服务/分类页 ====== */
+.wsf-cat-page {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background: #FFFFFF;
+	overflow: hidden;
+	box-sizing: border-box;
+	padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+}
+.wsf-cat-header {
+	background: linear-gradient(180deg, #FDF6E8 0%, #FCEEF2 100%);
+	padding: 18rpx 20rpx 16rpx;
+	flex-shrink: 0;
+}
+.wsf-cat-search-row {
+	display: flex;
+	align-items: center;
+	gap: 16rpx;
+	margin-bottom: 18rpx;
+}
+.wsf-cat-city {
+	display: flex;
+	align-items: center;
+	gap: 6rpx;
+	flex-shrink: 0;
+}
+.wsf-cat-city__text {
+	font-size: 28rpx;
+	font-weight: 700;
+	color: #1F2329;
+}
+.wsf-cat-city__arrow {
+	font-size: 20rpx;
+	color: #4E5663;
+}
+.wsf-cat-search-box {
+	flex: 1;
+	height: 68rpx;
+	background: #FFFFFF;
+	border: 2rpx solid #00C27F;
+	border-radius: 999rpx;
+	padding: 0 24rpx;
+	display: flex;
+	align-items: center;
+	gap: 10rpx;
+}
+.wsf-cat-search-ico {
+	width: 30rpx;
+	height: 30rpx;
+	flex-shrink: 0;
+	display: block;
+}
+.wsf-cat-search-ipt {
+	flex: 1;
+	font-size: 26rpx;
+	color: #222222;
+}
+.wsf-cat-l1-wrap {
+	display: flex;
+	align-items: center;
+	position: relative;
+}
+.wsf-cat-l1-scroll {
+	flex: 1;
+	white-space: nowrap;
+	width: 0;
+}
+.wsf-cat-l1-row {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 18rpx;
+	padding-right: 16rpx;
+}
+.wsf-cat-l1-item {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	width: 124rpx;
+	gap: 8rpx;
+}
+.wsf-cat-l1-ico-wrap {
+	width: 88rpx;
+	height: 88rpx;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.9);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 3rpx solid transparent;
+	overflow: hidden;
+}
+.wsf-cat-l1-ico-wrap--active {
+	border-color: #00C27F;
+}
+.wsf-cat-l1-ico {
+	width: 68rpx;
+	height: 68rpx;
+}
+.wsf-cat-l1-label {
+	padding: 4rpx 14rpx;
+	border-radius: 999rpx;
+}
+.wsf-cat-l1-label--active {
+	background: #00C27F;
+}
+.wsf-cat-l1-label__text {
+	font-size: 22rpx;
+	color: #222222;
+	white-space: nowrap;
+}
+.wsf-cat-l1-label--active .wsf-cat-l1-label__text {
+	color: #FFFFFF;
+	font-weight: 600;
+}
+.wsf-cat-expand-btn {
+	width: 56rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding-left: 8rpx;
+	border-left: 1rpx solid rgba(0, 0, 0, 0.06);
+	flex-shrink: 0;
+}
+.wsf-cat-expand-btn__text {
+	font-size: 22rpx;
+	color: #333333;
+	line-height: 1.25;
+}
+.wsf-cat-expand-btn__ico {
+	font-size: 22rpx;
+	color: #333333;
+	margin-top: 2rpx;
+}
+.wsf-cat-drawer-mask {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.45);
+	z-index: 999;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+}
+.wsf-cat-drawer {
+	width: 100%;
+	background: #FFFFFF;
+	border-bottom-left-radius: 28rpx;
+	border-bottom-right-radius: 28rpx;
+	padding: 28rpx 24rpx 36rpx;
+}
+.wsf-cat-drawer__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 24rpx;
+}
+.wsf-cat-drawer__title {
+	font-size: 30rpx;
+	font-weight: 700;
+	color: #1F2329;
+}
+.wsf-cat-drawer__close {
+	font-size: 30rpx;
+	color: #8A9099;
+}
+.wsf-cat-drawer__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16rpx;
+}
+.wsf-cat-drawer__item {
+	background: #F5F6F8;
+	border-radius: 12rpx;
+	padding: 18rpx 12rpx;
+	text-align: center;
+	font-size: 25rpx;
+	color: #333333;
+}
+.wsf-cat-drawer__item--active {
+	background: #E8F9F2;
+	color: #00A86B;
+	font-weight: 600;
+}
+.wsf-cat-body {
+	flex: 1 1 0%;
+	height: 0;
+	min-height: 0;
+	display: flex;
+	align-items: stretch;
+	overflow: hidden;
+}
+.wsf-cat-left {
+	width: 176rpx;
+	height: 100%;
+	background: #F5F6F8;
+	flex-shrink: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+.wsf-cat-left-item {
+	position: relative;
+	padding: 32rpx 14rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+.wsf-cat-left-item--active {
+	background: #FFFFFF;
+}
+.wsf-cat-left-bar {
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 6rpx;
+	height: 36rpx;
+	border-radius: 0 6rpx 6rpx 0;
+	background: #00C27F;
+}
+.wsf-cat-left-badge {
+	background: linear-gradient(90deg, #FF5A36 0%, #FF3B30 100%);
+	color: #FFFFFF;
+	font-size: 18rpx;
+	font-weight: 600;
+	padding: 2rpx 12rpx;
+	border-radius: 999rpx;
+	margin-bottom: 6rpx;
+}
+.wsf-cat-left-text {
+	font-size: 25rpx;
+	color: #555A64;
+}
+.wsf-cat-left-item--active .wsf-cat-left-text {
+	color: #1F2329;
+	font-weight: 700;
+}
+.wsf-cat-right {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	background: #FFFFFF;
+	padding: 20rpx 16rpx;
+	box-sizing: border-box;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+.wsf-cat-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	row-gap: 28rpx;
+	column-gap: 12rpx;
+}
+.wsf-cat-grid-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10rpx;
+}
+.wsf-cat-grid-img-box {
+	width: 120rpx;
+	height: 120rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #FFFFFF;
+}
+.wsf-cat-grid-img {
+	width: 112rpx;
+	height: 112rpx;
+	mix-blend-mode: multiply;
+}
+.wsf-cat-grid-title {
+	font-size: 22rpx;
+	color: #333333;
+	text-align: center;
+	line-height: 1.35;
+}
+.wsf-cat-float-tip {
+	position: fixed;
+	left: 20rpx;
+	right: 118rpx;
+	bottom: 126rpx;
+	z-index: 40;
+	background: rgba(50, 54, 62, 0.92);
+	border-radius: 999rpx;
+	padding: 12rpx 18rpx;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: center;
+	gap: 6rpx;
+	white-space: nowrap;
+	box-sizing: border-box;
+}
+.wsf-cat-float-tip__text {
+	font-size: 21rpx;
+	color: #FFFFFF;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+.wsf-cat-float-tip__link {
+	font-size: 21rpx;
+	color: #00DF8E;
+	font-weight: 600;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+.wsf-cat-float-tip__close {
+	font-size: 24rpx;
+	color: rgba(255, 255, 255, 0.75);
+	margin-left: 4rpx;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+.wsf-cat-cart-fab {
+	position: fixed;
+	right: 24rpx;
+	bottom: 118rpx;
+	z-index: 41;
+	width: 80rpx;
+	height: 80rpx;
+	border-radius: 50%;
+	background: #FFFFFF;
+	border: 2rpx solid #00C27F;
+	box-shadow: 0 6rpx 16rpx rgba(0, 194, 127, 0.16);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.wsf-cat-cart-fab__ico {
+	width: 40rpx;
+	height: 40rpx;
+	display: block;
+}
+
+/* ====== 轻喜到家 1:1 全部商品/分类页 ====== */
+.qx-cat-page {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background: #FFFFFF;
+	overflow: hidden;
+	box-sizing: border-box;
+	padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+}
+.qx-cat-header {
+	background: #FFFFFF;
+	padding: 14rpx 24rpx 18rpx;
+	flex-shrink: 0;
+}
+.qx-cat-title-bar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 64rpx;
+}
+.qx-cat-title {
+	font-size: 32rpx;
+	font-weight: 600;
+	color: #1F2329;
+}
+.qx-cat-search-bar {
+	height: 70rpx;
+	background: #F5F6F8;
+	border-radius: 16rpx;
+	padding: 0 22rpx;
+	display: flex;
+	align-items: center;
+	gap: 12rpx;
+	margin-top: 8rpx;
+}
+.qx-cat-search-ico {
+	width: 30rpx;
+	height: 30rpx;
+	flex-shrink: 0;
+	display: block;
+}
+.qx-cat-search-ipt {
+	flex: 1;
+	font-size: 25rpx;
+	color: #333333;
+}
+.qx-cat-search-divider {
+	width: 1rpx;
+	height: 30rpx;
+	background: #DCDFE6;
+}
+.qx-cat-search-mic {
+	width: 30rpx;
+	height: 30rpx;
+	flex-shrink: 0;
+	display: block;
+}
+.qx-cat-body {
+	flex: 1 1 0%;
+	height: 0;
+	min-height: 0;
+	display: flex;
+	align-items: stretch;
+	overflow: hidden;
+}
+.qx-cat-left {
+	width: 176rpx;
+	height: 100%;
+	background: #F5F6F8;
+	flex-shrink: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+.qx-cat-left-item {
+	position: relative;
+	padding: 32rpx 12rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+.qx-cat-left-item--active {
+	background: #FFFFFF;
+}
+.qx-cat-left-bar {
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 6rpx;
+	height: 36rpx;
+	border-radius: 0 6rpx 6rpx 0;
+	background: #2B6CF6;
+}
+.qx-cat-left-text {
+	font-size: 25rpx;
+	color: #4E5663;
+}
+.qx-cat-left-item--active .qx-cat-left-text {
+	color: #2B6CF6;
+	font-weight: 700;
+}
+.qx-cat-right {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	background: #FFFFFF;
+	padding: 12rpx 20rpx 20rpx;
+	box-sizing: border-box;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+.qx-cat-banner-wrap {
+	width: 100%;
+	height: 168rpx;
+	border-radius: 16rpx;
+	overflow: hidden;
+	margin-bottom: 24rpx;
+}
+.qx-cat-banner {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+.qx-cat-section {
+	margin-bottom: 28rpx;
+}
+.qx-cat-sec-head {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18rpx;
+	margin-bottom: 20rpx;
+}
+.qx-cat-sec-line {
+	width: 64rpx;
+	height: 2rpx;
+	background: #EAECEF;
+}
+.qx-cat-sec-title {
+	font-size: 26rpx;
+	font-weight: 700;
+	color: #1F2329;
+}
+.qx-cat-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	row-gap: 24rpx;
+	column-gap: 14rpx;
+}
+.qx-cat-grid-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10rpx;
+}
+.qx-cat-grid-img {
+	width: 144rpx;
+	height: 144rpx;
+	border-radius: 14rpx;
+	display: block;
+}
+.qx-cat-grid-title {
+	font-size: 20rpx;
+	width: calc(100% + 12rpx);
+	margin: 0 -6rpx;
+	color: #333333;
+	text-align: center;
+	line-height: 1.35;
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.qx-cat-empty {
+	padding: 80rpx 0;
+	text-align: center;
+}
+
+.qx-cat-empty-text {
+	font-size: 26rpx;
+	color: #999999;
+}
+
+.cat-tabbar-slot {
+	display: block;
+	flex: 0 0 0px;
+	height: 0;
+	width: 100%;
+	overflow: visible;
+}
 </style>
