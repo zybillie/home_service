@@ -11,6 +11,8 @@
 
 namespace addon\home_service\app\listener\export;
 
+use addon\home_service\app\service\core\order\CoreOrderServiceMode;
+
 
 use addon\home_service\app\model\order\Order;
 
@@ -32,7 +34,7 @@ class HomeServiceOrderExportDataListener
             $where = $param['where'];
             $field = 'technician_commission,technician_additional_commission,technician_ratio,store_commission,store_additional_commission,store_ratio,   
        label_id,member_message, taker_name,taker_mobile,taker_full_address,depart_time,service_finish_time,finish_time,service_time,reserve_service_time,
-      is_settlement,order_name,category_id,store_id,order_id,site_id, member_id, order_from, order_type, order_no, out_trade_no, technician_id,order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money';
+      is_settlement,order_name,category_id,store_id,order_id,site_id, member_id, order_from, order_type, order_no, out_trade_no, technician_id,order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money, is_card_order, buy_type, activity_type, activity_id';
             $order = 'create_time desc';
             $join_where = [];
             if (isset($where['member_search']) && $where['member_search'] != '') $join_where[] = ['member.member_no|member.nickname|member.username|member.mobile', 'like', "%" . $where['member_search'] . "%"];
@@ -59,6 +61,7 @@ class HomeServiceOrderExportDataListener
                         },
                     ])
                 ->order($order)->append(['order_status_info', 'order_from_name', 'settlement_name', 'time_reminder']);
+            CoreOrderServiceMode::apply($search_model, $where['service_mode'] ?? '', 'order');
             if ($param['page']['page'] > 0 && $param['page']['limit'] > 0) {
                 $data = $search_model->page($param['page']['page'], $param['page']['limit'])->select()->toArray();
             } else {
@@ -75,6 +78,8 @@ class HomeServiceOrderExportDataListener
                 $data[$key]['store_name'] = $val['store']['store_name'] ?? '' . "\t";
                 $data[$key]['store_sum_commission'] = bcadd($val['store_additional_commission'], $val['store_commission'], 2) . "\t";
                 $data[$key]['service_time_text'] = $val['time_reminder']['text'] ?? '' . "\t";
+                CoreOrderServiceMode::fill($data[$key]);
+                $data[$key]['service_mode_name'] = $data[$key]['service_mode_name'] . "\t";
             }
         }
         return $data;

@@ -1,6 +1,6 @@
 import { ElInput as R, ElFormItem as G, ElCascader as M, ElButton as A, ElForm as q, ElCheckbox as H, ElTableColumn as J, ElImage as K, ElTag as Q, ElTable as W, ElPagination as X, ElLoadingDirective as Y } from "element-plus/es";
 import { defineComponent as Z, ref as I, reactive as b, openBlock as k, createElementBlock as P, createVNode as l, withCtx as s, unref as r, createTextVNode as x, toDisplayString as m, withDirectives as ee, createBlock as E, createElementVNode as n, nextTick as te, pushScopeId as oe, popScopeId as ae } from "vue";
-import { _ as w } from "./goods_default-bd0cc1e2.js";
+import { _ as w } from "./goods_default-68541be4.js";
 import { t as i } from "/admin/assets/shared/admin-lang.js";
 import { g as le } from "./goods-561333b5.js";
 import { g as se } from "./category-53567ab2.js";

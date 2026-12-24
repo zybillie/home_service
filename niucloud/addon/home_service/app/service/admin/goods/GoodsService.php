@@ -22,6 +22,7 @@ use core\base\BaseAdminService;
 use core\exception\AdminException;
 use core\exception\CommonException;
 use think\facade\Db;
+use addon\home_service\app\service\core\GoodsDetailAlignHelper;
 
 /**
  * 商品服务层(项目)
@@ -85,8 +86,16 @@ class GoodsService extends BaseAdminService
      */
     public function getInfo(int $id)
     {
-        $field = 'additional_manage,grab_orders,is_force_clock_in,is_force_departure,goods_id,site_id,goods_name,goods_cover,goods_image,goods_category,sale_num,virtually_sale,status,sort,create_time,update_time,price,price_list,after_sales,buy_type,duration';
+        $field = 'additional_manage,grab_orders,is_force_clock_in,is_force_departure,goods_id,site_id,goods_name,goods_cover,goods_image,goods_category,sale_num,virtually_sale,status,sort,create_time,update_time,price,price_list,after_sales,buy_type,duration,buy_info,guarantee_id,service_process,service_standard';
         $info = $this->model->field($field)->where([['is_delete', '=', 0], ['goods_id', '=', $id], ['site_id', '=', $this->site_id]])->with('category')->findOrEmpty()->append(['cover_thumb_small', 'image_thumb_small'])->toArray();
+        if (!empty($info)) {
+            $info['service_process'] = GoodsDetailAlignHelper::decodeStructured($info['service_process'] ?? '');
+            $info['service_standard'] = GoodsDetailAlignHelper::decodeStructured($info['service_standard'] ?? '');
+            $info['buy_info'] = $info['buy_info'] ?? '';
+            $info['guarantee_id'] = $info['guarantee_id'] ?? '';
+            $info['guarantee_ids'] = $info['guarantee_id'] === '' ? [] : array_values(array_filter(explode(',', $info['guarantee_id']), fn($v) => $v !== ''));
+            $info['additional_manage_list'] = is_array($info['additional_manage'] ?? null) ? $info['additional_manage'] : (json_decode((string)($info['additional_manage'] ?? ''), true) ?: []);
+        }
         return $info;
     }
 
@@ -101,7 +110,7 @@ class GoodsService extends BaseAdminService
         $res = [];
         if (!empty($params['goods_id'])) {
             // 查询商品信息，用于编辑
-            $field = 'goods_subtitle,guarantee_id,top_category,is_finish_photograph,additional_manage,grab_orders,is_force_clock_in,is_force_departure,goods_id,site_id,goods_name,goods_cover,goods_image,goods_category,virtually_sale,status,sort,buy_type,after_sales,price_list,goods_content,poster_id,member_discount,duration';
+            $field = 'goods_subtitle,guarantee_id,top_category,is_finish_photograph,additional_manage,grab_orders,is_force_clock_in,is_force_departure,goods_id,site_id,goods_name,goods_cover,goods_image,goods_category,virtually_sale,status,sort,buy_type,after_sales,price_list,goods_content,poster_id,member_discount,duration,buy_info,service_process,service_standard';
             $goods_info = $this->model->field($field)->where([['goods_id', '=', $params['goods_id']]])->findOrEmpty()->toArray();
             if (!empty($goods_info)) {
                 $goods_info['status'] = (string)$goods_info['status'];
@@ -120,6 +129,10 @@ class GoodsService extends BaseAdminService
 
                 // 海报id，处理数据类型
                 if (empty($goods_info['poster_id'])) $goods_info['poster_id'] = '';
+
+                $goods_info['service_process'] = GoodsDetailAlignHelper::decodeStructured($goods_info['service_process'] ?? '');
+                $goods_info['service_standard'] = GoodsDetailAlignHelper::decodeStructured($goods_info['service_standard'] ?? '');
+                $goods_info['buy_info'] = $goods_info['buy_info'] ?? '';
 
                 $res['goods_info'] = $goods_info;
             }
@@ -141,6 +154,8 @@ class GoodsService extends BaseAdminService
             $goods_sku_model = new GoodsSku();
             // 商品封面
             if (!empty($data['goods_image'])) $data['goods_cover'] = explode(',', $data['goods_image'])[0];
+            $data['price_list'] = GoodsDetailAlignHelper::encodeJsonField($data['price_list']);
+            $data['additional_manage'] = GoodsDetailAlignHelper::encodeJsonField($data['additional_manage'] ?? '');
             $goods_data = [
                 'site_id' => $this->site_id,
                 'goods_name' => $data['goods_name'],
@@ -164,9 +179,12 @@ class GoodsService extends BaseAdminService
                 'additional_manage' => $data['additional_manage'] ?? "",
                 'top_category' => $data['top_category'] ?? 0,
                 'is_finish_photograph' => $data['is_finish_photograph'] ?? 0,
-                'guarantee_id' => $data['guarantee_id'] ?? '',
+                'guarantee_id' => GoodsDetailAlignHelper::normalizeGuaranteeId($data['guarantee_id'] ?? ''),
                 'goods_subtitle' => $data['goods_subtitle']??'',
-                'duration' => $data['duration']??'',
+                'duration' => GoodsDetailAlignHelper::normalizeDuration($data['duration'] ?? 0),
+                'buy_info' => (string)($data['buy_info'] ?? ''),
+                'service_process' => GoodsDetailAlignHelper::encodeStructured($data['service_process'] ?? ''),
+                'service_standard' => GoodsDetailAlignHelper::encodeStructured($data['service_standard'] ?? ''),
             ];
             $res = $this->model->create($goods_data);
             // 提前提取常用变量，减少重复调用
@@ -280,6 +298,8 @@ class GoodsService extends BaseAdminService
             // 商品封面
             if (!empty($data['goods_image'])) $data['goods_cover'] = explode(',', $data['goods_image'])[0];
 
+            if (isset($data['price_list'])) $data['price_list'] = GoodsDetailAlignHelper::encodeJsonField($data['price_list']);
+            if (isset($data['additional_manage'])) $data['additional_manage'] = GoodsDetailAlignHelper::encodeJsonField($data['additional_manage']);
             $goods_data = [
                 'site_id' => $this->site_id,
                 'goods_name' => $data['goods_name'],
@@ -303,10 +323,16 @@ class GoodsService extends BaseAdminService
                 'additional_manage' => $data['additional_manage'] ?? "",
                 'top_category' => $data['top_category'] ?? 0,
                 'is_finish_photograph' => $data['is_finish_photograph'] ?? 0,
-                'guarantee_id' => $data['guarantee_id'] ?? '',
+                'guarantee_id' => GoodsDetailAlignHelper::normalizeGuaranteeId($data['guarantee_id'] ?? ''),
                 'goods_subtitle' => $data['goods_subtitle']??'',
-                'duration' => $data['duration']??'',
+                'duration' => GoodsDetailAlignHelper::normalizeDuration($data['duration'] ?? 0),
             ];
+            // 购买须知 / 服务流程 / 验收标准：仅在请求提交了该字段时更新，避免旧版前端未提交导致被清空
+            foreach (['buy_info', 'service_process', 'service_standard'] as $align_field) {
+                if (array_key_exists($align_field, $data) && $data[$align_field] !== null && GoodsDetailAlignHelper::requestHas($align_field)) {
+                    $goods_data[$align_field] = $align_field === 'buy_info' ? (is_array($data[$align_field]) ? implode("\n", $data[$align_field]) : (string)$data[$align_field]) : GoodsDetailAlignHelper::encodeStructured($data[$align_field]);
+                }
+            }
             $this->model->where([['goods_id', '=', $goods_id], ['site_id', '=', $this->site_id]])->update($goods_data);
 
             $card_sku_model = (new CardSku());

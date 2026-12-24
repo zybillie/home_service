@@ -1,0 +1,87 @@
+import { ElButton as b, ElDialog as E } from "element-plus/es";
+import { defineComponent as D, ref as p, openBlock as N, createElementBlock as h, Fragment as j, createElementVNode as f, renderSlot as w, createVNode as r, unref as u, withCtx as a, createTextVNode as y, toDisplayString as _ } from "vue";
+import { deepClone as B } from "/admin/assets/shared/core-shared.js";
+import { t as c } from "/admin/assets/shared/admin-lang.js";
+import F from "./attachment-42108ec9.js";
+const O = { class: "dialog-footer" }, q = /* @__PURE__ */ D({
+  __name: "index",
+  props: {
+    // 选择数量限制
+    limit: {
+      type: Number,
+      default: 1
+    },
+    type: {
+      type: String,
+      default: "image"
+    }
+  },
+  emits: ["confirm"],
+  setup(n, { expose: g, emit: v }) {
+    const x = n, t = p(!1), e = p(null), k = () => {
+      t.value = !0;
+    }, C = v, V = () => {
+      t.value = !1;
+      let i = (e == null ? void 0 : e.value.selectedFile) || {}, l = (e == null ? void 0 : e.value.selectedFileIndex) || {}, o = [];
+      Object.values(l).forEach((s, m) => {
+        for (let d in i)
+          s == d && o.push(B(i[d]));
+      }), C("confirm", x.limit == 1 ? o[0] ?? null : o);
+    };
+    return g({
+      showDialog: t
+    }), (i, l) => {
+      const o = b, s = E;
+      return N(), h(j, null, [
+        f("span", {
+          onClick: k,
+          class: "cursor-pointer"
+        }, [
+          w(i.$slots, "default")
+        ]),
+        r(s, {
+          modelValue: t.value,
+          "onUpdate:modelValue": l[1] || (l[1] = (m) => t.value = m),
+          title: u(c)("upload.select" + n.type),
+          width: "920px",
+          class: "attachment-dialog",
+          "destroy-on-close": !0
+        }, {
+          footer: a(() => [
+            f("span", O, [
+              r(o, {
+                onClick: l[0] || (l[0] = (m) => t.value = !1)
+              }, {
+                default: a(() => [
+                  y(_(u(c)("cancel")), 1)
+                ]),
+                _: 1
+              }),
+              r(o, {
+                type: "primary",
+                onClick: V
+              }, {
+                default: a(() => [
+                  y(_(u(c)("confirm")), 1)
+                ]),
+                _: 1
+              })
+            ])
+          ]),
+          default: a(() => [
+            r(F, {
+              limit: n.limit,
+              type: n.type,
+              ref_key: "attachmentRef",
+              ref: e
+            }, null, 8, ["limit", "type"])
+          ]),
+          _: 1
+        }, 8, ["modelValue", "title"])
+      ], 64);
+    };
+  }
+});
+export {
+  q as _
+};

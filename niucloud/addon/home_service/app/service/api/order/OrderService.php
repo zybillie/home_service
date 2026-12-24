@@ -11,6 +11,8 @@
 
 namespace addon\home_service\app\service\api\order;
 
+use addon\home_service\app\service\core\order\CoreOrderServiceMode;
+
 use addon\home_service\app\dict\order\MemberOrderDict as OrderDict;
 use addon\home_service\app\dict\order\OrderDict as HomeServiceOrderDict;
 use addon\home_service\app\dict\order\OrderItemType;
@@ -60,7 +62,7 @@ class OrderService extends BaseApiService
      */
     public function getPage(array $where)
     {
-        $field = 'order_id, order_type, site_id, member_id, order_from, order_type, order_no, out_trade_no, order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money, taker_longitude, taker_latitude, check_photos,technician_id,take_photos,take_photos_time,reserve_service_time_stamp,is_evaluate,sub_status,is_card_order,is_intent';
+        $field = 'order_id, order_type, site_id, member_id, order_from, order_type, order_no, out_trade_no, order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money, taker_longitude, taker_latitude, check_photos,technician_id,take_photos,take_photos_time,reserve_service_time_stamp,is_evaluate,sub_status,is_card_order,is_intent,buy_type,activity_type,activity_id';
         $order = 'create_time desc';
         $search_model = $this->model->where([['site_id', '=', $this->site_id], ['member_id', '=', $this->member_id]])
             ->withSearch(['order_status', 'order_id', 'keyword'], $where)->field($field)
@@ -76,6 +78,7 @@ class OrderService extends BaseApiService
             )
             ->order($order)
             ->append(['order_status_info']);
+        CoreOrderServiceMode::apply($search_model, $where['service_mode'] ?? '');
         $list = $this->pageQuery($search_model);
         foreach ($list['data'] as $k => $v) {
             $list['data'][$k]['total_money'] = number_format(array_sum(array_column($v['item'], 'item_money')), 2, '.', '');
@@ -147,6 +150,7 @@ class OrderService extends BaseApiService
             }
             $list['data'][$k]['reserve_service_time'] = $this->model->formatTime($v['reserve_service_time_stamp']);
             $list['data'][$k]['total_pay_money'] = number_format(array_sum(array_column($item, 'item_money')), 2, '.', '');
+            CoreOrderServiceMode::fill($list['data'][$k]);
         }
         return $list;
     }
@@ -158,7 +162,7 @@ class OrderService extends BaseApiService
      */
     public function getDetail($order_id)
     {
-        $field = 'service_finish_time,take_photos_time,store_id,order_id, check_code,site_id, reserve_service_time,member_message,order_type, member_id, order_from, order_type, order_no, out_trade_no, order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money, taker_name,taker_mobile,taker_province,taker_city,taker_district,taker_address,taker_full_address,taker_longitude,taker_latitude,technician_id,service_time,dispatch_time,finish_time,is_evaluate,sub_status,take_photos,take_photos_time,depart_time,check_photos,is_card_order,fare_money,is_intent';
+        $field = 'service_finish_time,take_photos_time,store_id,order_id, check_code,site_id, reserve_service_time,member_message,order_type, member_id, order_from, order_type, order_no, out_trade_no, order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money, taker_name,taker_mobile,taker_province,taker_city,taker_district,taker_address,taker_full_address,taker_longitude,taker_latitude,technician_id,service_time,dispatch_time,finish_time,is_evaluate,sub_status,take_photos,take_photos_time,depart_time,check_photos,is_card_order,fare_money,is_intent,buy_type,activity_type,activity_id';
         $info = $this->model->where([['site_id', '=', $this->site_id], ['member_id', '=', $this->member_id], ['order_id|out_trade_no', '=', $order_id]])->field($field)
             ->with(['item' => function ($query) {
                 $query->field('order_id, item_name, sku_name,goods_id,item_id,order_item_id, item_type, is_refund, item_image,price, num, item_money, site_id, out_trade_no,pay_time,is_enable_refund, refund_status, refund_no, item_images, is_force_clock_in, is_force_departure, is_finish_photograph, batch_id, is_pay, create_time, is_service_fee, discount_money')->append(['item_image_thumb_small', 'item_image_thumb_mid', 'item_type_name', 'item_images_thumb_mid', 'item_images_thumb_small']);
@@ -259,6 +263,7 @@ class OrderService extends BaseApiService
 
             //获取退款信息
             $info['refund'] = (new OrderRefund())->where([['order_id', '=', $info['order_id']], ['status', 'in', [RefundDict::WAIT_REFUND, RefundDict::REFUND_COMPLETED]]])->findOrEmpty();
+            CoreOrderServiceMode::fill($info);
         }
         return $info;
     }

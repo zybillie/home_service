@@ -1,0 +1,1 @@
+import{_ as o}from"./coupon-collection.vue_vue_type_style_index_0_lang-52960c64.js";import"vue";import"/admin/assets/shared/admin-lang.js";import"./marketing-894d2f32.js";import"./index-715e6192.js";import"pinia";import"@element-plus/icons-vue";import"axios";import"vue-router";import"/admin/assets/shared/admin-lang.js";export{o as default};

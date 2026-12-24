@@ -64,4 +64,13 @@ class Config extends BaseApiController
     {
         return success((new ConfigService())->getFareConfig());
     }
+
+    /**
+     * 获取分类页排版配置
+     * @return \think\Response
+     */
+    public function getCategoryConfig()
+    {
+        return success((new ConfigService())->getCategoryConfig());
+    }
 }

@@ -1,0 +1,176 @@
+-- 家政第二批营销后端底座（幂等增量）：限时秒杀 / 卡密兑换 / PICC 保障团单
+SET NAMES utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `home_service_seckill` (
+  `seckill_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_id` int NOT NULL DEFAULT 0 COMMENT '站点id',
+  `seckill_name` varchar(255) NOT NULL DEFAULT '' COMMENT '活动名称',
+  `remark` varchar(500) NOT NULL DEFAULT '' COMMENT '活动说明',
+  `start_time` int NOT NULL DEFAULT 0 COMMENT '开始时间',
+  `end_time` int NOT NULL DEFAULT 0 COMMENT '结束时间',
+  `buy_limit` int NOT NULL DEFAULT 0 COMMENT '每人限购件数 0不限',
+  `status` tinyint NOT NULL DEFAULT 0 COMMENT '-1已关闭 0未开始 1进行中 2已结束',
+  `sale_num` int NOT NULL DEFAULT 0 COMMENT '已售件数(已支付)',
+  `order_num` int NOT NULL DEFAULT 0 COMMENT '已支付订单数',
+  `create_time` int NOT NULL DEFAULT 0,
+  `update_time` int NOT NULL DEFAULT 0,
+  `delete_time` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`seckill_id`),
+  KEY `idx_site_id` (`site_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='(上门家政)限时秒杀活动表';
+
+CREATE TABLE IF NOT EXISTS `home_service_seckill_goods` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_id` int NOT NULL DEFAULT 0,
+  `seckill_id` int NOT NULL DEFAULT 0,
+  `goods_id` int NOT NULL DEFAULT 0,
+  `sku_id` int NOT NULL DEFAULT 0,
+  `original_price` decimal(10,2) NOT NULL DEFAULT 0.00 COMMENT '原价',
+  `seckill_price` decimal(10,2) NOT NULL DEFAULT 0.00 COMMENT '秒杀价',
+  `stock` int NOT NULL DEFAULT 0 COMMENT '总库存',
+  `remaining_stock` int NOT NULL DEFAULT 0 COMMENT '剩余库存',
+  `sale_num` int NOT NULL DEFAULT 0 COMMENT '已售件数(已支付)',
+  `buy_limit` int NOT NULL DEFAULT 0 COMMENT '单品每人限购 0继承活动',
+  `sort` int NOT NULL DEFAULT 0,
+  `create_time` int NOT NULL DEFAULT 0,
+  `update_time` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `idx_seckill_id` (`seckill_id`),
+  KEY `idx_site_sku` (`site_id`,`sku_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='(上门家政)限时秒杀商品表';
+
+CREATE TABLE IF NOT EXISTS `home_service_seckill_order` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_id` int NOT NULL DEFAULT 0,
+  `seckill_id` int NOT NULL DEFAULT 0,
+  `seckill_goods_id` int NOT NULL DEFAULT 0,
+  `goods_id` int NOT NULL DEFAULT 0,
+  `sku_id` int NOT NULL DEFAULT 0,
+  `order_id` int NOT NULL DEFAULT 0,
+  `order_no` varchar(64) NOT NULL DEFAULT '',
+  `member_id` int NOT NULL DEFAULT 0,
+  `num` int NOT NULL DEFAULT 1,
+  `seckill_price` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `order_money` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `status` tinyint NOT NULL DEFAULT 0 COMMENT '0待支付 1已支付 2已关闭',
+  `create_time` int NOT NULL DEFAULT 0,
+  `update_time` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_id` (`order_id`),
+  KEY `idx_seckill_member` (`seckill_id`,`member_id`),
+  KEY `idx_site_id` (`site_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='(上门家政)限时秒杀订单表';
+
+CREATE TABLE IF NOT EXISTS `home_service_giftcard` (
+  `card_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_id` int NOT NULL DEFAULT 0,
+  `card_name` varchar(255) NOT NULL DEFAULT '' COMMENT '批次名称',
+  `card_type` varchar(20) NOT NULL DEFAULT 'balance' COMMENT 'balance余额 coupon优惠券 goods服务次卡',
+  `face_value` decimal(10,2) NOT NULL DEFAULT 0.00 COMMENT '面额/余额金额',
+  `relate_id` int NOT NULL DEFAULT 0 COMMENT '优惠券ID或服务商品ID',
+  `relate_sku_id` int NOT NULL DEFAULT 0,
+  `total_num` int NOT NULL DEFAULT 0 COMMENT '已生成卡密数',
+  `used_num` int NOT NULL DEFAULT 0 COMMENT '已核销数',
+  `valid_type` tinyint NOT NULL DEFAULT 1 COMMENT '1永久 2截止时间 3激活后天数',
+  `valid_end_time` int NOT NULL DEFAULT 0,
+  `valid_days` int NOT NULL DEFAULT 0,
+  `status` tinyint NOT NULL DEFAULT 1 COMMENT '0停用 1启用',
+  `prefix` varchar(20) NOT NULL DEFAULT '' COMMENT '卡号前缀',
+  `remark` varchar(500) NOT NULL DEFAULT '',
+  `create_time` int NOT NULL DEFAULT 0,
+  `update_time` int NOT NULL DEFAULT 0,
+  `delete_time` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`card_id`),
+  KEY `idx_site_id` (`site_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='(上门家政)卡密兑换批次表';
+
+CREATE TABLE IF NOT EXISTS `home_service_giftcard_code` (
+  `code_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_id` int NOT NULL DEFAULT 0,
+  `card_id` int NOT NULL DEFAULT 0,
+  `card_no` varchar(64) NOT NULL DEFAULT '' COMMENT '卡号(唯一)',
+  `card_secret` varchar(64) NOT NULL DEFAULT '' COMMENT '卡密',
+  `status` tinyint NOT NULL DEFAULT 0 COMMENT '0未使用 1已核销 2已作废 3已过期',
+  `member_id` int NOT NULL DEFAULT 0,
+  `use_time` int NOT NULL DEFAULT 0,
+  `use_ip` varchar(64) NOT NULL DEFAULT '',
+  `remark` varchar(255) NOT NULL DEFAULT '',
+  `create_time` int NOT NULL DEFAULT 0,
+  `update_time` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`code_id`),
+  UNIQUE KEY `uk_card_no` (`card_no`),
+  KEY `idx_card_secret` (`site_id`,`card_secret`),
+  KEY `idx_card_id` (`card_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='(上门家政)卡密明细表';
+
+CREATE TABLE IF NOT EXISTS `home_service_giftcard_record` (
+  `record_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_id` int NOT NULL DEFAULT 0,
+  `card_id` int NOT NULL DEFAULT 0,
+  `code_id` int NOT NULL DEFAULT 0,
+  `card_no` varchar(64) NOT NULL DEFAULT '',
+  `member_id` int NOT NULL DEFAULT 0,
+  `card_type` varchar(20) NOT NULL DEFAULT '',
+  `benefit_value` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `benefit_desc` varchar(255) NOT NULL DEFAULT '',
+  `voucher_code` varchar(64) NOT NULL DEFAULT '' COMMENT '服务次卡兑换凭证码',
+  `relate_order_id` int NOT NULL DEFAULT 0,
+  `create_time` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`record_id`),
+  KEY `idx_site_member` (`site_id`,`member_id`),
+  KEY `idx_card_id` (`card_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='(上门家政)卡密核销流水表';
+
+CREATE TABLE IF NOT EXISTS `home_service_insurance_config` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_id` int NOT NULL DEFAULT 0,
+  `is_open` tinyint NOT NULL DEFAULT 0 COMMENT '0关闭 1开启',
+  `provider` varchar(32) NOT NULL DEFAULT 'PICC',
+  `provider_name` varchar(64) NOT NULL DEFAULT '中国人保 PICC',
+  `policy_no` varchar(64) NOT NULL DEFAULT '' COMMENT '团单号',
+  `plan_name` varchar(128) NOT NULL DEFAULT '' COMMENT '保障方案名',
+  `coverage_amount` decimal(12,2) NOT NULL DEFAULT 0.00 COMMENT '保额',
+  `coverage_text` varchar(255) NOT NULL DEFAULT '' COMMENT '保障文案',
+  `premium_mode` varchar(20) NOT NULL DEFAULT 'platform' COMMENT 'platform平台赠送 order随单加购',
+  `premium_amount` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `auto_insure_on_pay` tinyint NOT NULL DEFAULT 1 COMMENT '支付后自动投保',
+  `api_mode` varchar(10) NOT NULL DEFAULT 'mock' COMMENT 'mock本地记账 live保司API',
+  `api_endpoint` varchar(255) NOT NULL DEFAULT '',
+  `api_app_key` varchar(128) NOT NULL DEFAULT '',
+  `api_app_secret` varchar(255) NOT NULL DEFAULT '',
+  `badge_text` varchar(64) NOT NULL DEFAULT '',
+  `desc_text` varchar(1000) NOT NULL DEFAULT '',
+  `claim_phone` varchar(32) NOT NULL DEFAULT '',
+  `extra_json` text,
+  `create_time` int NOT NULL DEFAULT 0,
+  `update_time` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_site_id` (`site_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='(上门家政)PICC保障团单配置表';
+
+CREATE TABLE IF NOT EXISTS `home_service_insurance_order` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `site_id` int NOT NULL DEFAULT 0,
+  `order_id` int NOT NULL DEFAULT 0,
+  `order_no` varchar(64) NOT NULL DEFAULT '',
+  `member_id` int NOT NULL DEFAULT 0,
+  `provider` varchar(32) NOT NULL DEFAULT 'PICC',
+  `policy_no` varchar(64) NOT NULL DEFAULT '' COMMENT '团单号',
+  `sub_policy_no` varchar(64) NOT NULL DEFAULT '' COMMENT '电子子保单号',
+  `insured_name` varchar(64) NOT NULL DEFAULT '',
+  `insured_mobile` varchar(32) NOT NULL DEFAULT '',
+  `service_address` varchar(500) NOT NULL DEFAULT '',
+  `coverage_amount` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `premium_amount` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `status` tinyint NOT NULL DEFAULT 0 COMMENT '0待投保 1已承保 2已退保 3投保失败',
+  `api_request_json` text,
+  `api_response_json` text,
+  `fail_reason` varchar(500) NOT NULL DEFAULT '',
+  `insure_time` int NOT NULL DEFAULT 0,
+  `cancel_time` int NOT NULL DEFAULT 0,
+  `create_time` int NOT NULL DEFAULT 0,
+  `update_time` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_site_order` (`site_id`,`order_id`),
+  KEY `idx_member_id` (`member_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='(上门家政)PICC订单保单表';

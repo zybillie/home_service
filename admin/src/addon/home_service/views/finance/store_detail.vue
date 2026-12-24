@@ -95,7 +95,7 @@
 	const detailTableData = reactive({
 		page: 1,
 		limit: 10,
-		total: 100, // 假数据总数，实际需接口返回
+		total: 0,
 		loading: false,
 		data: [],
 		searchParam: {
@@ -121,26 +121,6 @@
 		// 若需携带筛选参数导出，可在 export-sure 组件中处理
 	};
 
-	// 生成假数据：模拟结算详情列表
-	const generateFakeDetailData = () => {
-		const fakeData = [];
-		const baseOrderNo = '1102508280019'; // 原型图订单编号
-		const timePrefix = '2025-';
-		const dateOptions = ['6-30 12:08:08', '7-30 12:08:08'];
-		const amountOptions = [5000, 4003];
-		for (let i = 0; i < 10; i++) {
-			const randomDate = dateOptions[Math.floor(Math.random() * dateOptions.length)];
-			const randomAmount = amountOptions[Math.floor(Math.random() * amountOptions.length)];
-			fakeData.push({
-				id: `detail_${i}`,
-				orderNo: baseOrderNo, // 固定订单编号（原型图样式）
-				settlementTime: `${timePrefix}${randomDate}`,
-				settlementAmount: randomAmount,
-				settlementStatus: 'settled', // 模拟“已结算”状态
-			});
-		}
-		return fakeData;
-	};
 
 	// 加载结算详情列表
 	const loadDetailList = (page : number = 1) => {

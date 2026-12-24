@@ -1,0 +1,17 @@
+{
+      "name": "分类",
+      "namePlaceholder": "请输入名称",
+      "desc": "描述",
+      "descPlaceholder": "请输入描述",
+      "image": "图像",
+      "imagePlaceholder": "请输入图像",
+      "sort": "排序",
+      "sortPlaceholder": "请输入",
+      "createTime": "创建时间",
+      "createTimePlaceholder": "请输入创建时间",
+      "addProjectCat": "添加分类",
+      "updateProjectCat": "编辑分类",
+      "projectCatDeleteTips": "确定要删除该数据吗？",
+      "startDate": "请选择开始时间",
+      "endDate": "请选择结束时间"
+}

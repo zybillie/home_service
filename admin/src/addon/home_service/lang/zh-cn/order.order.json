@@ -46,6 +46,8 @@
 	"cuiOrder": "催单",
 	"orderTagFn": "标签",
 	"serviceType": "服务类型",
+	"serviceMode": "服务模式",
+	"serviceModePlaceholder": "请选择服务模式",
 	"servicesGoods": "服务项目",
 	"serviceMoney": "服务费",
 	"addMoney": "附加费",

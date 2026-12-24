@@ -1,0 +1,23 @@
+import s from "/admin/assets/shared/core-shared.js";
+function a(e) {
+  return s.get("tk_business/package", { params: e });
+}
+function r(e) {
+  return s.get(`tk_business/package/${e}`);
+}
+function u(e) {
+  return s.post("tk_business/package", e, { showErrorMessage: !0, showSuccessMessage: !0 });
+}
+function c(e) {
+  return s.put(`tk_business/package/${e.package_id}`, e, { showErrorMessage: !0, showSuccessMessage: !0 });
+}
+function g(e) {
+  return s.delete(`tk_business/package/${e}`, { showErrorMessage: !0, showSuccessMessage: !0 });
+}
+export {
+  u as a,
+  a as b,
+  g as d,
+  c as e,
+  r as g
+};

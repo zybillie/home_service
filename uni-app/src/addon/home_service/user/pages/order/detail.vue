@@ -411,6 +411,36 @@
 						</view>
 					</view>
 				</view>
+								<!-- PICC 服务保障电子子保单 -->
+				<view v-if="insurancePolicy && Number(insurancePolicy.has_policy) === 1" class="bg-[#fff] mx-[30rpx] p-[30rpx] mt-[30rpx] rounded-[16rpx]">
+					<view class="flex items-center justify-between pb-[18rpx]" style="border-bottom: 1rpx solid #f2f3f5;">
+						<view class="flex items-center">
+							<text class="px-[12rpx] py-[4rpx] rounded-[8rpx] text-[20rpx] font-bold text-[#0b5ed7] bg-[#e6f4ff] mr-[12rpx]">PICC承保</text>
+							<text class="text-[28rpx] font-bold text-[#1f2329]">{{ insurancePolicy.provider_name || '中国人保 PICC' }} 电子子保单</text>
+						</view>
+						<text class="text-[24rpx] font-bold text-[#0b5ed7]">{{ insurancePolicy.status_name || '已承保' }}</text>
+					</view>
+					<view class="flex justify-between text-[24rpx] text-[#4e5969] mt-[18rpx]">
+						<text class="text-[#86909c]">保单号</text>
+						<text class="font-medium text-[#1f2329]">{{ insurancePolicy.sub_policy_no || insurancePolicy.policy_no || '-' }}</text>
+					</view>
+					<view class="flex justify-between text-[24rpx] text-[#4e5969] mt-[14rpx]">
+						<text class="text-[#86909c]">保障方案</text>
+						<text class="text-[#1f2329]">{{ insurancePolicy.plan_name || '家政服务责任险' }}</text>
+					</view>
+					<view class="flex justify-between text-[24rpx] text-[#4e5969] mt-[14rpx]">
+						<text class="text-[#86909c]">保障额度</text>
+						<text class="text-[#0b5ed7] font-bold">{{ insurancePolicy.coverage_text || `最高¥${insurancePolicy.coverage_amount || '1000000'}` }}</text>
+					</view>
+					<view v-if="insurancePolicy.insure_time_text" class="flex justify-between text-[24rpx] text-[#4e5969] mt-[14rpx]">
+						<text class="text-[#86909c]">承保时间</text>
+						<text class="text-[#1f2329]">{{ insurancePolicy.insure_time_text }}</text>
+					</view>
+					<view class="flex justify-between items-center text-[24rpx] mt-[18rpx] pt-[16rpx]" style="border-top: 1rpx solid #f2f3f5;">
+						<text class="text-[#1677ff]" @click="callPhone(insurancePolicy.claim_phone || '95518')">理赔电话：{{ insurancePolicy.claim_phone || '95518' }}</text>
+						<text class="text-[#1677ff]" @click="goInsuranceInfo">查看团单公示 &gt;</text>
+					</view>
+				</view>
 				<view class="mt-[30rpx]" v-if="detail.guarantee_list && detail.guarantee_list?.length">
 					<view class="bg-[#fff] mx-[30rpx] p-[30rpx] mt-[30rpx] rounded-[10rpx]">
 						<view class="text-[30rpx]">
@@ -513,6 +543,7 @@
 	import { onLoad, onShow, onPageScroll } from '@dcloudio/uni-app'
 	import { img, redirect, timeStampTurnTime, copy, goback } from '@/utils/common'
 	import OrderMethods from '@/addon/home_service/user/pages/order/js/orderMethods';
+	import { getOrderInsurance } from '@/addon/home_service/user/api/marketing'
 	import { getOrderDetail, cancelOrder, deleteOrder, getRefundNo } from '@/addon/home_service/user/api/order'
 	import { t } from '@/locale'
 	import useSystemStore from '@/stores/system';
@@ -622,6 +653,18 @@
 		add_item_list: []
 	})
 	const loading = ref(false)
+	const insurancePolicy = ref<any>(null)
+	const loadOrderInsurance = (oid: any) => {
+		if (!oid) return
+		getOrderInsurance(oid).then((r: any) => {
+			insurancePolicy.value = r?.data || null
+		}).catch(() => {
+			insurancePolicy.value = null
+		})
+	}
+	const goInsuranceInfo = () => {
+		redirect({ url: '/addon/home_service/user/pages/marketing/insurance/info' })
+	}
 	const orderId = ref(0)
 	onLoad((option : any) => {
 		orderId.value = option.order_id || 0
@@ -656,6 +699,7 @@
 		loading.value = true
 		getOrderDetail(orderId.value).then((res) => {
 			detail.value = res.data
+			loadOrderInsurance(orderId.value)
 			if (detail.value.core_process && Object.keys(detail.value.core_process).length) {
 				stepsStatus.value = -1
 				Object.keys(detail.value.core_process).forEach((item, index) => {

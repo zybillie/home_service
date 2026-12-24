@@ -14,6 +14,7 @@ namespace addon\home_service\app\service\api;
 use addon\home_service\app\job\intent\IntentAutoClose;
 use addon\home_service\app\service\core\cash_out\CoreCashOutConfigService;
 use addon\home_service\app\service\core\fare\CoreFareConfigService;
+use addon\home_service\app\service\core\category\CoreCategoryConfigService;
 use addon\home_service\app\service\core\intent\CoreIntentConfigService;
 use addon\home_service\app\service\core\order\CoreOrderConfigService;
 use core\base\BaseApiService;
@@ -72,5 +73,10 @@ class ConfigService extends BaseApiService
     public function getFareConfig()
     {
         return (new CoreFareConfigService())->getFareConfig($this->site_id);
+    }
+
+    public function getCategoryConfig()
+    {
+        return (new CoreCategoryConfigService())->getCategoryConfig($this->site_id);
     }
 }

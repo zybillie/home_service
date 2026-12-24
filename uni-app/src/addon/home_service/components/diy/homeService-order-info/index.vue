@@ -19,7 +19,7 @@
 			<view class="flex flex-col items-center w-[20%] flex-shrink-0 relative" @click="toList('wait_pay')">
 				<view class="bg-[#ff0000] text-[20rpx] text-[#fff] h-[30rpx] w-[30rpx] leading-[30rpx] right-[15rpx] top-[-20rpx] absolute rounded-[50%]" v-if="Number(orderCount.wait_pay)">{{orderCount.wait_pay}}</view>
 				<view class="relative w-[44rpx] h-[44rpx]">
-					<image class="w-[44rpx] h-[44rpx]" :src="img('addon/home_service/diy/member/wait_pay.png')" />
+					<view class="hs-order-icon" :style="{ WebkitMaskImage: 'url(' + img('addon/home_service/diy/member/wait_pay.png') + ')', maskImage: 'url(' + img('addon/home_service/diy/member/wait_pay.png') + ')' }"></view>
 				</view>
 				<view class="mt-[20rpx] leading-[1]" :style="{
 					fontSize: diyComponent.item.fontSize * 2 + 'rpx',
@@ -30,7 +30,7 @@
 			<view class="flex flex-col items-center w-[20%] flex-shrink-0 relative" @click="toList('in_service')">
 				<view class="bg-[#ff0000] text-[20rpx] text-[#fff] h-[30rpx] w-[30rpx] leading-[30rpx] right-[15rpx] top-[-20rpx] absolute rounded-[50%]" v-if="Number(orderCount.in_service)">{{orderCount.in_service}}</view>
 				<view class="relative w-[44rpx] h-[44rpx]">
-					<image class="w-[44rpx] h-[44rpx]" :src="img('addon/home_service/diy/member/in_service.png')" />
+					<view class="hs-order-icon" :style="{ WebkitMaskImage: 'url(' + img('addon/home_service/diy/member/in_service.png') + ')', maskImage: 'url(' + img('addon/home_service/diy/member/in_service.png') + ')' }"></view>
 				</view>
 				<view class="mt-[20rpx] leading-[1]" :style="{
 					fontSize: diyComponent.item.fontSize * 2 + 'rpx',
@@ -41,7 +41,7 @@
 			<view class="flex flex-col items-center w-[20%] flex-shrink-0 relative" @click="toList('wait_check')">
 				<view class="bg-[#ff0000] text-[20rpx] text-[#fff] h-[30rpx] w-[30rpx] leading-[30rpx] right-[15rpx] top-[-20rpx] absolute rounded-[50%]" v-if="Number(orderCount.wait_check)">{{orderCount.wait_check}}</view>
 				<view class="relative w-[44rpx] h-[44rpx]">
-					<image class="w-[44rpx] h-[44rpx]" :src="img('addon/home_service/diy/member/wait_service.png')" />
+					<view class="hs-order-icon" :style="{ WebkitMaskImage: 'url(' + img('addon/home_service/diy/member/wait_service.png') + ')', maskImage: 'url(' + img('addon/home_service/diy/member/wait_service.png') + ')' }"></view>
 				</view>
 				<view class="mt-[20rpx] leading-[1]" :style="{
 					fontSize: diyComponent.item.fontSize * 2 + 'rpx',
@@ -52,7 +52,7 @@
 			<view class="flex flex-col items-center w-[20%] flex-shrink-0 relative" @click="toList('finish')">
 				<view class="bg-[#ff0000] text-[20rpx] text-[#fff] h-[30rpx] w-[30rpx] leading-[30rpx] right-[15rpx] top-[-20rpx] absolute rounded-[50%]" v-if="Number(orderCount.finish)">{{orderCount.finish}}</view>
 				<view class="relative w-[44rpx] h-[44rpx]">
-					<image class="w-[44rpx] h-[44rpx]" :src="img('addon/home_service/diy/member/wait_evalaute.png')" />
+					<view class="hs-order-icon" :style="{ WebkitMaskImage: 'url(' + img('addon/home_service/diy/member/wait_evalaute.png') + ')', maskImage: 'url(' + img('addon/home_service/diy/member/wait_evalaute.png') + ')' }"></view>
 				</view>
 				<view class="mt-[20rpx] leading-[1]" :style="{
 					fontSize: diyComponent.item.fontSize * 2 + 'rpx',
@@ -62,7 +62,7 @@
 			</view>
 			<view class="flex flex-col items-center w-[20%] flex-shrink-0 relative" @click="redirect({ url: '/addon/home_service/user/pages/order/refund/list'})">
 				<view class="relative w-[44rpx] h-[44rpx]">
-					<image class="w-[44rpx] h-[44rpx]" :src="img('addon/home_service/diy/member/refund1.png')" />
+					<view class="hs-order-icon" :style="{ WebkitMaskImage: 'url(' + img('addon/home_service/diy/member/refund1.png') + ')', maskImage: 'url(' + img('addon/home_service/diy/member/refund1.png') + ')' }"></view>
 				</view>
 				<view class="mt-[20rpx] leading-[1]" :style="{
 					fontSize: diyComponent.item.fontSize * 2 + 'rpx',
@@ -131,5 +131,16 @@
 	}
 </script>
 
-<style>
+<style lang="scss" scoped>
+.hs-order-icon {
+	width: 44rpx;
+	height: 44rpx;
+	background-color: var(--primary-color, #16A394);
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+}
 </style>

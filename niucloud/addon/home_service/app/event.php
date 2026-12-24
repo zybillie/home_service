@@ -22,7 +22,9 @@ return [
         //  支付成功
         'PaySuccess' => ['addon\home_service\app\listener\pay\PaySuccessListener'],
         //订单支付后
-        'AfterHomeServiceOrderPay' => ['addon\home_service\app\listener\order\AfterHomeServiceOrderPay'],
+        //订单关闭后：拼团待支付单处理
+        'AfterHomeServiceOrderClose' => ['addon\home_service\app\listener\order\PintuanOrderCloseListener', 'addon\home_service\app\listener\order\SeckillOrderCloseListener'],
+        'AfterHomeServiceOrderPay' => ['addon\home_service\app\listener\order\AfterHomeServiceOrderPay', 'addon\home_service\app\listener\order\PintuanOrderPayListener', 'addon\home_service\app\listener\order\SeckillOrderPayListener', 'addon\home_service\app\listener\order\InsuranceOrderPayListener'],
         //订单佣金计算
         'ComputeOrderCommission' => ['addon\home_service\app\listener\order\ComputeOrderCommission'],
         //订单增项佣金计算

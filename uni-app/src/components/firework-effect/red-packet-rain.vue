@@ -88,7 +88,6 @@ const props = defineProps({
     type: Array,
     default: () => [
       // 可以是网络图片或本地图片路径
-      // 'https://example.com/hongbao1.png',
       // '/static/images/hongbao.png',
       // 如果为空数组，则使用绘制的红包
     ]

@@ -597,6 +597,94 @@ Route::group('home_service', function () {
     Route::post('fare/config', 'addon\home_service\app\adminapi\controller\Config@setFareConfig');
     //获取车费配置
     Route::get('fare/config', 'addon\home_service\app\adminapi\controller\Config@getFareConfig');
+    // 分类页排版配置
+    Route::get('category_config', 'addon\home_service\app\adminapi\controller\Config@getCategoryConfig');
+    Route::put('category_config', 'addon\home_service\app\adminapi\controller\Config@setCategoryConfig');
+    Route::post('category_config', 'addon\home_service\app\adminapi\controller\Config@setCategoryConfig');
+
+    /***************************************************** 营销活动：拼团 ****************************************************/
+    // 拼团订单列表（须在 pintuan/:id 之前）
+    Route::get('pintuan/orders', 'addon\home_service\app\adminapi\controller\pintuan\Pintuan@orders');
+    // 拼团活动列表
+    Route::get('pintuan', 'addon\home_service\app\adminapi\controller\pintuan\Pintuan@lists');
+    // 新建拼团活动
+    Route::post('pintuan', 'addon\home_service\app\adminapi\controller\pintuan\Pintuan@add');
+    // 开团列表
+    Route::get('pintuan/:id/groups', 'addon\home_service\app\adminapi\controller\pintuan\Pintuan@groups');
+    // 启停/关闭活动
+    Route::put('pintuan/:id/status', 'addon\home_service\app\adminapi\controller\pintuan\Pintuan@status');
+    // 活动详情
+    Route::get('pintuan/:id', 'addon\home_service\app\adminapi\controller\pintuan\Pintuan@info');
+    // 编辑活动
+    Route::put('pintuan/:id', 'addon\home_service\app\adminapi\controller\pintuan\Pintuan@edit');
+    // 删除活动
+    Route::delete('pintuan/:id', 'addon\home_service\app\adminapi\controller\pintuan\Pintuan@del');
+
+    /***************************************************** 营销活动：幸运抽奖 ****************************************************/
+    // 抽奖活动列表
+    Route::get('lottery', 'addon\home_service\app\adminapi\controller\lottery\Lottery@lists');
+    // 新建抽奖活动
+    Route::post('lottery', 'addon\home_service\app\adminapi\controller\lottery\Lottery@add');
+    // 抽奖记录
+    Route::get('lottery/:id/records', 'addon\home_service\app\adminapi\controller\lottery\Lottery@records');
+    // 启停/关闭
+    Route::put('lottery/:id/status', 'addon\home_service\app\adminapi\controller\lottery\Lottery@status');
+    // 活动详情
+    Route::get('lottery/:id', 'addon\home_service\app\adminapi\controller\lottery\Lottery@info');
+    // 编辑活动
+    Route::put('lottery/:id', 'addon\home_service\app\adminapi\controller\lottery\Lottery@edit');
+    // 删除活动
+    Route::delete('lottery/:id', 'addon\home_service\app\adminapi\controller\lottery\Lottery@del');
+
+    /***************************************************** 营销活动：限时秒杀 ****************************************************/
+    // 秒杀订单列表（须在 seckill/:id 之前）
+    Route::get('seckill/orders', 'addon\home_service\app\adminapi\controller\seckill\Seckill@orders');
+    // 秒杀活动列表
+    Route::get('seckill', 'addon\home_service\app\adminapi\controller\seckill\Seckill@lists');
+    // 新建秒杀活动
+    Route::post('seckill', 'addon\home_service\app\adminapi\controller\seckill\Seckill@add');
+    // 启停/关闭活动
+    Route::put('seckill/:id/status', 'addon\home_service\app\adminapi\controller\seckill\Seckill@status');
+    // 活动详情
+    Route::get('seckill/:id', 'addon\home_service\app\adminapi\controller\seckill\Seckill@info');
+    // 编辑活动
+    Route::put('seckill/:id', 'addon\home_service\app\adminapi\controller\seckill\Seckill@edit');
+    // 删除活动
+    Route::delete('seckill/:id', 'addon\home_service\app\adminapi\controller\seckill\Seckill@del');
+
+    /***************************************************** 营销活动：卡密兑换 ****************************************************/
+    // 核销流水（须在 giftcard/:id 之前）
+    Route::get('giftcard/records', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@records');
+    // 单条/批量作废卡密
+    Route::put('giftcard/codes/:code_id/status', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@codeStatus');
+    // 批次列表
+    Route::get('giftcard', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@lists');
+    // 新建批次
+    Route::post('giftcard', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@add');
+    // 批量生成卡密
+    Route::post('giftcard/:id/generate', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@generate');
+    // 卡密明细
+    Route::get('giftcard/:id/codes', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@codes');
+    // 导出卡密（format=csv|json）
+    Route::get('giftcard/:id/export', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@export');
+    // 启停批次
+    Route::put('giftcard/:id/status', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@status');
+    // 批次详情
+    Route::get('giftcard/:id', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@info');
+    // 编辑批次
+    Route::put('giftcard/:id', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@edit');
+    // 删除批次
+    Route::delete('giftcard/:id', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@del');
+
+    /***************************************************** 营销活动：PICC 保障团单 ****************************************************/
+    Route::get('insurance/config', 'addon\home_service\app\adminapi\controller\insurance\Insurance@getConfig');
+    Route::put('insurance/config', 'addon\home_service\app\adminapi\controller\insurance\Insurance@setConfig');
+    Route::post('insurance/config', 'addon\home_service\app\adminapi\controller\insurance\Insurance@setConfig');
+    Route::get('insurance/orders', 'addon\home_service\app\adminapi\controller\insurance\Insurance@orders');
+    // 手工补投/重试
+    Route::post('insurance/orders/:order_id/insure', 'addon\home_service\app\adminapi\controller\insurance\Insurance@insure');
+    // 退保
+    Route::post('insurance/orders/:order_id/cancel', 'addon\home_service\app\adminapi\controller\insurance\Insurance@cancel');
 })->middleware([
     AdminCheckToken::class,
     AdminCheckRole::class,

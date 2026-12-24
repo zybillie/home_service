@@ -44,6 +44,7 @@ class HomeServiceOrderExportTypeListener
                     'service_time' => ['name' => '服务时间'],
                     'finish_time' => ['name' => '完成时间'],
                     'service_time_text' => ['name' => '服务时长'],
+                    'service_mode_name' => ['name' => '服务模式'],
                 ],
             ]
         ];

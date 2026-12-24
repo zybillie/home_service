@@ -1,0 +1,158 @@
+import { ElButton as D, ElTableColumn as B, ElAvatar as T, ElTable as G, ElCard as N, ElLoadingDirective as V } from "element-plus/es";
+import { defineComponent as L, reactive as $, ref as F, openBlock as p, createElementBlock as j, createVNode as a, withCtx as n, createElementVNode as s, toDisplayString as i, unref as t, createTextVNode as m, withDirectives as z, createBlock as f, createCommentVNode as A } from "vue";
+import { t as e } from "/admin/assets/shared/admin-lang.js";
+import { _ as M, g as R, d as S } from "./guarantee-edit.vue_vue_type_script_setup_true_lang-944e5ac7.js";
+import { img as q } from "/admin/assets/shared/core-shared.js";
+import { ElMessageBox as H } from "element-plus";
+import { useRoute as I } from "vue-router";
+import "./index-a2cf87cf.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "./_plugin-vue_export-helper-dad06003.js";
+import "/admin/assets/shared/core-shared.js";
+const J = { class: "main-container" }, K = { class: "flex justify-between items-center" }, O = { class: "text-page-title" }, P = { class: "mt-[20px]" }, se = /* @__PURE__ */ L({
+  __name: "guarantee",
+  setup(Q) {
+    const h = I().meta.title, o = $({
+      loading: !0,
+      data: []
+    }), u = (c = 1) => {
+      o.loading = !0, R().then((g) => {
+        o.loading = !1, o.data = g.data.data;
+      }).catch(() => {
+        o.loading = !1;
+      });
+    };
+    u();
+    const r = F(null), b = () => {
+      r.value.setFormData(), r.value.showDialog = !0;
+    }, v = (c) => {
+      r.value.setFormData(c), r.value.showDialog = !0;
+    }, k = (c) => {
+      H.confirm(
+        e("o2oGoodsguaranteeDeleteTips"),
+        e("warning"),
+        {
+          confirmButtonText: e("confirm"),
+          cancelButtonText: e("cancel"),
+          type: "warning"
+        }
+      ).then(() => {
+        S(c).then(() => {
+          u();
+        }).catch(() => {
+        });
+      });
+    };
+    return (c, g) => {
+      const _ = D, d = B, x = T, y = G, w = N, E = V;
+      return p(), j("div", J, [
+        a(w, {
+          class: "box-card !border-none",
+          shadow: "never"
+        }, {
+          default: n(() => [
+            s("div", K, [
+              s("span", O, i(t(h)), 1),
+              a(_, {
+                type: "primary",
+                class: "w-[100px]",
+                onClick: b
+              }, {
+                default: n(() => [
+                  m(i(t(e)("addguarantee")), 1)
+                ]),
+                _: 1
+              })
+            ]),
+            s("div", P, [
+              z((p(), f(y, {
+                data: o.data,
+                "row-key": "id",
+                size: "large"
+              }, {
+                empty: n(() => [
+                  s("span", null, i(o.loading ? "" : t(e)("emptyData")), 1)
+                ]),
+                default: n(() => [
+                  a(d, {
+                    prop: "guarantee_title",
+                    label: t(e)("guaranteeName"),
+                    "min-width": "120"
+                  }, null, 8, ["label"]),
+                  a(d, {
+                    label: t(e)("image"),
+                    "min-width": "100",
+                    align: "left"
+                  }, {
+                    default: n(({ row: l }) => [
+                      l.guarantee_image_thumb_mid ? (p(), f(x, {
+                        key: 0,
+                        src: t(q)(l.guarantee_image_thumb_mid)
+                      }, null, 8, ["src"])) : A("", !0)
+                    ]),
+                    _: 1
+                  }, 8, ["label"]),
+                  a(d, {
+                    label: t(e)("settledguarantee"),
+                    "min-width": "100",
+                    align: "left"
+                  }, {
+                    default: n(({ row: l }) => [
+                      m(i(l.guarantee_content), 1)
+                    ]),
+                    _: 1
+                  }, 8, ["label"]),
+                  a(d, {
+                    label: t(e)("operation"),
+                    fixed: "right",
+                    align: "right",
+                    "min-width": "100"
+                  }, {
+                    default: n(({ row: l }) => [
+                      a(_, {
+                        type: "primary",
+                        link: "",
+                        onClick: (C) => v(l)
+                      }, {
+                        default: n(() => [
+                          m(i(t(e)("edit")), 1)
+                        ]),
+                        _: 2
+                      }, 1032, ["onClick"]),
+                      a(_, {
+                        type: "danger",
+                        link: "",
+                        onClick: (C) => k(l.id)
+                      }, {
+                        default: n(() => [
+                          m(i(t(e)("delete")), 1)
+                        ]),
+                        _: 2
+                      }, 1032, ["onClick"])
+                    ]),
+                    _: 1
+                  }, 8, ["label"])
+                ]),
+                _: 1
+              }, 8, ["data"])), [
+                [E, o.loading]
+              ])
+            ]),
+            a(M, {
+              ref_key: "editGuaranteeDialog",
+              ref: r,
+              onComplete: u
+            }, null, 512)
+          ]),
+          _: 1
+        })
+      ]);
+    };
+  }
+});
+export {
+  se as default
+};

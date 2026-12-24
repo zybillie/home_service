@@ -77,6 +77,7 @@ Route::group(function () {
 
     //登录
     Route::get('login', 'login.Login/login');
+    Route::post('login', 'login.Login/login');
     //第三方绑定
     Route::post('bind', BindDispatch::class);
     //密码重置

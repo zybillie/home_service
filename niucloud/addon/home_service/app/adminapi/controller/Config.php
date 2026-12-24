@@ -207,4 +207,42 @@ class Config extends BaseAdminController
     {
         return success((new ConfigService())->getFareConfig());
     }
+
+    /**
+     * 保存分类页排版配置
+     * @description 保存分类页排版配置
+     * @return \think\Response
+     */
+    public function setCategoryConfig()
+    {
+        $data = $this->request->params([
+            ["template", "default"],
+            ["page_title", ""],
+            ["search_placeholder", ""],
+            ["show_city_selector", false],
+            ["default_city", ""],
+            ["show_top_level_bar", false],
+            ["left_nav_style", "default"],
+            ["grid_columns", 3],
+            ["show_banner", false],
+            ["banner_img", ""],
+            ["banner_link", ""],
+            ["show_service_bar", false],
+            ["service_bar_text", ""],
+            ["show_cart_fab", false],
+            ["primary_color", "#00B36B"],
+        ]);
+        (new ConfigService())->setCategoryConfig($data);
+        return success('SUCCESS');
+    }
+
+    /**
+     * 获取分类页排版配置
+     * @description 获取分类页排版配置
+     * @return \think\Response
+     */
+    public function getCategoryConfig()
+    {
+        return success((new ConfigService())->getCategoryConfig());
+    }
 }

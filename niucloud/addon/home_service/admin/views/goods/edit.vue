@@ -45,9 +45,90 @@
 							<el-input v-model.trim="formData.duration" clearable class="!w-[190px]" maxlength="8"
 								@keyup="filterDigit($event)" placeholder="请输入服务时长">
 								<template #append>
-									<span>小时</span>
+									<span>分钟</span>
 								</template>
 							</el-input>
+						</el-form-item>
+						<el-form-item :label="t('buyInfo')" prop="buy_info">
+							<div>
+								<el-input v-model="formData.buy_info" type="textarea" :rows="3" maxlength="500"
+									show-word-limit :placeholder="t('buyInfoPlaceholder')" class="input-width" />
+								<p class="text-[12px] text-[#a9a9a9]">{{ t('buyInfoTips') }}</p>
+							</div>
+						</el-form-item>
+						<el-form-item :label="t('serviceProcess')" prop="service_process">
+							<div class="add-product">
+								<el-table :data="formData.service_process" style="width: 800px">
+									<el-table-column :label="t('serviceProcessStep')" width="80" align="center">
+										<template #default="scope">
+											<span>{{ scope.$index + 1 }}</span>
+										</template>
+									</el-table-column>
+									<el-table-column :label="t('serviceProcessTitle')" width="240">
+										<template #default="scope">
+											<el-form-item :prop="`service_process[${scope.$index}].title`"
+												:rules="[{ required: true, message: t('serviceProcessTitlePlaceholder'), trigger: 'blur' }]">
+												<el-input v-model.trim="scope.row.title" clearable
+													:placeholder="t('serviceProcessTitlePlaceholder')" class="!w-[200px]"
+													maxlength="30" />
+											</el-form-item>
+										</template>
+									</el-table-column>
+									<el-table-column :label="t('serviceProcessDesc')">
+										<template #default="scope">
+											<el-input v-model.trim="scope.row.desc" clearable
+												:placeholder="t('serviceProcessDescPlaceholder')" class="!w-[320px]"
+												maxlength="120" />
+										</template>
+									</el-table-column>
+									<el-table-column :label="t('operations')" width="150">
+										<template #default="scope">
+											<el-button link type="primary" :disabled="scope.$index === 0"
+												@click.prevent="moveProcess(scope.$index, -1)">{{ t('moveUp') }}</el-button>
+											<el-button link type="primary"
+												:disabled="scope.$index === formData.service_process.length - 1"
+												@click.prevent="moveProcess(scope.$index, 1)">{{ t('moveDown') }}</el-button>
+											<el-button link type="primary"
+												@click.prevent="formData.service_process.splice(scope.$index, 1)">{{ t('delete') }}</el-button>
+										</template>
+									</el-table-column>
+								</el-table>
+								<el-button type="primary" @click="formData.service_process.push({ step: formData.service_process.length + 1, title: '', desc: '' })"
+									class="mt-[15px]">{{ t('addServiceProcess') }}</el-button>
+								<p class="text-[12px] text-[#a9a9a9]">{{ t('serviceProcessTips') }}</p>
+							</div>
+						</el-form-item>
+						<el-form-item :label="t('serviceStandard')" prop="service_standard">
+							<div class="add-product">
+								<el-table :data="formData.service_standard" style="width: 800px">
+									<el-table-column :label="t('serviceStandardItem')" width="240">
+										<template #default="scope">
+											<el-form-item :prop="`service_standard[${scope.$index}].item`"
+												:rules="[{ required: true, message: t('serviceStandardItemPlaceholder'), trigger: 'blur' }]">
+												<el-input v-model.trim="scope.row.item" clearable
+													:placeholder="t('serviceStandardItemPlaceholder')" class="!w-[200px]"
+													maxlength="30" />
+											</el-form-item>
+										</template>
+									</el-table-column>
+									<el-table-column :label="t('serviceStandardDesc')">
+										<template #default="scope">
+											<el-input v-model.trim="scope.row.standard" clearable
+												:placeholder="t('serviceStandardDescPlaceholder')" class="!w-[320px]"
+												maxlength="200" />
+										</template>
+									</el-table-column>
+									<el-table-column :label="t('operations')" width="150">
+										<template #default="scope">
+											<el-button link type="primary"
+												@click.prevent="formData.service_standard.splice(scope.$index, 1)">{{ t('delete') }}</el-button>
+										</template>
+									</el-table-column>
+								</el-table>
+								<el-button type="primary" @click="formData.service_standard.push({ item: '', standard: '' })"
+									class="mt-[15px]">{{ t('addServiceStandard') }}</el-button>
+								<p class="text-[12px] text-[#a9a9a9]">{{ t('serviceStandardTips') }}</p>
+							</div>
 						</el-form-item>
 						<el-form-item :label="t('sort')" prop="sort">
 							<el-input v-model.trim="formData.sort" clearable :placeholder="t('sortPlaceholder')"
@@ -425,7 +506,7 @@
 												:rules="[{
 												  trigger: ['blur', 'change'],
 												  validator: (rule: any, value: any, callback: any) => {
-													const val = value ? value.toString().trim() : '';
+													const val = (value !== undefined && value !== null) ? value.toString().trim() : ''; // 允许佣金比例为 0
 													if (!/^\d+(\.\d+)?$/.test(val)) {
 													  return callback(t('commsionRateNumber')); 
 													}
@@ -528,6 +609,9 @@
 		guarantee_id: [],//服务保障
 		virtually_sale: '', // 虚拟销量
 		duration: '', // 服务时长
+		buy_info: '', // 购买须知
+		service_process: [], // 服务流程 [{step,title,desc}]
+		service_standard: [], // 服务与验收标准 [{item,standard}]
 		sort: '', // 排序
 		status: '1', // 状态 0下架 1上架
 		buy_type: 'reservation', // 服务模式 reservation-预约 buy-购买(一口价)
@@ -582,11 +666,77 @@
 			}
 		}
 		formData.goods_sku_data = data.sku_list;
-		if (data.additional_manage !== '' && data.additional_manage.length) {
-			formData.additional_manage = JSON.parse(data.additional_manage);
-		}
+		const addList = parseJsonArray(data.additional_manage);
+		formData.additional_manage = addList.length ? addList : parseJsonArray(data.additional_manage_list);
+		formData.price_list = parseJsonArray(data.price_list);
+		formData.buy_info = data.buy_info == null ? '' : String(data.buy_info);
+		formData.service_process = normalizeProcess(data.service_process);
+		// 验收标准：兼容后端 service_standard / acceptance_standard 两种命名
+		const stdRaw = (data.service_standard !== undefined && data.service_standard !== null && data.service_standard !== ''
+			&& !(Array.isArray(data.service_standard) && data.service_standard.length === 0))
+			? data.service_standard : data.acceptance_standard;
+		formData.service_standard = normalizeStandard(stdRaw);
 
 		loading.value = false;
+	};
+
+	// 将后端返回的 JSON 字符串 / 数组统一转为数组，避免回显异常
+	const parseJsonArray = (val : any) : any[] => {
+		if (Array.isArray(val)) return val;
+		if (typeof val === 'string' && val.trim() !== '') {
+			try {
+				const parsed = JSON.parse(val);
+				return Array.isArray(parsed) ? parsed : [];
+			} catch (e) {
+				return [];
+			}
+		}
+		return [];
+	};
+	// 服务流程：后端返回数组 [{step,title,desc}]（兼容 JSON 字符串 / 纯字符串数组 / 多行文本）
+	const normalizeProcess = (val : any) : any[] => {
+		let arr : any[] = [];
+		if (Array.isArray(val)) arr = val;
+		else if (typeof val === 'string' && val.trim() !== '') {
+			const str = val.trim();
+			if (str.startsWith('[')) {
+				try { const p = JSON.parse(str); arr = Array.isArray(p) ? p : []; } catch (e) { arr = []; }
+			} else {
+				arr = str.split(/\r\n|\r|\n/).map((x : string) => x.trim()).filter((x : string) => x !== '');
+			}
+		}
+		return arr.map((x : any, i : number) => {
+			if (x == null) return { step: i + 1, title: '', desc: '' };
+			if (typeof x === 'string') return { step: i + 1, title: x, desc: '' };
+			return { step: i + 1, title: String(x.title ?? x.name ?? ''), desc: String(x.desc ?? x.content ?? '') };
+		});
+	};
+	// 验收标准：后端返回数组 [{item,standard}]（兼容 JSON 字符串 / 纯字符串数组 / 多行文本）
+	const normalizeStandard = (val : any) : any[] => {
+		let arr : any[] = [];
+		if (Array.isArray(val)) arr = val;
+		else if (typeof val === 'string' && val.trim() !== '') {
+			const str = val.trim();
+			if (str.startsWith('[')) {
+				try { const p = JSON.parse(str); arr = Array.isArray(p) ? p : []; } catch (e) { arr = []; }
+			} else {
+				arr = str.split(/\r\n|\r|\n/).map((x : string) => x.trim()).filter((x : string) => x !== '');
+			}
+		}
+		return arr.map((x : any) => {
+			if (x == null) return { item: '', standard: '' };
+			if (typeof x === 'string') return { item: x, standard: '' };
+			return { item: String(x.item ?? x.title ?? x.name ?? ''), standard: String(x.standard ?? x.desc ?? x.content ?? '') };
+		});
+	};
+	// 服务流程上移 / 下移
+	const moveProcess = (index : number, dir : number) => {
+		const list = formData.service_process;
+		const target = index + dir;
+		if (target < 0 || target >= list.length) return;
+		const tmp = list[index];
+		list[index] = list[target];
+		list[target] = tmp;
 	};
 
 	// 辅助函数：根据末级分类ID生成完整路径数组
@@ -879,6 +1029,13 @@
 				data.guarantee_id = ''; // 未选择时传空字符串
 			}
 			data.price_list = JSON.stringify(data.price_list)
+			// 服务流程 / 验收标准：按契约以数组提交，步骤号按当前顺序重排
+			data.service_process = (Array.isArray(data.service_process) ? data.service_process : [])
+				.filter((x : any) => x && (String(x.title || '').trim() !== '' || String(x.desc || '').trim() !== ''))
+				.map((x : any, i : number) => ({ step: i + 1, title: String(x.title || '').trim(), desc: String(x.desc || '').trim() }))
+			data.service_standard = (Array.isArray(data.service_standard) ? data.service_standard : [])
+				.filter((x : any) => x && (String(x.item || '').trim() !== '' || String(x.standard || '').trim() !== ''))
+				.map((x : any) => ({ item: String(x.item || '').trim(), standard: String(x.standard || '').trim() }))
 			data.additional_manage = JSON.stringify(data.additional_manage)
 			data.goods_sku_data = JSON.stringify(data.goods_sku_data)
 			const save = id ? editGoods : addGoods

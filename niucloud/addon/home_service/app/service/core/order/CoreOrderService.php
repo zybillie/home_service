@@ -87,6 +87,8 @@ class  CoreOrderService extends BaseCoreService
 
 
             Db::commit();
+            // 订单关闭后事件（拼团等营销活动监听，异常不影响关单）
+            try { event('AfterHomeServiceOrderClose', ['order_id' => $order['order_id'], 'site_id' => $order['site_id']]); } catch (\Throwable $e) {}
             return true;
         } catch (\Exception $e) {
             Db::rollback();
@@ -735,6 +737,7 @@ class  CoreOrderService extends BaseCoreService
             $order->save();
             (new CoreOrderLogService())->addLog($order->site_id, $data['order_id'], OrderLogDict::ORDER_CANCEL, $data['action_way'], $data['id'] ?? 0, OrderDict::getStatus(OrderDict::CLOSE));
             Db::commit();
+            try { event('AfterHomeServiceOrderClose', ['order_id' => $order['order_id'], 'site_id' => $order['site_id']]); } catch (\Throwable $e) {}
             return true;
         } catch (\Exception $e) {
             throw new CommonException($e->getMessage());

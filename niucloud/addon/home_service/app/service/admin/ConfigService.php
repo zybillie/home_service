@@ -13,6 +13,7 @@ namespace addon\home_service\app\service\admin;
 
 use addon\home_service\app\service\core\cash_out\CoreCashOutConfigService;
 use addon\home_service\app\service\core\fare\CoreFareConfigService;
+use addon\home_service\app\service\core\category\CoreCategoryConfigService;
 use addon\home_service\app\service\core\intent\CoreIntentConfigService;
 use addon\home_service\app\service\core\order\CoreOrderConfigService;
 use core\base\BaseAdminService;
@@ -146,4 +147,15 @@ class ConfigService extends BaseAdminService
 
 
 
+
+    public function setCategoryConfig($params)
+    {
+        $params['site_id'] = $this->site_id;
+        return (new CoreCategoryConfigService())->setCategoryConfig($params);
+    }
+
+    public function getCategoryConfig()
+    {
+        return (new CoreCategoryConfigService())->getCategoryConfig($this->site_id);
+    }
 }

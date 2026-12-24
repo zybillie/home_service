@@ -1,0 +1,129 @@
+import { ElSubMenu as B, ElMenuItem as M } from "element-plus/es";
+import { _ as N } from "./index.vue_vue_type_script_setup_true_lang-5a5a43e9.js";
+import { defineComponent as R, computed as y, ref as V, watch as $, openBlock as o, createElementBlock as i, Fragment as d, createBlock as u, withCtx as p, unref as k, createCommentVNode as m, createElementVNode as v, toDisplayString as f, normalizeClass as S, renderList as q } from "vue";
+import { useRouter as A, useRoute as D } from "vue-router";
+import { _ as F } from "./_plugin-vue_export-helper-dad06003.js";
+import { u as K } from "./system-de3a04b7.js";
+import { u as b } from "./user-673e734b.js";
+import "pinia";
+import "/admin/assets/shared/core-shared.js";
+import "./index-e324f98a.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "./tabbar-f7972123.js";
+import "/admin/assets/shared/core-shared.js";
+import "./addon-loader-5fcf6eb3.js";
+const L = {
+  key: 0,
+  class: "flex h-full flex-col items-center justify-center"
+}, O = { class: "leading-none mt-[5px]" }, U = {
+  key: 0,
+  class: "flex h-full flex-col items-center justify-center"
+}, G = { class: "leading-none mt-[5px]" }, H = /* @__PURE__ */ R({
+  __name: "menu-item",
+  props: {
+    routes: {
+      type: Object,
+      required: !0
+    },
+    level: {
+      type: Number,
+      default: 1
+    }
+  },
+  setup(r) {
+    const z = A(), c = D(), _ = b(), C = b().routers, t = r, h = K(), e = y(() => t.routes.meta);
+    y(() => {
+      var l, s;
+      const n = {};
+      return (l = _.siteInfo) == null || l.apps.forEach((a) => {
+        n[a.key] = a;
+      }), (s = _.siteInfo) == null || s.site_addons.forEach((a) => {
+        n[a.key] = a;
+      }), n;
+    });
+    const E = y(() => {
+      var n;
+      return (n = _.siteInfo) == null ? void 0 : n.site_addons.map((l) => l.key);
+    }), x = {};
+    C.forEach((n) => {
+      n.original_name = n.name, n.meta.addon && (x[n.meta.addon] = n);
+    });
+    const g = V(null);
+    return $(c, () => {
+      t.routes.name == "addon_list" && (E.value.includes(c.meta.addon) && x[c.meta.addon] ? g.value = x[c.meta.addon] : g.value = null);
+    }, { immediate: !0 }), (n, l) => {
+      const s = N, a = B, j = M;
+      return e.value.show ? (o(), i(d, { key: 0 }, [
+        e.value.type == 0 && r.routes.children ? (o(), u(a, {
+          key: 0,
+          index: String(r.routes.name)
+        }, {
+          title: p(() => [
+            k(h).menuIsCollapse && t.level == 1 ? (o(), i("div", L, [
+              e.value.icon ? (o(), u(s, {
+                key: 0,
+                name: e.value.icon,
+                size: "20px",
+                class: "leading-none"
+              }, null, 8, ["name"])) : m("", !0),
+              v("div", O, f(e.value.short_title || e.value.title), 1)
+            ])) : (o(), i(d, { key: 1 }, [
+              e.value.icon && t.level != 1 ? (o(), u(s, {
+                key: 0,
+                name: e.value.icon,
+                size: t.level == 1 ? "20px" : "16px",
+                class: "absolute"
+              }, null, 8, ["name", "size"])) : m("", !0)
+            ], 64)),
+            v("span", {
+              class: S(["text-[14px]", { "font-bold": t.level === 1, " ml-[20px]": e.value.icon && t.level != 1 }])
+            }, f(e.value.title), 3)
+          ]),
+          default: p(() => [
+            (o(!0), i(d, null, q(r.routes.children, (I, w) => (o(), u(J, {
+              routes: I,
+              key: w,
+              level: t.level + 1
+            }, null, 8, ["routes", "level"]))), 128))
+          ]),
+          _: 1
+        }, 8, ["index"])) : (o(), u(j, {
+          key: 1,
+          index: String(r.routes.name),
+          onClick: l[0] || (l[0] = (I) => k(z).push({ name: r.routes.name }))
+        }, {
+          title: p(() => [
+            v("span", {
+              class: S(["text-[14px]", { "font-bold": t.level === 1, " ml-[20px]": e.value.icon && t.level != 1 }])
+            }, f(e.value.title), 3)
+          ]),
+          default: p(() => [
+            k(h).menuIsCollapse && t.level == 1 ? (o(), i("div", U, [
+              e.value.icon ? (o(), u(s, {
+                key: 0,
+                name: e.value.icon,
+                size: "20px",
+                class: "leading-none"
+              }, null, 8, ["name"])) : m("", !0),
+              v("div", G, f(e.value.short_title || e.value.title), 1)
+            ])) : (o(), i(d, { key: 1 }, [
+              e.value.icon && t.level != 1 ? (o(), u(s, {
+                key: 0,
+                name: e.value.icon,
+                size: t.level == 1 ? "20px" : "16px",
+                class: "absolute"
+              }, null, 8, ["name", "size"])) : m("", !0)
+            ], 64))
+          ]),
+          _: 1
+        }, 8, ["index"]))
+      ], 64)) : m("", !0);
+    };
+  }
+});
+const J = /* @__PURE__ */ F(H, [["__scopeId", "data-v-f8e328de"]]);
+export {
+  J as default
+};

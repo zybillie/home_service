@@ -1,32 +1,9 @@
 {
-    "keys": [
-        "home_service",
-        "o2o",
-        "recharge"
-    ],
-    "sharedVersion": "admin-core-1.0.0",
-    "manifests": {
-        "home_service": {
-            "key": "home_service",
-            "version": "1.0.0",
-            "sharedVersion": "admin-core-1.0.0",
-            "entry": "./index.js",
-            "langBase": "./lang/"
-        },
-        "o2o": {
-            "key": "o2o",
-            "version": "1.0.0",
-            "sharedVersion": "admin-core-1.0.0",
-            "entry": "./index.js",
-            "langBase": "./lang/"
-        },
-        "recharge": {
-            "key": "recharge",
-            "version": "1.0.0",
-            "sharedVersion": "admin-core-1.0.0",
-            "entry": "./index.js",
-            "langBase": "./lang/"
-        }
-    },
-    "generatedAt": 1788168583
+  "keys": [
+    "home_service",
+    "o2o",
+    "recharge",
+    "tk_business"
+  ],
+  "sharedVersion": "admin-core-1.0.0"
 }

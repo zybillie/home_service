@@ -11,6 +11,8 @@
 
 namespace addon\home_service\app\service\admin\order;
 
+use addon\home_service\app\service\core\order\CoreOrderServiceMode;
+
 use addon\home_service\app\dict\order\OrderDict;
 use addon\home_service\app\model\order\Order;
 use addon\home_service\app\service\core\order\CoreOrderService;
@@ -141,7 +143,7 @@ class OrderService extends BaseAdminService
     {
         $field = 'is_card_order,reserve_service_time,technician_commission,technician_additional_commission,technician_ratio,store_commission,store_additional_commission,store_ratio,   
        taker_full_address,taker_address,label_id,member_message, taker_name,taker_mobile,taker_full_address,depart_time,service_finish_time,finish_time,service_time,
-      is_settlement,order_name,category_id,store_id,order_id,site_id, member_id, order_from, order_type, order_no, out_trade_no, technician_id,order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money, take_address,is_intent';
+      is_settlement,order_name,category_id,store_id,order_id,site_id, member_id, order_from, order_type, order_no, out_trade_no, technician_id,order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money, take_address,is_intent,buy_type,activity_type,activity_id';
         $order = 'create_time desc';
         $join_where = [];
         if (isset($where['member_search']) && $where['member_search'] != '') $join_where[] = ['member.member_no|member.nickname|member.username|member.mobile', 'like', "%" . $where['member_search'] . "%"];
@@ -166,11 +168,13 @@ class OrderService extends BaseAdminService
                     },
                 ])
             ->order($order)->append(['label','order_status_info', 'order_from_name', 'settlement_name', 'time_reminder']);
+        CoreOrderServiceMode::apply($search_model, $where['service_mode'] ?? '', 'order');
         $list = $this->pageQuery($search_model);
         foreach ($list['data'] as &$team) {
             $team['technician_sum_commission'] = bcadd($team['technician_additional_commission'], $team['technician_commission'], 2);
             $team['store_sum_commission'] = bcadd($team['store_additional_commission'], $team['store_commission'], 2);
             $team['taker_full_address'] = $team['taker_full_address'] . $team['taker_address'];
+            CoreOrderServiceMode::fill($team);
             if (!empty($team['pay'])) {
                 $team['pay']['pay_type_name'] = PayDict::getPayType()[PayDict::FRIENDSPAY]['name'] ?? '';
             }
@@ -228,7 +232,7 @@ class OrderService extends BaseAdminService
     {
         $field = 'follow_id,check_photos,take_photos,take_photos_time,dispatch_time,reserve_service_time,technician_commission,technician_additional_commission,technician_ratio,store_commission,store_additional_commission,store_ratio,   
        label_id,member_message, taker_name,taker_mobile,taker_full_address,depart_time,service_finish_time,finish_time,service_time,
-      is_settlement,order_name,category_id,store_id,order_id,site_id, member_id, order_from, order_type, order_no, out_trade_no, technician_id,order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money,is_card_order, take_address,is_intent,taker_address';
+      is_settlement,order_name,category_id,store_id,order_id,site_id, member_id, order_from, order_type, order_no, out_trade_no, technician_id,order_status, refund_status, ip, create_time, pay_time, close_time, auto_close_time, is_enable_refund, delete_time, order_money, pay_money,is_card_order, take_address,is_intent,taker_address,buy_type,activity_type,activity_id';
         $info = $this->model->where([['site_id', '=', $this->site_id], ['order_id', '=', $order_id]])->field($field)
             ->with([
                 'item' => function ($query) {
@@ -276,6 +280,7 @@ class OrderService extends BaseAdminService
             }
             $info['invoice_info'] = (new InvoiceService())->orderInvoiceInfo(['order_id' => $info['order_id']]);
             $this->addAction($info);
+            CoreOrderServiceMode::fill($info);
         }
         return $info;
     }

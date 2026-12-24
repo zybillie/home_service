@@ -1,6 +1,6 @@
 import { ElPageHeader as H, ElCard as O, ElFormItem as U, ElCol as G, ElRow as J, ElImage as K, ElTag as Q, ElTableColumn as W, ElTable as X, ElForm as Y, ElLoadingDirective as Z } from "element-plus/es";
 import { defineComponent as ee, ref as N, openBlock as d, createElementBlock as u, createVNode as a, withCtx as l, unref as s, withDirectives as te, createBlock as p, createElementVNode as e, toDisplayString as i, createCommentVNode as m, createTextVNode as j, Fragment as B, renderList as S, pushScopeId as le, popScopeId as ae } from "vue";
-import { _ as x } from "./goods_default-73d50e43.js";
+import { _ as x } from "./goods_default-68541be4.js";
 import { t as o } from "/admin/assets/shared/admin-lang.js";
 import { ArrowLeft as se } from "@element-plus/icons-vue";
 import { d as ie } from "./order-37eea4cc.js";

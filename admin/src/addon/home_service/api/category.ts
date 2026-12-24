@@ -78,3 +78,23 @@ export function editSortCategory(params: Record<string, any>) {
     return request.put(`home_service/category/sort`,params, { showErrorMessage: true, showSuccessMessage: true })
 }
 
+
+/*****************************************************  分类页排版设置 ****************************************************/
+
+/**
+ * 获取分类页排版配置
+ * @returns
+ */
+export function getCategoryConfig() {
+    return request.get('home_service/category_config')
+}
+
+/**
+ * 保存分类页排版配置
+ * @param params
+ * @returns
+ */
+export function setCategoryConfig(params: Record<string, any>) {
+    return request.put('home_service/category_config', params, { showErrorMessage: true, showSuccessMessage: true })
+}
+

@@ -86,6 +86,9 @@ export function addbrowseGoods(data: Record<string, any>) {
     return request.post(`home_service/goods/browse`, data)
 }
 
-
-
-
+/**
+ * 获取分类页排版配置
+ */
+export function getCategoryConfig() {
+    return request.get('home_service/category_config')
+}

@@ -1,5 +1,5 @@
 import { defineComponent as s, computed as o, openBlock as _, createElementBlock as c, normalizeStyle as p, createElementVNode as a } from "vue";
-import { _ as i } from "./goods_default-73d50e43.js";
+import { _ as i } from "./goods_default-68541be4.js";
 const u = /* @__PURE__ */ a("img", {
   src: i,
   class: "w-full h-full"

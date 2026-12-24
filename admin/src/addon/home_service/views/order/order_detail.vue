@@ -1319,42 +1319,6 @@
 	const satisfactionScore = ref(0)
 	const loading = ref(true)
 	const steps = ref([])
-	// 发票数据（假数据）
-	const invoiceData = ref([
-		{
-			status: 'invoiced',
-			invoice_number: 'FP202311220001',
-			header_type: 'individual',
-			nickname: '张三',
-			tax_number: '123456789012345678',
-			type: 'electron_regular_invoice',
-			type_name: '电子普通发票',
-			order_money: '1280.00',
-			money: '1280.00',
-			email: 'zhangsan@example.com',
-			create_time: '2023-11-22 14:30:00',
-			invoice_time: '2023-11-23 10:15:00',
-			content_name: '家电维修,上门服务费'
-		},
-		{
-			status: 'toInvoice',
-			header_type: 'company',
-			header_name: '科技有限公司',
-			tax_number: '91110105MA00AA0A0A',
-			telephone: '010-12345678',
-			address: '北京市朝阳区某某大厦A座1001室',
-			bank_name: '中国工商银行北京分行',
-			bank_card_number: '6222020200012345678',
-			type: 'electron_special_invoice',
-			type_name: '电子专用发票',
-			order_money: '2580.00',
-			money: '2580.00',
-			email: 'finance@company.com',
-			create_time: '2023-11-25 09:45:00',
-			invoice_time: '',
-			content_name: '设备安装,配件费,技术服务费'
-		}
-	])
 
 
 	const getOrderDetailFn = async () => {

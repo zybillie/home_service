@@ -43,6 +43,7 @@ class Order extends BaseApiController
             ['order_status', ''],
             ['order_id', ''],
             ['keyword', ''],
+            ['service_mode', ''], // 服务模式 all/buy/reservation/card/pintuan/seckill
         ]);
         return success('SUCCESS', (new OrderService())->getPage($data));
     }

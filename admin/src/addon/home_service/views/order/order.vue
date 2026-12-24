@@ -5,7 +5,7 @@
 				<span class="text-page-title">{{ pageName }}</span>
 			</div>
 			<el-card class="box-card !border-none table-search-wrap" shadow="never">
-				<DynamicCollapseForm :fields="orderFormFields" :search-param="orderTable.searchParam"
+				<DynamicCollapseForm :fields="orderFormFields" :search-param="orderTable.searchParam" :is_export="true"
 					@search="loadOrderList" @exportSelectEvent="exportSelectEvent" @reset="handleFormReset"
 					ref="collapseFormRef" />
 			</el-card>
@@ -40,6 +40,11 @@
 							<el-table-column :label="t('serviceType')" min-width="120">
 								<template #default="{ row }">
 									<span v-if="row.goodsCategory">{{ row.goodsCategory.category_name }}</span>
+								</template>
+							</el-table-column>
+							<el-table-column :label="t('serviceMode')" min-width="110" align="center">
+								<template #default="{ row }">
+									<el-tag :type="getServiceMode(row).type" effect="light">{{ getServiceMode(row).label }}</el-tag>
 								</template>
 							</el-table-column>
 							<el-table-column :label="t('标签')" min-width="120" width="240" align="center">
@@ -375,9 +380,42 @@
 			label_id: [],
 			store_name: [],
 			pay_time: '',
-			order_status: ''
+			order_status: '',
+			service_mode: ''
 		}
 	})
+	// 服务模式枚举（与后端 service_mode 契约一致：'' 全部 / buy 一口价 / reservation 预约 / card 次卡 / pintuan 拼团 / seckill 秒杀）
+	const serviceModeOptions = [
+		{ label: '全部', value: '' },
+		{ label: '一口价', value: 'buy' },
+		{ label: '预约', value: 'reservation' },
+		{ label: '次卡', value: 'card' },
+		{ label: '拼团', value: 'pintuan' },
+		{ label: '秒杀', value: 'seckill' }
+	]
+	const serviceModeMap : Record<string, { label : string, type : string }> = {
+		card: { label: '次卡', type: 'warning' },
+		pintuan: { label: '拼团', type: 'danger' },
+		seckill: { label: '秒杀', type: 'danger' },
+		reservation: { label: '预约', type: 'success' },
+		buy: { label: '一口价', type: 'primary' }
+	}
+	// 列表服务模式标签：优先后端透出的 service_mode，否则按 次卡 > 拼团/秒杀 > 预约/一口价 推导
+	const getServiceMode = (row : any) => {
+		let mode = ''
+		if (row && row.service_mode && serviceModeMap[row.service_mode]) {
+			mode = row.service_mode
+		} else if (row && Number(row.is_card_order) === 1) {
+			mode = 'card'
+		} else if (row && (row.activity_type === 'pintuan' || row.activity_type === 'seckill')) {
+			mode = row.activity_type
+		} else if (row && row.buy_type === 'reservation') {
+			mode = 'reservation'
+		} else {
+			mode = 'buy'
+		}
+		return serviceModeMap[mode]
+	}
 	const orderPay = (row : any) => {
 	  console.log('支付组件实例：', payRef.value);
 	
@@ -582,6 +620,16 @@
 				startPlaceholder: t('startDate'),
 				endPlaceholder: t('endDate'),
 				clearable: true
+			}
+		},
+		{
+			prop: 'service_mode',
+			label: t('serviceMode'),
+			component: ElSelect,
+			placeholder: t('serviceModePlaceholder'),
+			props: {
+				clearable: true,
+				options: serviceModeOptions
 			}
 		},
 		{

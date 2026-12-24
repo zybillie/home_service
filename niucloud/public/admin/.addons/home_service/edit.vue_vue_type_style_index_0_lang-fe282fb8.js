@@ -1,0 +1,161 @@
+import { ElInput as C, ElFormItem as U, ElForm as q, ElButton as B, ElDialog as I, ElLoadingDirective as M } from "element-plus/es";
+import { defineComponent as N, ref as c, reactive as R, computed as T, openBlock as y, createBlock as h, unref as o, withCtx as n, createElementVNode as b, createVNode as d, createTextVNode as w, toDisplayString as p, withDirectives as $ } from "vue";
+import { t as l } from "/admin/assets/shared/admin-lang.js";
+import { editDict as j, addDict as O, getDictInfo as z } from "/admin/assets/shared/core-shared.js";
+const A = { class: "form-tip" }, L = { class: "dialog-footer" }, Q = /* @__PURE__ */ N({
+  __name: "edit",
+  emits: ["complete"],
+  setup(S, { expose: V, emit: D }) {
+    const s = c(!1), i = c(!1), f = {
+      id: "",
+      name: "",
+      key: "",
+      memo: ""
+    }, t = R({ ...f }), _ = c(), k = T(() => ({
+      name: [
+        { required: !0, message: l("namePlaceholder"), trigger: "blur" }
+      ],
+      key: [
+        { required: !0, message: l("keyPlaceholder"), trigger: "blur" },
+        {
+          validator: (m, e, a) => {
+            /^[a-zA-Z_]+$/.test(e) ? a() : a(new Error(l("keyFormatTips")));
+          },
+          trigger: "blur"
+        }
+      ],
+      data: [
+        { required: !0, message: l("dataPlaceholder"), trigger: "blur" }
+      ]
+    })), x = D, E = async (m) => {
+      if (i.value || !m)
+        return;
+      const e = t.id ? j : O;
+      await m.validate(async (a) => {
+        a && (i.value = !0, e(t).then((g) => {
+          i.value = !1, s.value = !1, x("complete");
+        }).catch(() => {
+          i.value = !1;
+        }));
+      });
+    };
+    return V({
+      showDialog: s,
+      setFormData: async (m = null) => {
+        if (Object.assign(t, f), i.value = !0, m) {
+          const e = await (await z(m.id)).data;
+          e && Object.keys(t).forEach((a) => {
+            e[a] != null && (t[a] = e[a]);
+          });
+        }
+        i.value = !1;
+      }
+    }), (m, e) => {
+      const a = C, u = U, g = q, v = B, F = I, P = M;
+      return y(), h(F, {
+        modelValue: s.value,
+        "onUpdate:modelValue": e[5] || (e[5] = (r) => s.value = r),
+        title: t.id ? o(l)("updateDict") : o(l)("addDict"),
+        width: "480",
+        class: "diy-dialog-wrap",
+        "destroy-on-close": !0
+      }, {
+        footer: n(() => [
+          b("span", L, [
+            d(v, {
+              onClick: e[3] || (e[3] = (r) => s.value = !1)
+            }, {
+              default: n(() => [
+                w(p(o(l)("cancel")), 1)
+              ]),
+              _: 1
+            }),
+            d(v, {
+              type: "primary",
+              loading: i.value,
+              onClick: e[4] || (e[4] = (r) => E(_.value))
+            }, {
+              default: n(() => [
+                w(p(o(l)("confirm")), 1)
+              ]),
+              _: 1
+            }, 8, ["loading"])
+          ])
+        ]),
+        default: n(() => [
+          $((y(), h(g, {
+            model: t,
+            "label-width": "120px",
+            ref_key: "formRef",
+            ref: _,
+            rules: k.value,
+            class: "page-form"
+          }, {
+            default: n(() => [
+              d(u, {
+                label: o(l)("name"),
+                prop: "name"
+              }, {
+                default: n(() => [
+                  d(a, {
+                    modelValue: t.name,
+                    "onUpdate:modelValue": e[0] || (e[0] = (r) => t.name = r),
+                    modelModifiers: { trim: !0 },
+                    clearable: "",
+                    maxlength: "40",
+                    "show-word-limit": "",
+                    placeholder: o(l)("namePlaceholder"),
+                    class: "input-width"
+                  }, null, 8, ["modelValue", "placeholder"])
+                ]),
+                _: 1
+              }, 8, ["label"]),
+              d(u, {
+                label: o(l)("key"),
+                prop: "key"
+              }, {
+                default: n(() => [
+                  d(a, {
+                    modelValue: t.key,
+                    "onUpdate:modelValue": e[1] || (e[1] = (r) => t.key = r),
+                    modelModifiers: { trim: !0 },
+                    clearable: "",
+                    maxlength: "40",
+                    "show-word-limit": "",
+                    placeholder: o(l)("keyPlaceholder"),
+                    class: "input-width"
+                  }, null, 8, ["modelValue", "placeholder"]),
+                  b("p", A, p(o(l)("keyFormatTips")), 1)
+                ]),
+                _: 1
+              }, 8, ["label"]),
+              d(u, {
+                label: o(l)("memo")
+              }, {
+                default: n(() => [
+                  d(a, {
+                    modelValue: t.memo,
+                    "onUpdate:modelValue": e[2] || (e[2] = (r) => t.memo = r),
+                    modelModifiers: { trim: !0 },
+                    type: "textarea",
+                    clearable: "",
+                    placeholder: o(l)("memoPlaceholder"),
+                    class: "input-width"
+                  }, null, 8, ["modelValue", "placeholder"])
+                ]),
+                _: 1
+              }, 8, ["label"])
+            ]),
+            _: 1
+          }, 8, ["model", "rules"])), [
+            [P, i.value]
+          ])
+        ]),
+        _: 1
+      }, 8, ["modelValue", "title"]);
+    };
+  }
+});
+export {
+  Q as _
+};

@@ -68,6 +68,16 @@ class Goods extends BaseApiController
     }
 
     /**
+     * 按商品查询可领取优惠券（免登录，登录后返回领取状态）
+     * @param int $id 商品id
+     * @return \think\Response
+     */
+    public function coupons(int $id)
+    {
+        return success((new \addon\home_service\app\service\api\coupon\CouponService())->getGoodsCoupons($id));
+    }
+
+    /**
      * 获取项目列表
      * @return \think\Response
      */

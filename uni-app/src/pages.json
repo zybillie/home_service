@@ -949,8 +949,7 @@
                         "navigationStyle": "custom",
                         // #endif
                         "navigationBarTitleText": "%home_service.user.pages.order.list%"
-                    },
-                    "needLogin": true
+                    }
                 },
                 {
                     "path": "pages/order/detail",
@@ -1283,6 +1282,77 @@
                         "navigationBarTitleText": "%home_service.user.pages.map.captcha%"
                     },
                     "needLogin": true
+                },
+                {
+                    "path": "pages/marketing/pintuan/list",
+                    "style": {
+                        "navigationBarTitleText": "拼团活动"
+                    }
+                },
+                {
+                    "path": "pages/marketing/pintuan/detail",
+                    "style": {
+                        "navigationBarTitleText": "拼团详情"
+                    }
+                },
+                {
+                    "path": "pages/marketing/pintuan/my",
+                    "style": {
+                        "navigationBarTitleText": "我的拼团"
+                    },
+                    "needLogin": true
+                },
+                {
+                    "path": "pages/marketing/lottery/index",
+                    "style": {
+                        "navigationBarTitleText": "幸运抽奖"
+                    }
+                },
+                {
+                    "path": "pages/marketing/lottery/records",
+                    "style": {
+                        "navigationBarTitleText": "中奖记录"
+                    },
+                    "needLogin": true
+                },
+                {
+                    "path": "pages/marketing/seckill/list",
+                    "style": {
+                        "navigationBarTitleText": "限时秒杀"
+                    }
+                },
+                {
+                    "path": "pages/marketing/seckill/detail",
+                    "style": {
+                        "navigationBarTitleText": "秒杀详情"
+                    }
+                },
+                {
+                    "path": "pages/marketing/seckill/my",
+                    "style": {
+                        "navigationBarTitleText": "我的秒杀"
+                    },
+                    "needLogin": true
+                },
+                {
+                    "path": "pages/marketing/giftcard/redeem",
+                    "style": {
+                        "navigationBarTitleText": "卡密兑换"
+                    },
+                    "needLogin": true
+                },
+                {
+                    "path": "pages/marketing/giftcard/records",
+                    "style": {
+                        "navigationBarTitleText": "兑换记录"
+                    },
+                    "needLogin": true
+                },
+                {
+                    "path": "pages/marketing/insurance/info",
+                    "style": {
+                        "navigationBarTitleText": "服务保障"
+                    }
                 }
             ]
         },

@@ -1,0 +1,440 @@
+import { ElInput as B, ElFormItem as D, ElForm as O } from "element-plus/es";
+import { _ as T } from "./index.vue_vue_type_style_index_0_lang-f820b444.js";
+import { b as A, _ as W } from "./index-a2cf87cf.js";
+import { defineComponent as G, ref as z, computed as H, watch as M, reactive as J, openBlock as r, createElementBlock as a, createElementVNode as i, normalizeClass as c, createVNode as l, createTextVNode as f, createCommentVNode as _, withCtx as m, createBlock as S, toDisplayString as K, unref as L, pushScopeId as Q, popScopeId as X } from "vue";
+import { t as Y } from "/admin/assets/shared/admin-lang.js";
+import { _ as $ } from "./upload-media.vue_vue_type_script_setup_true_lang-beac0f61.js";
+import { _ as g } from "./select-wechat-media.vue_vue_type_script_setup_true_lang-587b154f.js";
+import { test as y } from "/admin/assets/shared/core-shared.js";
+import { ElMessage as h } from "element-plus";
+import { _ as Z } from "./news-card.vue_vue_type_script_setup_true_lang-6cefb5e0.js";
+import { _ as ee } from "./_plugin-vue_export-helper-dad06003.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+const d = (u) => (Q("data-v-5caabefc"), u = u(), X(), u), te = { class: "border border-br-light rounded" }, le = { class: "py-[10px] px-[30px] flex text-sm border-0 border-b border-br-light text-tx-regular" }, ie = { class: "py-[20px] px-[30px] h-[350px]" }, oe = { key: 0 }, se = {
+  key: 1,
+  class: "flex w-full h-full justify-center items-center image-media"
+}, re = {
+  key: 0,
+  class: "w-full h-full"
+}, ae = {
+  key: 1,
+  class: "flex w-full h-full justify-center items-center image-media"
+}, ne = { class: "flex flex-1 h-full border border-br-light cursor-pointer select-media" }, me = { class: "flex items-center justify-center flex-col" }, de = /* @__PURE__ */ d(() => /* @__PURE__ */ i("div", { class: "leading-none text-xs mt-[10px] text-secondary" }, "从素材库选择", -1)), ue = { class: "flex flex-1 h-full ml-[20px] border border-br-light cursor-pointer" }, pe = { class: "flex items-center justify-center flex-col" }, ce = /* @__PURE__ */ d(() => /* @__PURE__ */ i("div", { class: "leading-none text-xs mt-[10px] text-secondary" }, "上传图片", -1)), fe = {
+  key: 2,
+  class: "flex w-full h-full justify-center items-center video-media"
+}, _e = {
+  key: 0,
+  class: "w-full h-full"
+}, xe = {
+  key: 1,
+  class: "flex w-full h-full justify-center items-center video-media"
+}, ve = { class: "flex flex-1 h-full border border-br-light cursor-pointer select-media" }, ge = { class: "flex items-center justify-center flex-col" }, ye = /* @__PURE__ */ d(() => /* @__PURE__ */ i("div", { class: "leading-none text-xs mt-[10px] text-secondary" }, "从素材库选择", -1)), he = { class: "flex flex-1 h-full ml-[20px] border border-br-light cursor-pointer" }, be = { class: "flex items-center justify-center flex-col" }, we = /* @__PURE__ */ d(() => /* @__PURE__ */ i("div", { class: "leading-none text-xs mt-[10px] text-secondary" }, "上传视频", -1)), Ve = {
+  key: 3,
+  class: "flex w-full h-full justify-center items-center image-media"
+}, ke = {
+  key: 0,
+  class: "w-full h-full"
+}, je = {
+  key: 1,
+  class: "flex w-full h-full justify-center items-center image-media"
+}, ze = { class: "flex flex-1 h-full border border-br-light cursor-pointer select-media" }, Me = { class: "flex items-center justify-center flex-col" }, Se = /* @__PURE__ */ d(() => /* @__PURE__ */ i("div", { class: "leading-none text-xs mt-[10px] text-secondary" }, "从素材库选择", -1)), $e = { key: 4 }, Ce = /* @__PURE__ */ d(() => /* @__PURE__ */ i("div", { class: "form-tip" }, "小程序需已经与公众号关联", -1)), Ie = { class: "rounded cursor-pointer overflow-hidden relative border border-solid border-color image-wrap mr-[10px] w-[100px] h-[100px]" }, Pe = { class: "w-full h-full flex items-center justify-center flex-col content-wrap" }, Ue = { class: "leading-none text-xs mt-[10px] text-secondary" }, Ee = /* @__PURE__ */ d(() => /* @__PURE__ */ i("div", { class: "form-tip" }, "小程序卡片图片建议大小为520*416", -1)), Ne = /* @__PURE__ */ G({
+  __name: "reply-form",
+  props: {
+    modelValue: {
+      type: Object,
+      default: () => ({})
+    }
+  },
+  emits: ["update:modelValue"],
+  setup(u, { expose: C, emit: I }) {
+    const P = u, U = I, e = z({
+      msgtype: "text",
+      text: {
+        content: ""
+      },
+      image: {
+        media_id: "",
+        url: ""
+      },
+      video: {
+        media_id: "",
+        url: ""
+      },
+      miniprogrampage: {
+        appid: "",
+        title: "",
+        pagepath: "",
+        thumb_media_url: "",
+        thumb_media_id: ""
+      },
+      mpnewsarticle: null
+    }), b = H({
+      get() {
+        return P.modelValue;
+      },
+      set(o) {
+        U("update:modelValue", o);
+      }
+    });
+    M(() => b.value, (o, t) => {
+      (!t || !Object.keys(t).length) && Object.keys(o).length && (e.value = b.value);
+    }, { immediate: !0 }), M(() => e.value, () => {
+      b.value = e.value;
+    }, { deep: !0 });
+    const p = (o) => {
+      e.value.msgtype = o;
+    }, w = (o) => {
+      e.value.image.media_id = o.media_id, e.value.image.url = o.value;
+    }, V = (o) => {
+      e.value.video.media_id = o.media_id, e.value.video.url = o.value;
+    }, E = (o) => {
+      e.value.miniprogrampage.thumb_media_id = o.media_id, e.value.miniprogrampage.thumb_media_url = o.value;
+    }, N = (o) => {
+      e.value.mpnewsarticle = {
+        article_id: o.media_id,
+        value: o.value
+      };
+    }, k = z(), q = J({
+      appid: [
+        { required: !0, message: "请填写小程序appid", trigger: "blur" }
+      ],
+      title: [
+        { required: !0, message: "请填写小程序卡片标题", trigger: "blur" }
+      ],
+      pagepath: [
+        { required: !0, message: "请填写小程序卡片跳转页面", trigger: "blur" }
+      ],
+      thumb_media_url: [
+        { required: !0, message: "请上传小程序卡片封面", trigger: "blur" }
+      ]
+    });
+    return C({
+      verify: async () => {
+        let o = !0;
+        switch (e.value.msgtype) {
+          case "text":
+            y.empty(e.value.text.content) && (h({ message: "请输入回复内容", type: "warning" }), o = !1);
+            break;
+          case "image":
+            y.empty(e.value.image.url) && (h({ message: "请上传回复图片", type: "warning" }), o = !1);
+            break;
+          case "video":
+            y.empty(e.value.video.url) && (h({ message: "请上传回复视频", type: "warning" }), o = !1);
+            break;
+          case "miniprogrampage":
+            await k.value.validate(async (t) => {
+              o = t;
+            });
+            break;
+          case "mpnewsarticle":
+            y.empty(e.value.mpnewsarticle) && (h({ message: "请选择图文", type: "warning" }), o = !1);
+            break;
+        }
+        return o;
+      }
+    }), (o, t) => {
+      const n = A, x = B, j = W, F = T, v = D, R = O;
+      return r(), a("div", te, [
+        i("div", le, [
+          i("div", {
+            class: c(["pr-[25px] cursor-pointer flex items-center", { "text-primary": e.value.msgtype == "text" }]),
+            onClick: t[0] || (t[0] = (s) => p("text"))
+          }, [
+            l(n, {
+              name: "iconfont iconxingzhuang-wenzi",
+              size: "18",
+              class: "mr-[5px]"
+            }),
+            f(" 文本 ")
+          ], 2),
+          i("div", {
+            class: c(["pr-[25px] cursor-pointer flex items-center", { "text-primary": e.value.msgtype == "image" }]),
+            onClick: t[1] || (t[1] = (s) => p("image"))
+          }, [
+            l(n, {
+              name: "iconfont icontupian",
+              size: "18px",
+              class: "mr-[5px]"
+            }),
+            f(" 图片 ")
+          ], 2),
+          i("div", {
+            class: c(["pr-[25px] cursor-pointer flex items-center", { "text-primary": e.value.msgtype == "video" }]),
+            onClick: t[2] || (t[2] = (s) => p("video"))
+          }, [
+            l(n, {
+              name: "iconfont iconshipin1",
+              size: "18",
+              class: "mr-[5px]"
+            }),
+            f(" 视频 ")
+          ], 2),
+          i("div", {
+            class: c(["pr-[25px] cursor-pointer flex items-center", { "text-primary": e.value.msgtype == "mpnewsarticle" }]),
+            onClick: t[3] || (t[3] = (s) => p("mpnewsarticle"))
+          }, [
+            l(n, {
+              name: "iconfont icontuwendaohang2",
+              size: "13px",
+              class: "mr-[5px]"
+            }),
+            f(" 图文 ")
+          ], 2),
+          i("div", {
+            class: c(["pr-[25px] cursor-pointer flex items-center", { "text-primary": e.value.msgtype == "miniprogrampage" }]),
+            onClick: t[4] || (t[4] = (s) => p("miniprogrampage"))
+          }, [
+            l(n, {
+              name: "iconfont iconxiaochengxu",
+              size: "14px",
+              class: "mr-[5px]"
+            }),
+            f(" 小程序卡片 ")
+          ], 2)
+        ]),
+        i("div", ie, [
+          e.value.msgtype == "text" ? (r(), a("div", oe, [
+            l(x, {
+              modelValue: e.value.text.content,
+              "onUpdate:modelValue": t[5] || (t[5] = (s) => e.value.text.content = s),
+              modelModifiers: { trim: !0 },
+              rows: 5,
+              type: "textarea",
+              placeholder: "",
+              maxlength: "600",
+              "show-word-limit": !0,
+              resize: "none",
+              "input-style": "box-shadow: none;height:300px"
+            }, null, 8, ["modelValue"])
+          ])) : _("", !0),
+          e.value.msgtype == "image" ? (r(), a("div", se, [
+            e.value.image.url ? (r(), a("div", re, [
+              l(j, {
+                limit: 1,
+                width: "150px",
+                height: "150px",
+                modelValue: e.value.image.url,
+                "onUpdate:modelValue": t[6] || (t[6] = (s) => e.value.image.url = s)
+              }, null, 8, ["modelValue"])
+            ])) : (r(), a("div", ae, [
+              i("div", ne, [
+                l(g, {
+                  type: "image",
+                  onSuccess: w
+                }, {
+                  default: m(() => [
+                    i("div", me, [
+                      l(n, {
+                        name: "element Plus",
+                        size: "20px",
+                        color: "var(--el-text-color-secondary)"
+                      }),
+                      de
+                    ])
+                  ]),
+                  _: 1
+                })
+              ]),
+              i("div", ue, [
+                l($, {
+                  type: "image",
+                  class: "w-full h-full flex items-center justify-center",
+                  onSuccess: w
+                }, {
+                  default: m(() => [
+                    i("div", pe, [
+                      l(n, {
+                        name: "element Plus",
+                        size: "20px",
+                        color: "var(--el-text-color-secondary)"
+                      }),
+                      ce
+                    ])
+                  ]),
+                  _: 1
+                })
+              ])
+            ]))
+          ])) : _("", !0),
+          e.value.msgtype == "video" ? (r(), a("div", fe, [
+            e.value.video.url ? (r(), a("div", _e, [
+              l(F, {
+                limit: 1,
+                width: "150px",
+                height: "150px",
+                modelValue: e.value.video.url,
+                "onUpdate:modelValue": t[7] || (t[7] = (s) => e.value.video.url = s)
+              }, null, 8, ["modelValue"])
+            ])) : (r(), a("div", xe, [
+              i("div", ve, [
+                l(g, {
+                  type: "video",
+                  onSuccess: V
+                }, {
+                  default: m(() => [
+                    i("div", ge, [
+                      l(n, {
+                        name: "element Plus",
+                        size: "20px",
+                        color: "var(--el-text-color-secondary)"
+                      }),
+                      ye
+                    ])
+                  ]),
+                  _: 1
+                })
+              ]),
+              i("div", he, [
+                l($, {
+                  type: "video",
+                  class: "w-full h-full flex items-center justify-center",
+                  onSuccess: V
+                }, {
+                  default: m(() => [
+                    i("div", be, [
+                      l(n, {
+                        name: "element Plus",
+                        size: "20px",
+                        color: "var(--el-text-color-secondary)"
+                      }),
+                      we
+                    ])
+                  ]),
+                  _: 1
+                })
+              ])
+            ]))
+          ])) : _("", !0),
+          e.value.msgtype == "mpnewsarticle" ? (r(), a("div", Ve, [
+            e.value.mpnewsarticle ? (r(), a("div", ke, [
+              l(Z, {
+                modelValue: e.value.mpnewsarticle,
+                "onUpdate:modelValue": t[8] || (t[8] = (s) => e.value.mpnewsarticle = s)
+              }, null, 8, ["modelValue"])
+            ])) : (r(), a("div", je, [
+              i("div", ze, [
+                l(g, {
+                  type: "news",
+                  onSuccess: N
+                }, {
+                  default: m(() => [
+                    i("div", Me, [
+                      l(n, {
+                        name: "element Plus",
+                        size: "20px",
+                        color: "var(--el-text-color-secondary)"
+                      }),
+                      Se
+                    ])
+                  ]),
+                  _: 1
+                })
+              ])
+            ]))
+          ])) : _("", !0),
+          e.value.msgtype == "miniprogrampage" ? (r(), a("div", $e, [
+            l(R, {
+              model: e.value.miniprogrampage,
+              "label-width": "140px",
+              class: "page-form",
+              ref_key: "formRef",
+              ref: k,
+              rules: q
+            }, {
+              default: m(() => [
+                l(v, {
+                  label: "小程序APPID",
+                  prop: "appid"
+                }, {
+                  default: m(() => [
+                    l(x, {
+                      modelValue: e.value.miniprogrampage.appid,
+                      "onUpdate:modelValue": t[9] || (t[9] = (s) => e.value.miniprogrampage.appid = s),
+                      modelModifiers: { trim: !0 },
+                      class: "input-width"
+                    }, null, 8, ["modelValue"]),
+                    Ce
+                  ]),
+                  _: 1
+                }),
+                l(v, {
+                  label: "小程序卡片标题",
+                  prop: "title"
+                }, {
+                  default: m(() => [
+                    l(x, {
+                      modelValue: e.value.miniprogrampage.title,
+                      "onUpdate:modelValue": t[10] || (t[10] = (s) => e.value.miniprogrampage.title = s),
+                      modelModifiers: { trim: !0 },
+                      class: "input-width"
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                l(v, {
+                  label: "小程序的页面路径",
+                  prop: "pagepath"
+                }, {
+                  default: m(() => [
+                    l(x, {
+                      modelValue: e.value.miniprogrampage.pagepath,
+                      "onUpdate:modelValue": t[11] || (t[11] = (s) => e.value.miniprogrampage.pagepath = s),
+                      modelModifiers: { trim: !0 },
+                      class: "input-width"
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                l(v, {
+                  label: "小程序卡片图片",
+                  prop: "thumb_media_url"
+                }, {
+                  default: m(() => [
+                    e.value.miniprogrampage.thumb_media_url ? (r(), S(j, {
+                      key: 0,
+                      limit: 1,
+                      width: "100px",
+                      height: "100px",
+                      modelValue: e.value.miniprogrampage.thumb_media_url,
+                      "onUpdate:modelValue": t[12] || (t[12] = (s) => e.value.miniprogrampage.thumb_media_url = s)
+                    }, null, 8, ["modelValue"])) : (r(), S(g, {
+                      key: 1,
+                      type: "image",
+                      onSuccess: E
+                    }, {
+                      default: m(() => [
+                        i("div", Ie, [
+                          i("div", Pe, [
+                            l(n, {
+                              name: "element Plus",
+                              size: "20px",
+                              color: "var(--el-text-color-secondary)"
+                            }),
+                            i("div", Ue, K(L(Y)("upload.root")), 1)
+                          ])
+                        ])
+                      ]),
+                      _: 1
+                    })),
+                    Ee
+                  ]),
+                  _: 1
+                })
+              ]),
+              _: 1
+            }, 8, ["model", "rules"])
+          ])) : _("", !0)
+        ])
+      ]);
+    };
+  }
+});
+const et = /* @__PURE__ */ ee(Ne, [["__scopeId", "data-v-5caabefc"]]);
+export {
+  et as default
+};

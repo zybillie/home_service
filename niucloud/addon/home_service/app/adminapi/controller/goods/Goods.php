@@ -106,7 +106,10 @@ class Goods extends BaseAdminController
             ["top_category", 0],
             ["is_finish_photograph", 0],
             ['guarantee_id',''],
-            ['duration','']
+            ['duration',''],
+            ['buy_info', null],
+            ['service_process', null],
+            ['service_standard', null]
         ]);
         $this->validate($data, 'addon\home_service\app\validate\Goods.add');
         $id = (new GoodsService())->add($data);
@@ -150,7 +153,10 @@ class Goods extends BaseAdminController
             ["top_category", 0],
             ["is_finish_photograph", 0],
             ['guarantee_id',''],
-            ['duration','']
+            ['duration',''],
+            ['buy_info', null],
+            ['service_process', null],
+            ['service_standard', null]
         ]);
         $this->validate($data, 'addon\home_service\app\validate\Goods.edit');
         (new GoodsService())->edit($id, $data);

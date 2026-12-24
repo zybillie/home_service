@@ -180,6 +180,99 @@ class CouponService extends BaseApiService
 
 
     /**
+     * 按商品查询可领取优惠券（H5 商品详情页）
+     * 范围：通用券(type=1) + 指定该商品分类/顶级分类的品类券(type=2) + 指定该商品的商品券(type=3)
+     * 仅返回：正常状态、用户可领取、有剩余、在领取时间内的券
+     * @param int $goods_id
+     * @return array
+     */
+    public function getGoodsCoupons(int $goods_id)
+    {
+        $goods = Db::name('home_service_goods')
+            ->where([['goods_id', '=', $goods_id], ['site_id', '=', $this->site_id], ['is_delete', '=', 0]])
+            ->field('goods_id, goods_category, top_category')
+            ->find();
+        if (empty($goods)) throw new CommonException('HOME_SERVICE_GOODS_NOT_EXIST');
+
+        $category_ids = array_values(array_unique(array_filter([(int)$goods['goods_category'], (int)$goods['top_category']])));
+        $goods_coupon_ids = (new CouponGoods())->where([['site_id', '=', $this->site_id], ['goods_id', '=', $goods_id]])->column('coupon_id');
+        $category_coupon_ids = empty($category_ids) ? [] : (new CouponGoods())->where([['site_id', '=', $this->site_id], ['category_id', 'in', $category_ids]])->column('coupon_id');
+
+        $now = time();
+        $list = $this->model
+            ->where([
+                ['site_id', '=', $this->site_id],
+                ['status', '=', CouponDict::NORMAL],
+                ['receive_type', '=', CouponDict::USER],
+                ['receive_status', '=', 1],
+            ])
+            ->where(function ($q) {
+                $q->where([['remain_count', '=', -1]])->whereOr([['remain_count', '>', 0]]);
+            })
+            ->where(function ($q) use ($now) {
+                $q->whereOr([
+                    [['start_time', '<=', $now], ['end_time', '>=', $now]],
+                    [['start_time', '=', 0], ['end_time', '=', 0]],
+                ]);
+            })
+            ->where(function ($q) use ($goods_coupon_ids, $category_coupon_ids) {
+                $q->whereOr([['type', '=', CouponDict::ALL]]);
+                if (!empty($category_coupon_ids)) $q->whereOr([['type', '=', CouponDict::CATEGORY], ['id', 'in', $category_coupon_ids]]);
+                if (!empty($goods_coupon_ids)) $q->whereOr([['type', '=', CouponDict::GOODS], ['id', 'in', $goods_coupon_ids]]);
+            })
+            ->field('id,title,price,min_condition_money,type,receive_type,valid_type,length,valid_start_time,valid_end_time,remain_count,receive_count,limit_count,start_time,end_time,sort')
+            ->order('sort desc, id desc')
+            ->append(['type_name'])
+            ->withAttr('start_time', fn($v) => $v)
+            ->withAttr('end_time', fn($v) => $v)
+            ->withAttr('valid_start_time', fn($v) => $v)
+            ->withAttr('valid_end_time', fn($v) => $v)
+            ->select()->toArray();
+
+        $member_id = (int)$this->member_id;
+        $is_login = $member_id > 0;
+        $result = [];
+        foreach ($list as $v) {
+            $received = 0;
+            if ($is_login) {
+                $received = (new CouponMember())->where([
+                    ['site_id', '=', $this->site_id],
+                    ['member_id', '=', $member_id],
+                    ['coupon_id', '=', $v['id']],
+                    ['receive_type', '=', 'receive'],
+                ])->count();
+            }
+            $limit = (int)$v['limit_count'];
+            $remain_ok = ((int)$v['remain_count'] === -1) || ((int)$v['remain_count'] > 0);
+            $limit_ok = $limit <= 0 ? true : $received < $limit;
+            $result[] = [
+                'id' => (int)$v['id'],
+                'title' => (string)$v['title'],
+                'price' => number_format((float)$v['price'], 2, '.', ''),
+                'min_condition_money' => number_format((float)$v['min_condition_money'], 2, '.', ''),
+                'type' => (int)$v['type'],
+                'type_name' => $v['type_name'] ?? '',
+                'valid_type' => (int)$v['valid_type'],
+                'length' => (int)$v['length'],
+                'valid_start_time' => (int)$v['valid_start_time'],
+                'valid_end_time' => (int)$v['valid_end_time'],
+                'remain_count' => (int)$v['remain_count'],
+                'limit_count' => $limit,
+                'start_time' => (int)$v['start_time'],
+                'end_time' => (int)$v['end_time'],
+                'is_receive' => $received > 0,
+                'received_count' => (int)$received,
+                'can_receive' => $remain_ok && $limit_ok,
+            ];
+        }
+        return [
+            'goods_id' => (int)$goods_id,
+            'is_login' => $is_login,
+            'count' => count($result),
+            'list' => $result,
+        ];
+    }
+    /**
      * 优惠券领取
      */
     public function receive($data)

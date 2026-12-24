@@ -1,32 +1,9 @@
 {
-    "keys": [
-        "home_service",
-        "o2o",
-        "recharge"
-    ],
-    "sharedVersion": "wap-core-1.0.0",
-    "manifests": {
-        "home_service": {
-            "key": "home_service",
-            "version": "1.0.0",
-            "sharedVersion": "wap-core-1.0.0",
-            "entry": "./index.js",
-            "localeBase": "./locale/"
-        },
-        "o2o": {
-            "key": "o2o",
-            "version": "1.0.0",
-            "sharedVersion": "wap-core-1.0.0",
-            "entry": "./index.js",
-            "localeBase": "./locale/"
-        },
-        "recharge": {
-            "key": "recharge",
-            "version": "1.0.0",
-            "sharedVersion": "wap-core-1.0.0",
-            "entry": "./index.js",
-            "localeBase": "./locale/"
-        }
-    },
-    "generatedAt": 1788168583
+  "keys": [
+    "home_service",
+    "o2o",
+    "recharge",
+    "tk_business"
+  ],
+  "sharedVersion": "wap-core-1.0.0"
 }

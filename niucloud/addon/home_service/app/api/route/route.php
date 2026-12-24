@@ -253,6 +253,34 @@ Route::group('home_service', function () {
 
 
 
+
+    /***************************************************** 营销活动：拼团 / 抽奖 / 弹窗领券（需登录） ****************************************************/
+    // 我的拼团
+    Route::get('pintuan/my', 'addon\home_service\app\api\controller\pintuan\Pintuan@my');
+    // 拼团下单试算
+    Route::post('pintuan/order/calculate', 'addon\home_service\app\api\controller\pintuan\Pintuan@calculate');
+    // 开团/参团下单
+    Route::post('pintuan/order/create', 'addon\home_service\app\api\controller\pintuan\Pintuan@create');
+    // 我的抽奖记录
+    Route::get('lottery/records', 'addon\home_service\app\api\controller\lottery\Lottery@records');
+    // 执行抽奖
+    Route::post('lottery/:id/draw', 'addon\home_service\app\api\controller\lottery\Lottery@draw');
+    // 弹窗优惠券一键领取
+    Route::post('popup_coupons/claim', 'addon\home_service\app\api\controller\marketing\PopupCoupon@claim');
+
+    /***************************************************** 营销活动第二批：秒杀 / 卡密 / 保障（需登录） ****************************************************/
+    // 我的秒杀订单
+    Route::get('seckill/my', 'addon\home_service\app\api\controller\seckill\Seckill@my');
+    // 秒杀下单试算
+    Route::post('seckill/order/calculate', 'addon\home_service\app\api\controller\seckill\Seckill@calculate');
+    // 秒杀下单
+    Route::post('seckill/order/create', 'addon\home_service\app\api\controller\seckill\Seckill@create');
+    // 我的卡密核销记录
+    Route::get('giftcard/my', 'addon\home_service\app\api\controller\giftcard\Giftcard@my');
+    // 卡密兑换
+    Route::post('giftcard/redeem', 'addon\home_service\app\api\controller\giftcard\Giftcard@redeem');
+    // 本人订单保单详情
+    Route::get('insurance/order/:order_id', 'addon\home_service\app\api\controller\insurance\Insurance@order');
 })->middleware(ApiChannel::class)
     ->middleware(ApiCheckToken::class, true)  //true表示要验证登录
     ->middleware(ApiLog::class);
@@ -629,11 +657,15 @@ Route::group('home_service', function () {
     Route::get('category', 'addon\home_service\app\api\controller\goods\Category@tree');
     // 分类列表
     Route::get('category/list', 'addon\home_service\app\api\controller\goods\Category@list');
+    // 分类页排版配置（免登录）
+    Route::get('category_config', 'addon\home_service\app\api\controller\Config@getCategoryConfig');
     /*****************************************************  项目相关接口 ****************************************************/
     // 项目列表
     Route::get('goods', 'addon\home_service\app\api\controller\goods\Goods@pages');
     // 项目详情
     Route::get('goods/detail', 'addon\home_service\app\api\controller\goods\Goods@detail');
+    // 按商品查询可领取优惠券（免登录）
+    Route::get('goods/:id/coupons', 'addon\home_service\app\api\controller\goods\Goods@coupons');
 
     // 附近技师
     Route::get('technician/nearbyTechs', 'addon\home_service\app\api\controller\technician\TechnicianSearch@getTechnicianSearchList');
@@ -669,6 +701,28 @@ Route::group('home_service', function () {
 
     //获取次卡套餐列表
     Route::get('card', 'addon\home_service\app\api\controller\card\Card@lists');
+
+    /***************************************************** 营销活动：拼团 / 抽奖 / 弹窗领券（免登录） ****************************************************/
+    // 进行中拼团活动列表
+    Route::get('pintuan', 'addon\home_service\app\api\controller\pintuan\Pintuan@lists');
+    // 可参团的进行中团列表
+    Route::get('pintuan/:id/groups', 'addon\home_service\app\api\controller\pintuan\Pintuan@groups');
+    // 拼团详情
+    Route::get('pintuan/:id', 'addon\home_service\app\api\controller\pintuan\Pintuan@info');
+    // 进行中抽奖活动列表
+    Route::get('lottery', 'addon\home_service\app\api\controller\lottery\Lottery@lists');
+    // 抽奖详情
+    Route::get('lottery/:id', 'addon\home_service\app\api\controller\lottery\Lottery@info');
+    // 首页弹窗配置 + 可领优惠券
+    Route::get('popup_coupons', 'addon\home_service\app\api\controller\marketing\PopupCoupon@lists');
+
+    /***************************************************** 营销活动第二批：秒杀 / 保障（免登录） ****************************************************/
+    // 秒杀活动列表（进行中/未开始）
+    Route::get('seckill', 'addon\home_service\app\api\controller\seckill\Seckill@lists');
+    // 秒杀活动详情
+    Route::get('seckill/:id', 'addon\home_service\app\api\controller\seckill\Seckill@info');
+    // 站点保障公示
+    Route::get('insurance/info', 'addon\home_service\app\api\controller\insurance\Insurance@info');
 
 })->middleware(ApiChannel::class)
     ->middleware(ApiCheckToken::class, false)  //true表示要验证登录

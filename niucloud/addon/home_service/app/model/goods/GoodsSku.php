@@ -173,7 +173,7 @@ class GoodsSku extends BaseModel
     {
         return $this->hasOne(Goods::class, 'goods_id', 'goods_id')
             ->joinType('left')
-            ->withField('top_category,goods_subtitle,goods_id, poster_id, member_discount, site_id, goods_name, goods_cover, goods_image, sale_num + virtually_sale as sale_num, status, goods_category,after_sales,buy_type,price_list,goods_content,buy_info,is_force_clock_in,is_force_departure,grab_orders,is_finish_photograph,guarantee_id,duration')
+            ->withField('top_category,goods_subtitle,goods_id, poster_id, member_discount, site_id, goods_name, goods_cover, goods_image, sale_num + virtually_sale as sale_num, status, goods_category,after_sales,buy_type,price_list,goods_content,buy_info,is_force_clock_in,is_force_departure,grab_orders,is_finish_photograph,guarantee_id,duration,additional_manage,service_process,service_standard')
             ->append(['goods_cover_thumb_small', 'goods_cover_thumb_mid', 'goods_image_thumb_small', 'goods_image_thumb_mid', 'goods_image_thumb_big', 'buy_type_name']);
     }
 

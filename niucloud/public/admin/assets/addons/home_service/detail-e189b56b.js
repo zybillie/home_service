@@ -1,6 +1,6 @@
 import { ElPageHeader as le, ElCard as te, ElFormItem as ae, ElImage as oe, ElCol as se, ElRow as ne, ElTableColumn as re, ElTable as ue, ElEmpty as ie, ElForm as de, ElInput as ce, ElButton as pe, ElDialog as _e, ElLoadingDirective as fe } from "element-plus/es";
 import { defineComponent as me, ref as h, reactive as ve, computed as U, openBlock as i, createElementBlock as m, createVNode as a, withCtx as l, unref as t, withDirectives as j, createBlock as v, createElementVNode as e, toDisplayString as u, Fragment as q, renderList as A, createCommentVNode as _, createTextVNode as k } from "vue";
-import { _ as P } from "./goods_default-73d50e43.js";
+import { _ as P } from "./goods_default-68541be4.js";
 import { t as o } from "/admin/assets/shared/admin-lang.js";
 import { ArrowLeft as xe } from "@element-plus/icons-vue";
 import { f as ge, h as he, r as ye } from "./order-37eea4cc.js";

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
     <!-- 内容 -->
     <div class="content-wrap" v-show="diyStore.editTab == 'content'">
 
@@ -96,12 +96,52 @@
                         </el-radio-group>
                         <div class="text-sm text-gray-400">{{ t('popWindowCountTips') }}</div>
                     </el-form-item>
-                    <el-form-item :label="t('popAdsImage')">
-                        <upload-image v-model="diyStore.global.popWindow.imgUrl" :limit="1" @change="selectImg" />
+                    <el-form-item label="弹窗模式">
+                        <el-radio-group v-model="diyStore.global.popWindow.type">
+                            <el-radio label="image">图片广告</el-radio>
+                            <el-radio label="coupon">领券弹窗</el-radio>
+                        </el-radio-group>
                     </el-form-item>
-                    <el-form-item :label="t('popAdsLink')">
-                        <diy-link v-model="diyStore.global.popWindow.link" />
-                    </el-form-item>
+                    <template v-if="diyStore.global.popWindow.type === 'coupon'">
+                        <el-form-item label="弹窗主标题">
+                            <el-input v-model="diyStore.global.popWindow.title" placeholder="例如：新人专享大礼包" clearable />
+                        </el-form-item>
+                        <el-form-item label="弹窗副标题">
+                            <el-input v-model="diyStore.global.popWindow.subtitle" placeholder="例如：下单立减 · 一键领取" clearable />
+                        </el-form-item>
+                        <el-form-item label="选择优惠券">
+                            <el-select
+                                v-model="diyStore.global.popWindow.coupon_ids"
+                                multiple
+                                filterable
+                                collapse-tags
+                                collapse-tags-tooltip
+                                placeholder="请选择要展示的优惠券（可多选）"
+                                class="w-full"
+                            >
+                                <el-option
+                                    v-for="c in popupCouponOptions"
+                                    :key="c.id"
+                                    :label="`${c.title} (¥${c.price})`"
+                                    :value="c.id"
+                                />
+                            </el-select>
+                        </el-form-item>
+                        <el-form-item label="按钮文案">
+                            <el-input v-model="diyStore.global.popWindow.btn_text" placeholder="例如：一键领取全部" clearable />
+                        </el-form-item>
+                        <el-form-item label="弹窗背景图">
+                            <upload-image v-model="diyStore.global.popWindow.bg_img" :limit="1" />
+                        </el-form-item>
+                    </template>
+                    <template v-else>
+                        <el-form-item :label="t('popAdsImage')">
+                            <upload-image v-model="diyStore.global.popWindow.imgUrl" :limit="1" @change="selectImg" />
+                        </el-form-item>
+                        <el-form-item :label="t('popAdsLink')">
+                            <diy-link v-model="diyStore.global.popWindow.link" />
+                        </el-form-item>
+                    </template>
                 </div>
             </el-form>
         </div>
@@ -192,7 +232,8 @@
 
 <script lang="ts" setup>
 import { t } from '@/lang'
-import { watch, ref } from 'vue'
+import { watch, ref, onMounted } from 'vue'
+import request from '@/utils/request'
 import useDiyStore from '@/stores/modules/diy'
 import { img } from '@/utils/common'
 import tabbarSelectPopup from './tabbar-select-popup.vue'
@@ -264,7 +305,36 @@ const selectImg = (url: any) => {
     }
 }
 
+const popupCouponOptions = ref<any[]>([])
+
+const ensurePopWindowDefaults = () => {
+    if (!diyStore.global.popWindow) return
+    if (!diyStore.global.popWindow.type) diyStore.global.popWindow.type = 'image'
+    if (!Array.isArray(diyStore.global.popWindow.coupon_ids)) diyStore.global.popWindow.coupon_ids = []
+    if (typeof diyStore.global.popWindow.title !== 'string') diyStore.global.popWindow.title = '新人专享大礼包'
+    if (typeof diyStore.global.popWindow.subtitle !== 'string') diyStore.global.popWindow.subtitle = '下单立减 · 一键领取'
+    if (typeof diyStore.global.popWindow.btn_text !== 'string') diyStore.global.popWindow.btn_text = '一键领取全部'
+    if (typeof diyStore.global.popWindow.bg_img !== 'string') diyStore.global.popWindow.bg_img = ''
+}
+
+watch(
+    () => diyStore.global.popWindow,
+    () => ensurePopWindowDefaults(),
+    { deep: true, immediate: true }
+)
+
+onMounted(async () => {
+    ensurePopWindowDefaults()
+    try {
+        const res: any = await request.get('home_service/goods/coupon', { params: { page: 1, limit: 100 } })
+        popupCouponOptions.value = res?.data?.data || res?.data || []
+    } catch {
+        popupCouponOptions.value = []
+    }
+})
+
 defineExpose({})
 </script>
 
 <style lang="scss" scoped></style>
+

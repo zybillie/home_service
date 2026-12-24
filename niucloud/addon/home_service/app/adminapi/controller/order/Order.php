@@ -86,7 +86,8 @@ class Order extends BaseAdminController
             ['order_status', ''],
             ['is_settlement', ''],
             ['label_id', ''],
-            ['store_name', '']
+            ['store_name', ''],
+            ['service_mode', ''] // 服务模式 all/buy/reservation/card/pintuan/seckill
         ]);
         return success((new OrderService())->getPage($data));
     }

@@ -11,6 +11,8 @@
 
 namespace addon\home_service\app\service\api\goods;
 
+use addon\home_service\app\service\core\GoodsDetailAlignHelper;
+
 use addon\home_service\app\dict\goods\GoodsDict;
 use addon\home_service\app\model\coupon\CouponGoods;
 use addon\home_service\app\model\goods\Goods;
@@ -165,6 +167,28 @@ class GoodsService extends BaseApiService
             $info['goods']['guarantee_list'] = $guarantee_list;
         } else {
             $info['goods']['guarantee_list'] = [];
+        }
+
+        // 商品详情对齐：增项 / 服务流程 / 验收标准 / 购买须知
+        $g = &$info['goods'];
+        $g['additional_manage'] = $g['additional_manage'] ?? '';
+        $g['additional_manage_list'] = is_array($g['additional_manage']) ? $g['additional_manage'] : (json_decode((string)$g['additional_manage'], true) ?: []);
+        $g['price_list'] = $g['price_list'] ?? [];
+        if (!is_array($g['price_list'])) $g['price_list'] = json_decode((string)$g['price_list'], true) ?: [];
+        $g['buy_info'] = (string)($g['buy_info'] ?? '');
+        $g['duration'] = (int)($g['duration'] ?? 0);
+        $g['guarantee_id'] = (string)($g['guarantee_id'] ?? '');
+        $g['service_process'] = GoodsDetailAlignHelper::decodeStructured($g['service_process'] ?? '');
+        $g['service_standard'] = GoodsDetailAlignHelper::decodeStructured($g['service_standard'] ?? '');
+        unset($g);
+
+        // 进行中的拼团 / 秒杀活动（秒杀优先），无活动为 null
+        $activity = GoodsDetailAlignHelper::getActiveActivity((int)$this->site_id, (int)$info['goods']['goods_id']);
+        $info['activity'] = $activity;
+        $info['goods']['activity'] = $activity;
+        // 顶层镜像，便于前端直接读取
+        foreach (['duration', 'buy_info', 'guarantee_id', 'price_list', 'additional_manage', 'additional_manage_list', 'service_process', 'service_standard'] as $k) {
+            $info[$k] = $info['goods'][$k];
         }
 
         return $info;
