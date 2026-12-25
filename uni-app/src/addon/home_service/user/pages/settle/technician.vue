@@ -243,6 +243,9 @@
 			setTimeout(() => {
 				loading.value = false;
 			}, 1000)
+		}).catch(() => {
+			// 未提交过入驻申请等情况：留在入驻页，避免未处理的 Promise 拒绝
+			loading.value = false
 		})
 	}
 	onLoad(() => {

@@ -11,3 +11,15 @@
 	--technician-bg-three:#00CB7A;
 	--technician-bg-four:#111111;
 }
+
+// 兜底：部分页面以 scoped 方式引入本文件，:root / page 会被加上作用域属性而无法命中，
+// 这里用 :global 保证变量始终定义在页面根节点上，避免白字透明底。
+:global(page),
+:global(uni-page-body),
+:global(body) {
+	--technician-bg-one: #004FFF;
+	--technician-bg-two: #FFCD00;
+	--technician-bg-little: #F3F8FF;
+	--technician-bg-three: #00CB7A;
+	--technician-bg-four: #111111;
+}

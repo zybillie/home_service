@@ -40,13 +40,14 @@
 
 			<!-- 加载状态 -->
 			<view v-else-if="!loading" class="loading-state">
-				<image class="loading-icon" :src="img('static/resource/images/member/loading.gif')" mode="aspectFit" />
+				<u-loading-icon mode="circle" size="28"></u-loading-icon>
 			</view>
 
 			<!-- 空状态 -->
 			<view v-else class="empty-state">
-				<image class="empty-icon" :src="img('static/resource/images/member/empty_account.png')"
-					mode="widthFix" />
+				<view class="empty-icon empty-icon-fallback">
+					<text class="nc-iconfont nc-icon-dingdanliebiao empty-icon-text"></text>
+				</view>
 				<text class="empty-title">{{ getEmptyTitle() }}</text>
 				<text class="empty-desc">{{ t('noAccountDesc') }}</text>
 			</view>
@@ -420,4 +421,20 @@
 
 <style lang="scss">
 	@import '@/addon/home_service/technician/style/index.scss';
+</style>
+<style lang="scss" scoped>
+	.empty-icon-fallback {
+		width: 160rpx;
+		height: 160rpx;
+		border-radius: 50%;
+		background: #f2f4f8;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 auto 24rpx;
+	}
+	.empty-icon-text {
+		font-size: 80rpx;
+		color: #b8c0cc;
+	}
 </style>

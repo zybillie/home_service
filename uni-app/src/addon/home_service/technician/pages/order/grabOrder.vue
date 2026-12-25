@@ -138,9 +138,9 @@
 						</view>
 						<view
 							class="flex justify-between text-[26rpx] pt-[30rpx] border-top-[2rpx] border-[solid] border-[#f1f1f1]">
-							<view>{{ detail?.item[0].item_name}}</view>
+							<view>{{ detail?.item?.[0]?.item_name || '服务项目' }}</view>
 							<view class=" price-font"><text
-									class="!text-[24rpx]">￥</text>{{ detail?.item[0].item_money }}</view>
+									class="!text-[24rpx]">￥</text>{{ detail?.item?.[0]?.item_money || detail?.pay_money || '0.00' }}</view>
 						</view>
 						<view class="bg-[#F6F6F6] p-[30rpx] text-[24rpx] text-[#999999] my-[24rpx] rounded-[10rpx]">
 							{{ t('remarkPrefix') }}{{detail.member_message || '暂无信息'}}
@@ -208,8 +208,8 @@
 				<u-empty :icon="img('static/resource/images/order_empty.png')" :text="t('orderInfoNotObtained')" />
 			</view>
 
-			<!-- 提交按钮 -->
-			<view class="w-full footer bg-[#fff]">
+			<!-- 提交按钮：无订单数据时不展示 -->
+			<view class="w-full footer bg-[#fff]" v-if="detail && detail.order_id">
 				<view
 					class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] fixed bottom-0 left-0 right-0 box-border">
 					<button hover-class="none"
@@ -384,8 +384,13 @@
 	// 获取订单详情
 	const getOrderDetailFu = () => {
 		loading.value = true
-		grabgrapOrderDetail(orderId).then((res) => {
-			detail.value = res.data
+		grabgrapOrderDetail(orderId).then((res: any) => {
+			const d = res ? res.data : null
+			detail.value = d && !Array.isArray(d) && Object.keys(d).length ? d : null
+			if (!detail.value) {
+				loading.value = false
+				return
+			}
 
 			// 更新超时提示数据
 			if (detail.value?.timeout_count !== undefined) {
@@ -423,7 +428,7 @@
 			loading.value = false
 			getStatus()
 		}).catch((err) => {
-			console.error('获取订单详情失败:', err)
+			detail.value = null
 			loading.value = false
 			controlTimer(false)
 		})
@@ -660,12 +665,20 @@
 	 * @returns {number|null} 时间戳（转换失败返回 null）
 	 */
 	function timeStrToTimestamp(timeStr, isSecond = false) {
-		// 生成 Date 对象（解析 "YYYY-MM-DD HH:mm:ss" 格式）
-		const targetDate = new Date(timeStr);
+		// 无时间数据时直接返回，不输出错误
+		if (timeStr === undefined || timeStr === null || timeStr === '' || timeStr === 0 || timeStr === '0') return null;
+		// 纯数字按时间戳处理（秒 / 毫秒）
+		let targetDate: Date;
+		if (typeof timeStr === 'number' || /^\d+$/.test(String(timeStr))) {
+			const n = Number(timeStr);
+			targetDate = new Date(n < 1e12 ? n * 1000 : n);
+		} else {
+			// 兼容 "YYYY-MM-DD HH:mm:ss"（Safari 需替换为 /）
+			targetDate = new Date(String(timeStr).replace(/-/g, '/'));
+		}
 
 		// 校验日期是否有效（避免 Invalid Date 情况）
 		if (isNaN(targetDate.getTime())) {
-			console.error("时间格式错误，请使用 'YYYY-MM-DD HH:mm:ss' 格式");
 			return null;
 		}
 

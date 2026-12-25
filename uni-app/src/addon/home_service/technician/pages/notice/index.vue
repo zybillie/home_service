@@ -1,4 +1,9 @@
 <template>
+	<view v-if="techGate !== 'ok'" class="bg-[#f6f6f6] min-h-screen">
+		<not-technician v-if="techGate !== 'checking'" :mode="techGate" />
+		<tabbar :value="2"></tabbar>
+	</view>
+	<template v-else>
 	<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 	<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="false" />
 	<!-- #endif -->
@@ -81,11 +86,14 @@
 		<loading-page :loading="loading"></loading-page>
 		<tabbar :value="2"></tabbar>
 	</view>
+	</template>
 </template>
 
 <script setup lang="ts">
 	import { img, redirect, getToken } from '@/utils/common'
 	import { onLoad, onPageScroll, onReachBottom, onShow } from '@dcloudio/uni-app'
+	import notTechnician from '@/addon/home_service/technician/components/not-technician/not-technician.vue'
+	import { useTechnicianGate } from '@/addon/home_service/technician/hooks/useTechnicianGate'
 	import { ref, computed, onMounted } from 'vue'
 	import tabbar from '@/addon/home_service/technician/components/tabbar/tabbar.vue'
 	import useSystemStore from '@/stores/system';
@@ -134,11 +142,28 @@
 		}
 	}
 	const getNoticeStatusFn = () => {
-		getNoticeStatus().then((res) => {
-			statusList.value = res.data
+		getNoticeStatus().then((res: any) => {
+			statusList.value = Array.isArray(res?.data) ? res.data : []
+			if (!statusList.value.length) {
+				loading.value = false
+				listLoading.value = true
+			}
+		}).catch(() => {
+			statusList.value = []
+			loading.value = false
+			listLoading.value = true
 		})
 	}
-	getNoticeStatusFn()
+	const { techGate, checkTechnician } = useTechnicianGate()
+	onLoad(() => {
+		checkTechnician().then((ok) => {
+			if (!ok) {
+				loading.value = false
+				return
+			}
+			getNoticeStatusFn()
+		})
+	})
 	// 1. 小程序菜单按钮（胶囊）信息：用于计算适配距离
 	const menuButtonInfo = ref({});
 	menuButtonInfo.value = systemStore.menuButtonInfo
@@ -188,6 +213,12 @@
 	const getListFn = (mescroll : mescrollStructure) => {
 		loading.value = true
 		listLoading.value = false
+		if (!statusList.value.length || !statusList.value[statusIndex.value]) {
+			loading.value = false
+			listLoading.value = true
+			mescroll.endSuccess(0)
+			return
+		}
 		let data : object = {
 			page: mescroll.num,
 			limit: mescroll.size,

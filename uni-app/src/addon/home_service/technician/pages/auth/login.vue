@@ -323,12 +323,19 @@ const handleLogin = () => {
         const login = type.value == 'username' ? usernameLogin : mobileLogin
         login(formData).then((res: any) => {
 
-            memberStore.setToken(res.data.token)
-            // todo 已注册的会员不受影响
-            // if (configStore.login.is_bind_mobile && !res.data.mobile) {
-            //     uni.setStorageSync('isBindMobile', true)
-            // }
-            useLogin().handleLoginBack(1)
+            const token = res && res.data ? res.data.token : ''
+            if (!token) {
+                loading.value = false
+                uni.showToast({ title: (res && res.msg) || '登录失败，请稍后重试', icon: 'none' })
+                return
+            }
+            memberStore.setToken(token)
+            // 师傅端登录成功后直接进入师傅端首页（抢单大厅）。
+            // 原逻辑 useLogin().handleLoginBack(1) 在没有 loginBack 记录时使用 switchTab 跳转非 tabBar 页面，
+            // 跳转静默失败，页面停留在登录页且按钮一直处于 loading 状态。
+            uni.removeStorageSync('loginBack')
+            loading.value = false
+            redirect({ url: '/addon/home_service/technician/pages/index', mode: 'reLaunch' })
         }).catch(() => {
             loading.value = false
         })

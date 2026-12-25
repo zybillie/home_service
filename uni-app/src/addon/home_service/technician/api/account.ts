@@ -5,14 +5,14 @@ import request from '@/utils/request'
  * @returns Promise
  */
 export const getDayBillStat = () => {
-  return request.get('/home_service/technician/statistics/dayBillStat')
+  return request.get('home_service/technician/statistics/dayBillStat')
 }
 
 /**
  * 获取日账单分页数据
  */
 export function getDayBillPage(params: Record<string, any>) {
-  return request.get('/home_service/technician/statistics/dayBillPage', params)
+  return request.get('home_service/technician/statistics/dayBillPage', params)
 }
 
 /**
@@ -20,7 +20,7 @@ export function getDayBillPage(params: Record<string, any>) {
  * @returns Promise
  */
 export const getAccountBalance = () => {
-  return request.get('/home_service/technician/account/balance')
+  return request.get('home_service/technician/account/balance')
 }
 
 /**
@@ -29,7 +29,7 @@ export const getAccountBalance = () => {
  * @returns Promise
  */
 export function getBillList(params: Record<string, any>) {
-  return request.get('/home_service/technician/account/bill_list', params)
+  return request.get('home_service/technician/account/bill_list', params)
 }
 
 /**
@@ -37,7 +37,7 @@ export function getBillList(params: Record<string, any>) {
  * @returns Promise
  */
 export const getAccountTypeList = () => {
-  return request.get('/home_service/technician/account/type')
+  return request.get('home_service/technician/account/type')
 }
 
 /**
@@ -45,7 +45,7 @@ export const getAccountTypeList = () => {
  * @returns Promise
  */
 export const getAccountStatusList = () => {
-  return request.get('/home_service/technician/account/status')
+  return request.get('home_service/technician/account/status')
 }
 
 /**
@@ -54,7 +54,7 @@ export const getAccountStatusList = () => {
  * @returns Promise
  */
 export function getTechnicianAccountList(params: Record<string, any>) {
-  return request.get('/home_service/technician/account/technicianAccountList', params)
+  return request.get('home_service/technician/account/technicianAccountList', params)
 }
 
 
@@ -64,7 +64,7 @@ export function getTechnicianAccountList(params: Record<string, any>) {
  * @returns Promise
  */
 export function getTechnicianincomeAndExpenseStatChartt(params: Record<string, any>) {
-  return request.get('/home_service/technician/statistics/incomeAndExpenseStatChart', params)
+  return request.get('home_service/technician/statistics/incomeAndExpenseStatChart', params)
 }
 
 /**
@@ -73,7 +73,7 @@ export function getTechnicianincomeAndExpenseStatChartt(params: Record<string, a
  * @returns Promise
  */
 export function getTechnicIanincomeAndExpenseStat(params: Record<string, any>) {
-  return request.get('/home_service/technician/statistics/incomeAndExpenseStat', params)
+  return request.get('home_service/technician/statistics/incomeAndExpenseStat', params)
 }
 
 /**

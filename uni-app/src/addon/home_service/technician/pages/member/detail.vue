@@ -9,7 +9,7 @@
 			<view class="relative pt-[15rpx] px-[25rpx]">
 				<view class="relative z-10 flex items-start">
 					<!-- 技师照片 -->
-					<u--image :src="img(technician?.headimg_mid || '')" width="210rpx" height="210rpx" radius="100rpx"
+					<u--image :src="technician?.headimg_mid ? img(technician.headimg_mid) : img('static/resource/images/default_headimg.png')" width="210rpx" height="210rpx" radius="100rpx"
 						mode="aspectFill">
 						<template #error>
 							<image :src="img('static/resource/images/default_headimg.png')"

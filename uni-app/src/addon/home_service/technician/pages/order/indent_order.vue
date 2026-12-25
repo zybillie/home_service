@@ -180,8 +180,8 @@
 				<u-empty :icon="img('static/resource/images/order_empty.png')" :text="t('orderInfoNotObtained')" />
 			</view>
 
-			<!-- 提交按钮 -->
-			<view class="w-full footer  bg-[#fff]">
+			<!-- 提交按钮：无订单数据时不展示 -->
+			<view class="w-full footer  bg-[#fff]" v-if="detail">
 				<view
 					class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] z-index-999 fixed bottom-0 left-0 right-0 box-border">
 					<button hover-class="none" v-if="detail.type == 'bid'"
@@ -226,6 +226,7 @@
 		);
 	};
 	const submitOrder = (detail : any) => {
+	if (!detail) return
 	// 判断是抢单还是报价
 	const isQuote = detail.type === 'bid'
 
@@ -415,7 +416,12 @@ const limitDecimalPlaces = () => {
 	const getOrderDetailFu = () => {
 		loading.value = true
 		if(isEdit.value){
-			getMyIntentDetail(orderId).then((res) => {
+			getMyIntentDetail(orderId).then((res: any) => {
+				if (!res || !res.data || !res.data.intent) {
+					detail.value = null
+					loading.value = false
+					return
+				}
 				detail.value = res.data.intent
 				detail.value.remark = res.data.remark
 				detail.value.quotation = res.data.quotation
@@ -461,8 +467,13 @@ const limitDecimalPlaces = () => {
 				controlTimer(false)
 			})
 		}else{
-			getIntentDetail(orderId).then((res) => {
-				detail.value = res.data
+			getIntentDetail(orderId).then((res: any) => {
+				const d = res ? res.data : null
+				detail.value = d && !Array.isArray(d) && Object.keys(d).length ? d : null
+				if (!detail.value) {
+					loading.value = false
+					return
+				}
 
 				// 更新超时提示数据
 				if (detail.value?.timeout_count !== undefined) {

@@ -133,7 +133,7 @@
 			</view>
 		</view>
 	</view>
-	<view class="w-full footer bg-[#fff]">
+	<view class="w-full footer bg-[#fff]" v-if="hasOrder">
 		<view
 			class="flex z-2 justify-between items-center bg-[#fff] fixed left-0 right-0 bottom-0 min-h-[100rpx] px-3 flex-wrap pb-ios">
 			<view>
@@ -276,6 +276,7 @@
 		getDetail()
 	}
 	const orderId = ref('')
+	const hasOrder = computed(() => !!orderId.value && String(orderId.value) !== '0')
 	onLoad((option : any) => {
 		setTimeout(() => {
 			scrollToTop();

@@ -1,5 +1,9 @@
 <template>
-	<view class="bg-[#f6f6f6]">
+	<view v-if="techGate !== 'ok'" class="bg-[#f6f6f6] min-h-screen">
+		<not-technician v-if="techGate !== 'checking'" :mode="techGate" />
+		<tabbar :value="0"></tabbar>
+	</view>
+	<view v-else class="bg-[#f6f6f6]">
 		<technician-header bgColor="#111111" titleColor="#fff" v-model:statusIndex="currentStatus"
 						   @changeStatus="changeStatus" />
 		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-105 box-border">
@@ -265,7 +269,10 @@
 	import { t } from '@/locale'
 	const { mescrollInit, downCallback, getMescroll } = useMescroll(onPageScroll, onReachBottom)
 	import { onLoad, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
+	import notTechnician from '@/addon/home_service/technician/components/not-technician/not-technician.vue'
+	import { useTechnicianGate } from '@/addon/home_service/technician/hooks/useTechnicianGate'
 	const systemStore = useSystemStore()
+	const { techGate, checkTechnician } = useTechnicianGate()
 	// 控制弹窗显示/隐藏
 	const showPopup = ref(false)
 	// 1. 小程序菜单按钮（胶囊）信息：用于计算适配距离
@@ -286,9 +293,8 @@
 	const getGrapStatusFn = () =>{
 		getGrapStatus().then((res)=>{
 			console.log(res)
-		})
+		}).catch(() => {})
 	}
-	getGrapStatusFn()
 	const statusList = ref([
 		{
 			title: '新任务',
@@ -315,17 +321,17 @@
 	// 服务距离数据（含选中状态）
 	const distanceList = ref([])
 	const getCategorygrabdistanceListFn = () => {
-		getCategorygrabdistanceList().then((res) => {
+		getCategorygrabdistanceList().then((res: any) => {
+			if (!res || !res.data) return
 			Object.keys(res.data).forEach((item, index) => {
-				let obj = {}
+				let obj: any = {}
 				obj.text = res.data[item]
 				obj.key = item
 				distanceList.value.push(obj)
 			})
 
-		})
+		}).catch(() => {})
 	}
-	getCategorygrabdistanceListFn()
 	const changeStatus = (e : any) => {
 		currentStatus.value = e
 	}
@@ -384,14 +390,30 @@
 
 	const orderList = ref([])
 	const loading = ref<boolean>(true) //页面加载动画
+	onLoad(() => {
+		checkTechnician().then((ok) => {
+			if (!ok) {
+				loading.value = false
+				listLoading.value = true
+				return
+			}
+			getGrapStatusFn()
+			getCategorygrabdistanceListFn()
+			getCategoryOrderListFn()
+		})
+	})
 	const listLoading = ref<boolean>(false) //列表加载动画
 	const getCategoryOrderListFn = () => {
-		getCategoryOrderList().then((res) => {
-			typeList.value = res.data
-			getMescroll().resetUpScroll()
+		getCategoryOrderList().then((res: any) => {
+			typeList.value = Array.isArray(res?.data) ? res.data : []
+			getMescroll()?.resetUpScroll()
+		}).catch(() => {
+			typeList.value = []
+			loading.value = false
+			listLoading.value = true
+			getMescroll()?.endSuccess(0)
 		})
 	}
-	getCategoryOrderListFn()
 
 	const grabOrderFn = (e : any) => {
 		console.log(e)
@@ -405,9 +427,20 @@
 	}
 
 	// 获取订单列表
-	const getListFn = (mescroll : mescrollStructure) => {
+	const getListFn = (mescroll: any) => {
+		if (techGate.value !== 'ok') {
+			loading.value = false
+			mescroll.endSuccess(0)
+			return
+		}
 		if (statusIndex.value == 0) {
-			if (!typeList.value.length) return;
+			if (!typeList.value.length) {
+				// 分类为空时结束加载，避免一直显示“加载中”
+				loading.value = false
+				listLoading.value = true
+				mescroll.endSuccess(0)
+				return
+			}
 			loading.value = true
 			listLoading.value = false
 			// 构建category_id参数，多个ID用逗号分隔

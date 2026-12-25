@@ -18,7 +18,7 @@
 						</view>
 						<image v-else :src="img('/addon/home_service/technician/time.png')" class="w-[14px] h-[14px] p-[0.5px]"
 							mode="aspectFit"></image>
-						<text class="px-[10rpx] text-[26rpx] leading-1">{{columns[0][props.statusIndex].name}}</text>
+						<text class="px-[10rpx] text-[26rpx] leading-1">{{ statusName }}</text>
 						<image :src="img('/addon/home_service/technician/choose.png')" class="w-[22rpx] h-[22rpx]"
 							mode="aspectFit"></image>
 					</block>
@@ -43,7 +43,7 @@
 				<view class="text-[#fff] bg-[#2A2A2A] flex items-center px-[20rpx] rounded-[40rpx]"  @click="statusShow = true" v-if="!statusLoading">
 					<!-- <image :src="img('/addon/home_service/technician/time.png')" class="w-[25rpx] h-[25rpx]"
 						mode="aspectFit"></image>
-					<text class="px-[10rpx] text-[26rpx] leading-1">{{columns[0][props.statusIndex].name}}</text>
+					<text class="px-[10rpx] text-[26rpx] leading-1">{{ statusName }}</text>
 					<image :src="img('/addon/home_service/technician/choose.png')" class="w-[22rpx] h-[22rpx]"
 						mode="aspectFit"></image> -->
 				<view class="" v-if="props.statusIndex == 1">
@@ -51,7 +51,7 @@
 						</view>
 						<image v-else :src="img('/addon/home_service/technician/time.png')" class="w-[14px] h-[14px] p-[0.5px]"
 							mode="aspectFit"></image>
-						<text class="px-[10rpx] text-[26rpx] leading-1">{{columns[0][props.statusIndex].name}}</text>
+						<text class="px-[10rpx] text-[26rpx] leading-1">{{ statusName }}</text>
 						<image :src="img('/addon/home_service/technician/choose.png')" class="w-[22rpx] h-[22rpx]"
 							mode="aspectFit"></image>
 					 
@@ -89,21 +89,33 @@
 		{ name: '工作中', key: 1 }]
 	])
 	const statusLoading = ref(true)
+	const statusName = computed(() => {
+		const list: any[] = (columns.value && columns.value[0]) || []
+		const idx = Number(props.statusIndex)
+		const hit = list[idx] || list[0]
+		return hit && hit.name ? hit.name : ''
+	})
 	const closeStatus = () =>{
 		statusShow.value = false
 	}
 	const statusContent = ref(0)
 	const getNoticeStatusFn = () =>{
-		getNoticeStatus().then((res)=>{
-			statusContent.value = res.data[0].count
+		getNoticeStatus().then((res: any)=>{
+			const first = res && Array.isArray(res.data) ? res.data[0] : null
+			statusContent.value = first && first.count ? first.count : 0
+		}).catch(() => {
+			statusContent.value = 0
 		})
 	}
 	getNoticeStatusFn()
 	const getTechnicianInfoFn = () =>{
 		statusLoading.value  = true
-		getTechnicianInfo().then((res)=>{
+		getTechnicianInfo().then((res: any)=>{
 			statusLoading.value = false
-			emits('changeStatus',Number(res.data.status));
+			const st = res && res.data ? Number(res.data.status) : NaN
+			if (!isNaN(st)) emits('changeStatus', st);
+		}).catch(() => {
+			statusLoading.value = false
 		})
 	}
 	getTechnicianInfoFn()
@@ -114,10 +126,10 @@
 				title:res.msg,
 				icon:'none'
 			})
-		}).catch((err)=>{
+		}).catch((err: any)=>{
 			uni.showToast({
-				title:res.msg,
-				icon:'none'
+				title: (err && err.msg) || '操作失败',
+				icon: 'none'
 			})
 		})
 		emits('changeStatus',newIndex);

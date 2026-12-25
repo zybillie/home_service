@@ -1,5 +1,8 @@
 <template>
-	<view :style="themeColor()">
+	<view v-if="techGate !== 'ok'" class="min-h-screen bg-[#f6f6f6]">
+		<not-technician v-if="techGate !== 'checking'" :mode="techGate" />
+	</view>
+	<view v-else :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
@@ -80,6 +83,8 @@
 	import { onLoad, onShow } from '@dcloudio/uni-app'
 	import { img, redirect, copy } from '@/utils/common'
 	import { getFareConfig, setFareConfig } from '@/addon/home_service/technician/api/member'
+	import notTechnician from '@/addon/home_service/technician/components/not-technician/not-technician.vue'
+	import { useTechnicianGate } from '@/addon/home_service/technician/hooks/useTechnicianGate'
 	const typeList = ref([
 		{
 			name:'免费',
@@ -117,9 +122,13 @@
 		formData.value[field] = value;
 	}
 	
+	const { techGate, checkTechnician } = useTechnicianGate()
 	onLoad((option) => {
-		getFareConfig().then((res)=>{
-			formData.value = res.data
+		checkTechnician().then((ok) => {
+			if (!ok) return
+			getFareConfig().then((res: any) => {
+				if (res && res.data) formData.value = res.data
+			}).catch(() => {})
 		})
 	})
 	

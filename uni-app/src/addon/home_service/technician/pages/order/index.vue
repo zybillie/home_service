@@ -1,5 +1,9 @@
 <template>
-	<view class="bg-[#f6f6f6]">
+	<view v-if="techGate !== 'ok'" class="bg-[#f6f6f6] min-h-screen">
+		<not-technician v-if="techGate !== 'checking'" :mode="techGate" />
+		<tabbar :value="1"></tabbar>
+	</view>
+	<view v-else class="bg-[#f6f6f6]">
 		<technician-header bgColor="#111111" titleColor="#fff" v-model:statusIndex="currentStatus"
 			@changeStatus="changeStatus" />
 		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border"
@@ -282,6 +286,8 @@
 
 	const { mescrollInit, downCallback, getMescroll } = useMescroll(onPageScroll, onReachBottom)
 	import { onLoad, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
+	import notTechnician from '@/addon/home_service/technician/components/not-technician/not-technician.vue'
+	import { useTechnicianGate } from '@/addon/home_service/technician/hooks/useTechnicianGate'
 
 	// 1. 小程序菜单按钮（胶囊）信息：用于计算适配距离
 	const menuButtonInfo = ref({});
@@ -308,7 +314,12 @@
 	const orderStatusIndex = ref(0)
 
 	const getOrderStatusFn = () => {
-		getOrderStatus().then((res) => {
+		getOrderStatus().then((res: any) => {
+			if (!res || !res.data) {
+				loading.value = false
+				listLoading.value = true
+				return
+			}
 			Object.keys(res.data).forEach((item, index) => {
 				orderStatusList.value[index] = { title: '', key: '' }
 				orderStatusList.value[index].title = res.data[item].name
@@ -319,10 +330,23 @@
 				}
 
 			})
-			getMescroll().resetUpScroll()
+			getMescroll()?.resetUpScroll()
+		}).catch(() => {
+			loading.value = false
+			listLoading.value = true
 		})
 	}
-	getOrderStatusFn()
+	const { techGate, checkTechnician } = useTechnicianGate()
+	onLoad(() => {
+		checkTechnician().then((ok) => {
+			if (!ok) {
+				loading.value = false
+				listLoading.value = true
+				return
+			}
+			getOrderStatusFn()
+		})
+	})
 
 	const openMapNavigation = (data : any) => {
 		uni.openLocation({
@@ -414,7 +438,11 @@
 
 	// 获取项目列表
 	const getListFn = (mescroll : any) => {
-		if (!orderStatusList.value.length) return
+		if (techGate.value !== 'ok' || !orderStatusList.value.length) {
+			loading.value = false
+			mescroll.endSuccess(0)
+			return
+		}
 		loading.value = true
 		listLoading.value = false
 		let data : object = {
