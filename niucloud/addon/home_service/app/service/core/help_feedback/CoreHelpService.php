@@ -52,6 +52,11 @@ class CoreHelpService extends BaseApiService
             ];
         }
 
+        // 帮助列表按端类型（member/technician/store）过滤，去掉当前端没有任何条目的分类，避免出现空的分类 Tab
+        $result = array_values(array_filter($result, function ($category) {
+            return !empty($category['help_list']);
+        }));
+
         return $result;
     }
 

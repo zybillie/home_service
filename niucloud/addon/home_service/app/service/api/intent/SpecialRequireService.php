@@ -49,7 +49,16 @@ class SpecialRequireService extends BaseApiService
     public function getPage(array $where = [])
     {
         $special_require = (new GoodsCategory())->where([['site_id', '=', $this->site_id], ['category_id', '=', $where['category_id']]])->value('special_require');
-        $special_require_ids = explode(',',$special_require);
+        // 分类未配置特殊需求时 special_require 可能为 NULL 或空串，PHP 8.1 下 explode 传 null 会触发 Deprecated
+        if ($special_require === null || trim((string)$special_require) === '') {
+            return [];
+        }
+        $special_require_ids = array_values(array_filter(array_map('trim', explode(',', (string)$special_require)), function ($v) {
+            return $v !== '';
+        }));
+        if (empty($special_require_ids)) {
+            return [];
+        }
         $list = $this->model->where([['site_id', '=', $this->site_id], ['status', '=', 1], ['id', 'in', $special_require_ids ]])->order('sort desc')->column('name');
         return $list;
     }

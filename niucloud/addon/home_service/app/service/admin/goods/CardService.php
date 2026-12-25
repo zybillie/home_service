@@ -12,6 +12,7 @@
 namespace addon\home_service\app\service\admin\goods;
 
 use addon\home_service\app\dict\goods\GoodsDict;
+use addon\home_service\app\dict\goods\CardDict;
 use addon\home_service\app\model\goods\Card;
 use addon\home_service\app\model\goods\CardSku;
 use core\base\BaseAdminService;
@@ -201,6 +202,12 @@ class CardService extends BaseAdminService
         if (!is_array($skuData)) {
             throw new CommonException('HOME_SERVICE_SKU_DATA_MUST_BE_ARRAY');
         }
+        // 次卡有效期类型必须是系统枚举（monthly_card / season_card / year_card / permanent_card），拒绝 year 等非法值写入
+        $validType = isset($data['valid_type']) ? trim((string)$data['valid_type']) : '';
+        if ($validType === '' || !array_key_exists($validType, CardDict::getValidType())) {
+            throw new CommonException('次卡有效期类型不合法，仅支持：' . implode(' / ', array_keys(CardDict::getValidType())));
+        }
+        $data['valid_type'] = $validType;
         // 返回处理后的有效数据
         return array_merge($data, [
             'card_cover' => $goodsCover,
