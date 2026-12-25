@@ -74,6 +74,24 @@ function scanSubPackagePages() {
             })
         }
     }
+        // 原生 tabBar 要求页面位于主包：登记在主包 pages 中、路径位于 addon/ 下的插件页面同样需要生成桥接页
+    for (const page of pagesJson.pages || []) {
+        const full = page.path || ''
+        if (!full.startsWith('addon/')) continue
+        const m = full.match(/^addon\/([^/]+)\/(.+)\/pages\/(.+)$/)
+        if (!m) continue
+        const addonKey = m[1]
+        if (!addonKey || SKIP_ADDON_DIRS.has(addonKey)) continue
+        const root = full.slice(0, full.length - ('/pages/' + m[3]).length)
+        rows.push({
+            addonKey,
+            root,
+            path: 'pages/' + m[3],
+            importPath: full.replace(/^addon\//, ''),
+            fullRoute: '/' + full,
+            vueFile: path.join(ROOT, 'src', full + '.vue')
+        })
+    }
     return rows
 }
 

@@ -1,4 +1,5 @@
 import { getTabbarPages } from './pages'
+import { normalizeHomeServiceRoutePath, isHomeServiceUserTabPath, stashHomeServiceTabQuery } from '@/utils/homeServiceTabCache'
 import useDiyStore from '@/app/stores/diy'
 import useMemberStore from '@/stores/member'
 import useSystemStore from '@/stores/system'
@@ -87,7 +88,21 @@ export const redirect = (redirect: any) => {
 
     mode = mode || 'navigateTo'
     const tabBar = getTabbarPages()
-    tabBar.includes(url) && (mode = 'switchTab')
+    // 用户端 4 个原生 tabBar 主页面：任何 mode（含 reLaunch / redirectTo / navigateTo）一律走 switchTab；switchTab 不能带 query，参数先暂存
+    const hsTarget = typeof url === 'string' ? normalizeHomeServiceRoutePath(url) : { path: '', query: {} }
+    if (isHomeServiceUserTabPath(hsTarget.path)) {
+        const mergedQuery: Record<string, any> = { ...hsTarget.query, ...(param && typeof param === 'object' ? param : {}) }
+        stashHomeServiceTabQuery(hsTarget.path, mergedQuery)
+        url = hsTarget.path
+        param = undefined
+        mode = 'switchTab'
+    } else {
+        tabBar.includes(url) && (mode = 'switchTab')
+        // 旧占位 tabBar 页（app/pages/index/index、nosite）已不在原生 tabBar 中，switchTab 会失败，降级为 reLaunch
+        if (mode == 'switchTab' && typeof url === 'string' && !tabBar.includes(normalizeHomeServiceRoutePath(url).path)) {
+            mode = 'reLaunch'
+        }
+    }
 
     mode != 'switchTab' && param && Object.keys(param).length && (url += uniApi.$u.queryParams(param))
 

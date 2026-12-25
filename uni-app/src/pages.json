@@ -225,7 +225,43 @@
             "style": {
                 "navigationBarTitleText": ""
             }
-        }
+        },
+                {
+                    "path": "addon/home_service/user/pages/index",
+                    "style": {
+                        // #ifndef H5
+                        "navigationStyle": "custom",
+                        // #endif
+                        "navigationBarTitleText": "%home_service.user.pages.index%"
+                    }
+                },
+                {
+                    "path": "addon/home_service/user/pages/goods/category",
+                    "style": {
+                        // #ifndef H5
+                        "navigationStyle": "custom",
+                        // #endif
+                        "navigationBarTitleText": "%home_service.user.pages.goods.category%"
+                    }
+                },
+                {
+                    "path": "addon/home_service/user/pages/member/index",
+                    "style": {
+                        // #ifndef H5
+                        "navigationStyle": "custom",
+                        // #endif
+                        "navigationBarTitleText": "%home_service.user.pages.member.index%"
+                    }
+                },
+                {
+                    "path": "addon/home_service/user/pages/order/list",
+                    "style": {
+                        // #ifndef H5
+                        "navigationStyle": "custom",
+                        // #endif
+                        "navigationBarTitleText": "%home_service.user.pages.order.list%"
+                    }
+                },
     ],
     "subPackages": [
         // {{ PAGE_BEGAIN }}
@@ -860,15 +896,6 @@
             "pages": [
                 // *********************************** 会员端 ***********************************
                 {
-                    "path": "pages/index",
-                    "style": {
-                        // #ifndef H5
-                        "navigationStyle": "custom",
-                        // #endif
-                        "navigationBarTitleText": "%home_service.user.pages.index%"
-                    }
-                },
-                {
                     "path": "pages/goods/list",
                     "style": {
                         // #ifndef H5
@@ -887,30 +914,12 @@
                     }
                 },
                 {
-                    "path": "pages/goods/category",
-                    "style": {
-                        // #ifndef H5
-                        "navigationStyle": "custom",
-                        // #endif
-                        "navigationBarTitleText": "%home_service.user.pages.goods.category%"
-                    }
-                },
-                {
                     "path": "pages/goods/evaluate",
                     "style": {
                         // #ifndef H5
                         "navigationStyle": "custom",
                         // #endif
                         "navigationBarTitleText": "%home_service.user.pages.goods.evaluate%"
-                    }
-                },
-                {
-                    "path": "pages/member/index",
-                    "style": {
-                        // #ifndef H5
-                        "navigationStyle": "custom",
-                        // #endif
-                        "navigationBarTitleText": "%home_service.user.pages.member.index%"
                     }
                 },
                 {
@@ -941,15 +950,6 @@
                         "navigationBarTitleText": "%home_service.user.pages.order.payment%"
                     },
                     "needLogin": true
-                },
-                {
-                    "path": "pages/order/list",
-                    "style": {
-                        // #ifndef H5
-                        "navigationStyle": "custom",
-                        // #endif
-                        "navigationBarTitleText": "%home_service.user.pages.order.list%"
-                    }
                 },
                 {
                     "path": "pages/order/detail",
@@ -1731,12 +1731,35 @@
         "backgroundColorBottom": "#F6F6F6"
     },
     "tabBar": {
-        "list": [{
-                "pagePath": "app/pages/index/index"
-            },
-            {
-                "pagePath": "app/pages/index/nosite"
-            }
+        "color": "#8A8F99",
+        "selectedColor": "#333333",
+        "backgroundColor": "#FFFFFF",
+        "borderStyle": "black",
+        "list": [
+        {
+            "pagePath": "addon/home_service/user/pages/index",
+            "text": "首页",
+            "iconPath": "/static/tabbar/home.png",
+            "selectedIconPath": "/static/tabbar/home-active.png"
+        },
+        {
+            "pagePath": "addon/home_service/user/pages/goods/category",
+            "text": "分类",
+            "iconPath": "/static/tabbar/category.png",
+            "selectedIconPath": "/static/tabbar/category-active.png"
+        },
+        {
+            "pagePath": "addon/home_service/user/pages/order/list",
+            "text": "订单",
+            "iconPath": "/static/tabbar/order.png",
+            "selectedIconPath": "/static/tabbar/order-active.png"
+        },
+        {
+            "pagePath": "addon/home_service/user/pages/member/index",
+            "text": "我的",
+            "iconPath": "/static/tabbar/member.png",
+            "selectedIconPath": "/static/tabbar/member-active.png"
+        }
         ]
     },
     "easycom": {

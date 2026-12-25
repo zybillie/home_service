@@ -20,9 +20,7 @@
         <wx-privacy-popup ref="wxPrivacyPopupRef"></wx-privacy-popup>
         <!-- #endif -->
 
-        <template v-if="diyStore && diyStore.mode == '' && diyStore.global && diyStore.global.bottomTabBar && diyStore.global.bottomTabBar.isShow">
-            <tabbar :addon="diyStore.global.bottomTabBar.designNav?.key" />
-        </template>
+        <!-- 原生 tabBar 已接管用户端底部菜单，旧 DIY tabbar 不再渲染，避免双底部栏 -->
     </view>
 </template>
 
@@ -33,13 +31,18 @@ import { useShare } from '@/hooks/useShare'
 import useDiyStore from '@/app/stores/diy'
 import diyGroup from '@/addon/components/diy/group/index.vue'
 import { useLocation } from '@/hooks/useLocation'
+import { onShow } from '@dcloudio/uni-app'
+import { shouldReloadHomeServiceTab, consumeHomeServiceTabReload } from '@/utils/homeServiceTabCache'
+import { onHomeServiceUserTabShow } from '@/utils/homeServiceNativeTabBar'
 const locationVal = useLocation(true);
 const { setShare } = useShare()
 locationVal.onLoad();
 locationVal.init();
 locationVal.refresh();
 const diy = useDiy({
-    name: 'DIY_HOME_SERVICE_INDEX'
+    name: 'DIY_HOME_SERVICE_INDEX',
+    // 原生 tabBar 切回时命中缓存（site_id + token 未变且未 dirty）则不重复请求首屏
+    shouldRefresh: () => shouldReloadHomeServiceTab('index')
 })
 
 const diyGroupRef = ref(null)
@@ -54,7 +57,9 @@ diy.onLoad();
 diy.onShow((data: any) => {
     let share = data.share ? JSON.parse(data.share) : null;
     setShare(share);
-    diyGroupRef.value?.refresh();
+    if (consumeHomeServiceTabReload('index')) {
+        diyGroupRef.value?.refresh();
+    }
 
     // #ifdef MP
     nextTick(() => {
@@ -62,6 +67,10 @@ diy.onShow((data: any) => {
         if (collectTipRef.value) collectTipRef.value.show();
     })
     // #endif
+});
+
+onShow(() => {
+    onHomeServiceUserTabShow();
 });
 
 // 监听页面隐藏

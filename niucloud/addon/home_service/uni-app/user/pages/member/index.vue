@@ -19,9 +19,7 @@
         <wx-privacy-popup ref="wxPrivacyPopupRef"></wx-privacy-popup>
         <!-- #endif -->
 
-        <template v-if="diyStore && diyStore.mode == '' && diyStore.global && diyStore.global.bottomTabBar && diyStore.global.bottomTabBar.isShow">
-            <tabbar :addon="diyStore.global.bottomTabBar.designNav?.key" />
-        </template>
+        <!-- 原生 tabBar 已接管用户端底部菜单，旧 DIY tabbar 不再渲染，避免双底部栏 -->
     </view>
 </template>
 
@@ -32,6 +30,9 @@ import { useShare } from '@/hooks/useShare'
 import diyGroup from '@/addon/components/diy/group/index.vue'
 import useMemberStore from '@/stores/member'
 import useDiyStore from '@/app/stores/diy'
+import { onShow } from '@dcloudio/uni-app'
+import { shouldReloadHomeServiceTab, consumeHomeServiceTabReload } from '@/utils/homeServiceTabCache'
+import { onHomeServiceUserTabShow } from '@/utils/homeServiceNativeTabBar'
 
 const { setShare } = useShare()
 // 会员信息
@@ -40,7 +41,8 @@ const diyStore = useDiyStore()
 const userInfo = computed(() => memberStore.info)
 
 const diy = useDiy({
-    name: 'DIY_HOME_SERVICE_MEMBER_INDEX'
+    name: 'DIY_HOME_SERVICE_MEMBER_INDEX',
+    shouldRefresh: () => shouldReloadHomeServiceTab('member')
 })
 
 const diyGroupRef = ref(null)
@@ -54,15 +56,21 @@ diy.onLoad();
 diy.onShow((data: any) => {
     let share = data.share ? JSON.parse(data.share) : null;
     setShare(share);
-    diyGroupRef.value?.refresh();
-    if (userInfo.value) {
-        useMemberStore().getMemberInfo()
+    if (consumeHomeServiceTabReload('member')) {
+        diyGroupRef.value?.refresh();
+        if (userInfo.value) {
+            useMemberStore().getMemberInfo()
+        }
     }
     // #ifdef MP
     nextTick(() => {
         if (wxPrivacyPopupRef.value) wxPrivacyPopupRef.value.proactive();
     })
     // #endif
+});
+
+onShow(() => {
+    onHomeServiceUserTabShow();
 });
 
 // 监听页面隐藏

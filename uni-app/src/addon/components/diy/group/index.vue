@@ -35,7 +35,7 @@
         </template>
 
         <template
-            v-if="diyStore.mode == '' && data.global && data.global.bottomTabBar && data.global.bottomTabBar.isShow">
+            v-if="diyStore.mode == '' && data.global && data.global.bottomTabBar && data.global.bottomTabBar.isShow && !hideDiyTabbarForNativeTab">
             <view class="pt-[20rpx]"></view>
             <tabbar :addon="data.global.bottomTabBar.designNav?.key"/>
         </template>
@@ -46,7 +46,10 @@ import topTabbar from '@/components/top-tabbar/top-tabbar.vue'
 import popAds from '@/components/pop-ads/pop-ads.vue'
 import { useDiyGroup } from './useDiyGroup'
 import useDiyStore from '@/app/stores/diy';
-import { getCurrentInstance } from 'vue';
+import useSystemStore from '@/stores/system';
+import { getCurrentInstance, computed } from 'vue';
+import { currRoute } from '@/utils/common'
+import { isHomeServiceUserTabPath, normalizeHomeServiceRoutePath } from '@/utils/homeServiceTabCache'
 import { resolveDiyMeta } from '@/utils/diy-component-registry'
 import { ensureRuntimeDiyRegistry } from '@/utils/diy-component-runtime-registry'
 
@@ -59,6 +62,21 @@ const getFormRef = () => {
 }
 
 const diyStore = useDiyStore();
+// 用户端 4 个原生 tabBar 主页面不再渲染 DIY 底部导航，避免双底部栏
+const systemStore = useSystemStore()
+const hideDiyTabbarForNativeTab = computed(() => {
+    try {
+        // systemStore.currRoute 由全局 mixin 在 onLoad/onShow 写入，保证响应式；currRoute() 仅作兜底
+        const r = systemStore.currRoute || currRoute() || ''
+        if (isHomeServiceUserTabPath(normalizeHomeServiceRoutePath(r).path)) return true
+        // #ifdef H5
+        if (isHomeServiceUserTabPath(normalizeHomeServiceRoutePath(location.pathname.replace(/^.*?\/wap\/(\d+\/)?/, '/')).path)) return true
+        // #endif
+        return false
+    } catch (e) {
+        return false
+    }
+})
 
 const diyGroup = useDiyGroup({
     ...props,
@@ -111,4 +129,12 @@ defineExpose({
 </script>
 <style lang="scss" scoped>
 @import './index.scss';
+</style>
+
+<style lang="scss">
+/* 原生 tabBar 显示期间（仅 4 个用户端主 Tab 页）兜底隐藏旧 DIY 底部导航，杜绝双底部栏 */
+.uni-app--showtabbar .custom-tabbar,
+.uni-app--showtabbar .custom-tabbar .u-tabbar__content {
+    display: none !important;
+}
 </style>

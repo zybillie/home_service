@@ -4,6 +4,7 @@ import { checkNeedLogin } from '@/utils/auth'
 import { redirect, getToken, getSiteId,currRoute, setThemeColor } from '@/utils/common'
 import { memberLog } from '@/app/api/auth'
 import { useShare } from '@/hooks/useShare'
+import { installHomeServiceTabRouteInterceptor, syncHomeServiceNativeTabBarVisibility } from '@/utils/homeServiceNativeTabBar'
 
 
 /**
@@ -11,6 +12,8 @@ import { useShare } from '@/hooks/useShare'
  */
 export const redirectInterceptor = (route: { path: string, query: object }) => {
     route.path = `/${ route.path }`
+    // 原生 tabBar 仅在 4 个用户端主 Tab 页显示（其余页面含师傅端保持隐藏）
+    syncHomeServiceNativeTabBarVisibility(route.path)
 
     // 检测当前访问的是系统（app）还是插件
     setThemeColor(route.path)
@@ -56,6 +59,8 @@ export const redirectInterceptor = (route: { path: string, query: object }) => {
  * 应用初始化拦截器
  */
 export const launchInterceptor = () => {
+    // 用户端原生 tabBar：直接 uni.navigateTo/redirectTo/reLaunch 到 4 个主 Tab 页时改走 switchTab
+    installHomeServiceTabRouteInterceptor()
     const launch = uni.getLaunchOptionsSync()
     launch.path = `/${ launch.path }`
 

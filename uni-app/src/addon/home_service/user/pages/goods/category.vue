@@ -112,7 +112,7 @@
 		<view v-if="catConfig.show_cart_fab !== false" class="wsf-cat-cart-fab" @click="redirect({ url: '/addon/home_service/user/pages/order/list' })">
 			<image class="wsf-cat-cart-fab__ico" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C27F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L21 7H6'/%3E%3C/svg%3E" mode="aspectFit" />
 		</view>
-		<view class="cat-tabbar-slot"><tabbar /></view>
+		<!-- 原生 tabBar 已接管用户端底部菜单 -->
 	</view>
 
 	<!-- 轻喜到家 1:1 全部商品/分类页 -->
@@ -179,7 +179,7 @@
 				<view class="h-[140rpx]"></view>
 			</view>
 		</view>
-		<view class="cat-tabbar-slot"><tabbar /></view>
+		<!-- 原生 tabBar 已接管用户端底部菜单 -->
 	</view>
 
 	<!-- 默认 100000 原版分类页（保持不变） -->
@@ -354,7 +354,7 @@
 		<mescroll-empty v-if="!tabsData.length && !loading"
 			:option="{ icon: img('static/resource/images/empty.png'), tip: t('nothingMore') }"></mescroll-empty>
 		<loading-page :loading="loading"></loading-page>
-		<tabbar />
+		<!-- 原生 tabBar 已接管用户端底部菜单 -->
 	</view>
 </template>
 
@@ -369,7 +369,9 @@
 	import { getTechnicianList } from '@/addon/home_service/user/api/mapData';
 	import { t } from '@/locale'
 	import { useLocation } from '@/hooks/useLocation'
-	import { onLoad, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
+	import { onLoad, onShow, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
+	import { consumeHomeServiceTabReload } from '@/utils/homeServiceTabCache'
+	import { onHomeServiceUserTabShow } from '@/utils/homeServiceNativeTabBar'
 	import { topTabar } from '@/utils/topTabbar';
 	const { mescrollInit, downCallback, getMescroll } = useMescroll(onPageScroll, onReachBottom)
 	import useSystemStore from '@/stores/system';
@@ -589,7 +591,18 @@
 		redirect({ url: '/addon/home_service/user/pages/goods/detail', param: { sku_id: data.goods_sku.sku_id } })
 	}
 	const currGoodsPid = ref(0)
+	let categoryLoadedOnce = false
+	const applyCategoryJump = (jump: any) => {
+		category_id.value = jump.goods_category || ''
+		categoryPath.value = jump.category_path ? String(jump.category_path).split(',').filter(Boolean) : []
+		currGoodsPid.value = jump.pid || (categoryPath.value.length ? categoryPath.value[0] : 0)
+		uni.removeStorage({ key: 'home_service_category_jump' })
+		loadCategoryConfig()
+		getCategoryData()
+	}
 	onLoad((option) => {
+		categoryLoadedOnce = true
+		consumeHomeServiceTabReload('category', true)
 		// 若带参进入，为了让底部tabbar选中，改为：写入存储并跳转到纯路径
 		const hasQuery = option && (option.goods_category || option.curr_goods_category || option.category_id || option.pid || option.parent_category_id || option.category_path)
 		if (hasQuery) {
@@ -620,6 +633,28 @@
 		getCategoryData()
 	})
 
+	onShow(() => {
+		onHomeServiceUserTabShow()
+		// switchTab 不能带 query：跳转前暂存的分类参数在这里消费
+		const jump: any = uni.getStorageSync('home_service_category_jump')
+		if (categoryLoadedOnce && jump && (jump.goods_category || jump.category_path || jump.pid)) {
+			consumeHomeServiceTabReload('category', true)
+			applyCategoryJump(jump)
+			return
+		}
+		if (!categoryLoadedOnce) return
+		// 切回：site_id + token 未变且无业务写入 dirty 时直接复用，不重复请求首屏
+		if (consumeHomeServiceTabReload('category')) {
+			loadCategoryConfig()
+			getCategoryData()
+			if (siteStyle.value === 'qingxi') {
+				qxGoodsMap.value = {}
+				loadQxGoods(qxActiveCatId.value)
+			} else if (getMescroll()) {
+				getMescroll().resetUpScroll()
+			}
+		}
+	})
 	/**
 	 * @description 获取分类数据
 	 * */

@@ -200,6 +200,10 @@ export function useDiy(params: any = {}) {
             if (diyStore.mode == 'decorate') {
                 diyStore.init();
                 syncDecorateDataFromStore()
+            } else if (typeof params.shouldRefresh === 'function' && !params.shouldRefresh()) {
+                // 用户端原生 tabBar 页切回：命中缓存，不重复请求装修首屏数据
+                loading.value = false
+                if (callback) callback(requestData)
             } else {
                 fetchDiyInfo(callback)
             }

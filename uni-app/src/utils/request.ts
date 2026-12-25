@@ -2,6 +2,7 @@ import useMemberStore from '@/stores/member'
 import { t } from '@/locale'
 import { getToken, getAppChannel, getSiteId, redirect, currRoute, isUrl } from './common'
 import qs from 'qs'
+import { noteHomeServiceWriteRequest } from '@/utils/homeServiceTabCache'
 import envConfig from '@/utils/config'
 
 interface RequestConfig {
@@ -90,6 +91,7 @@ class Request {
                 success: res => {
                     const data = JSON.parse(res.data)
                     if (data.code == 1) {
+                        noteHomeServiceWriteRequest('POST', url)
                         this.config.showSuccessMessage && uni.showToast({ title: data.msg, icon: 'none' })
                         resolve(data)
                     } else {
@@ -131,6 +133,7 @@ class Request {
                 success: res => {
                     const data = res.data
                     if (data.code == 1) {
+                        noteHomeServiceWriteRequest(method, url)
                         config.showSuccessMessage && uni.showToast({ title: data.msg, icon: 'none' })
                         resolve(data)
                     } else {

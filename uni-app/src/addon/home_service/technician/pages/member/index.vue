@@ -2,7 +2,7 @@
   <!-- #ifdef MP-WEIXIN || APP-PLUS -->
   <top-tabbar :data="topTabbarData" scrollBool="1" :isBack="false" />
   <!-- #endif -->
-	<view class=" bg-[#f6f6f6] bg-gradient-to-b from-[#ffffff] to-[#f6f6f6] " v-if="technicianInfo.id">
+	<view class="member-home" v-if="technicianInfo.id">
 		<view class="py-[20rpx]  px-[30rpx]">
 			<view class="flex items-center justify-between">
 				<view class="mr-[24rpx] w-[96rpx]">
@@ -92,9 +92,12 @@
 				</view>
 			</view>
 		</view>
-		<view class="m-[30rpx]">
-				<image :src="img('/addon/home_service/technician/member/img_2.jpg')"
-					class="block w-[100%] rounded-lg" mode="widthFix"></image>
+		<view class="grab-banner" @click="redirect({ url: '/addon/home_service/technician/pages/index', mode: 'reLaunch' })">
+			<view>
+				<view class="grab-title">抢单大厅</view>
+				<view class="grab-link">查看可接订单 ›</view>
+			</view>
+			<image class="grab-art" src="https://homeservice-1259495898.cos.ap-guangzhou.myqcloud.com/addon/home_service/technician/member/toolbox.png" mode="aspectFit" />
 		</view>
 		<view class="mx-[30rpx] flex justify-between">
 			<view class="flex justify-between items-center bg-[#fff] p-[20rpx] py-[25rpx] rounded-[15rpx]" @click="redirect({url:'/addon/home_service/technician/pages/member/store/detail'})">
@@ -284,6 +287,35 @@
 @import '@/addon/home_service/technician/style/index.scss';
 </style>
 <style scoped lang="scss">
+	.member-home {
+		background: linear-gradient(165deg, #dceeff, #f6f6f6 420rpx);
+	}
+	.grab-banner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: 24rpx 30rpx;
+		padding: 0 38rpx;
+		border-radius: 24rpx;
+		background: radial-gradient(circle at 80% 105%, #fff 0%, transparent 36%),
+			linear-gradient(110deg, #e4efff, #c6e2ff 72%, #ffe7c5);
+	}
+	.grab-title {
+		font-size: 36rpx;
+		font-weight: 700;
+		color: #123775;
+	}
+	.grab-link {
+		margin-top: 10rpx;
+		font-size: 26rpx;
+		color: #1955ba;
+	}
+	.grab-art {
+		width: 184rpx;
+		height: 144rpx;
+		margin: 8rpx 0;
+	}
+
 
 	page {
 		background-color: #f6f6f6;

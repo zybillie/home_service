@@ -5,6 +5,8 @@ import { clearActiveAddonPageRoute } from '@/utils/addon-page-route'
 import useConfigStore from "@/stores/config";
 import useSystemStore from '@/stores/system'
 import { useShare } from '@/hooks/useShare'
+import { syncHomeServiceNativeTabBarVisibility, applyHomeServiceNativeTabBarStyle } from '@/utils/homeServiceNativeTabBar'
+import { isHomeServiceUserTabPath, normalizeHomeServiceRoutePath } from '@/utils/homeServiceTabCache'
 
 export default {
     install(vue) {
@@ -28,6 +30,12 @@ export default {
             },
             onShow: () => {
                 const route = currRoute() || ''
+
+                try {
+                    const hsPath = normalizeHomeServiceRoutePath(route).path
+                    syncHomeServiceNativeTabBarVisibility(hsPath)
+                    if (isHomeServiceUserTabPath(hsPath)) applyHomeServiceNativeTabBarStyle()
+                } catch (e) {}
 
                 // 离开桥接插件页（app/pages/addon-universal）时清空登记的逻辑路由，
                 // 避免残留值污染后续非桥接页（如登录页）的语言包 fileKey 与底部导航选中态

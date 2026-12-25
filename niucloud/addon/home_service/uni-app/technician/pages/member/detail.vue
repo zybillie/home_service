@@ -170,38 +170,31 @@
 	<loading-page :loading="loading"></loading-page>
 
 	<!-- 编辑技师信息弹窗 -->
-	<u-popup :show="isDialogVisible" mode="center" :closeable="true" :mask-close-able="false" round="5" @close="isDialogVisible = false" zIndex="999">
-		<view class=" bg-white rounded-xl px-[25rpx] pt-[30rpx] w-[80vw]">
-			<view class="text-lg font-bold text-center mb-5">{{t('editTechnicianInfo')}}</view>
-
-			<!-- 头像上传 - 使用upload-img组件替换原有实现 -->
-			<view class="flex flex-col items-center mb-5">
+	<u-popup :show="isDialogVisible" mode="center" :closeable="true" :mask-close-able="false" round="18" @close="isDialogVisible = false" zIndex="999">
+		<view class="profile-editor">
+			<view class="editor-title">{{ t('editTechnicianInfo') }}</view>
+			<view class="editor-avatar">
+				<view>
+					<view class="avatar-title">师傅头像</view>
+					<text class="avatar-tip">建议使用清晰的本人照片</text>
+				</view>
 				<upload-img v-model="editForm.headimg" bgUrl="" :max-count="1" :multiple="false" />
 			</view>
-			<view class="w-[100%]">
-				<u-form :model="editForm" ref="formRef" :rules="rules" labelWidth="60" required >
-					<u-form-item :label="t('name')" prop="name" required>
-						<u-input v-model="editForm.name" :placeholder="t('pleaseEnterName')"></u-input>
-					</u-form-item>
-					<u-form-item :label="t('phone')" prop="phone" required>
-						<u-input v-model="editForm.phone" type="number" :placeholder="t('pleaseEnterPhone')"></u-input>
-					</u-form-item>
-					<!-- <u-form-item :label="t('selfIntroduction')" prop="introduction" required>
-						<u-input v-model="editForm.introduction" type="textarea" :rows="3" 
-							:placeholder="t('pleaseEnterIntroduction')"></u-input>
-					</u-form-item> -->
-				</u-form>
+			<u-form :model="editForm" ref="formRef" :rules="rules" labelWidth="76px"
+				:labelStyle="{ fontSize: '15px', color: '#253854' }">
+				<u-form-item :label="t('name')" prop="name" required>
+					<u-input v-model="editForm.name" fontSize="16px" :customStyle="fieldStyle"
+						:placeholder="t('pleaseEnterName')" />
+				</u-form-item>
+				<u-form-item :label="t('phone')" prop="phone" required>
+					<u-input v-model="editForm.phone" type="number" fontSize="16px" :customStyle="fieldStyle"
+						:placeholder="t('pleaseEnterPhone')" />
+				</u-form-item>
+			</u-form>
+			<view class="editor-actions">
+				<button @click="cancelEdit">{{ t('cancel') }}</button>
+				<button class="editor-save" @click="saveEdit">{{ t('save') }}</button>
 			</view>
-
-			<!-- 按钮 -->
-			<view class="flex mt-4">
-				<button :plain="true" @click="cancelEdit" class="flex-1 mr-3 !border-[#ccc] !text-[26rpx] !leading-[80rpx] h-[80rpx]">{{t('cancel')}}</button>
-				<button @click="saveEdit" class="flex-1 bg-blue-500 !text-[26rpx] !leading-[80rpx] h-[80rpx]" type="primary">{{t('save')}}</button>
-			</view>
-			<!-- #ifdef H5 -->
-			<view class="h-[30rpx] w-full">
-			</view>
-			<!-- #endif -->
 		</view>
 	</u-popup>
 </template>
@@ -273,6 +266,7 @@
 
 	const isDialogVisible = ref(false)
 	const formRef = ref(null)
+	const fieldStyle = { minHeight: '44px', padding: '0 10px', borderRadius: '10px', backgroundColor: '#f5f8fc' }
 
 	// 表单验证规则
 	const rules = {
@@ -448,9 +442,48 @@
 	.position-size {
 		background-size: 100%;
 	}
-	:deep(.u-form){
-		margin-left: 30rpx;
+	.profile-editor {
+		box-sizing: border-box;
+		width: 90vw;
+		max-width: 420px;
+		max-height: 85vh;
+		overflow-y: auto;
+		padding: 22px 16px 18px;
+		border-radius: 18px;
+		background: linear-gradient(#eaf4ff, white 150px);
+		color: #172e50;
 	}
+	.editor-title {
+		font-size: 19px;
+		font-weight: 700;
+		margin-bottom: 18px;
+	}
+	.editor-avatar, .editor-actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.editor-avatar {
+		padding: 12px;
+		margin-bottom: 10px;
+		background: white;
+		border-radius: 14px;
+		box-shadow: 0 4px 16px rgba(35, 85, 160, .08);
+	}
+	.avatar-title { font-size: 16px; font-weight: 600; }
+	.avatar-tip { font-size: 12px; color: #60728a; }
+	.editor-actions { gap: 12px; margin-top: 16px; }
+	.editor-actions button {
+		flex: 1;
+		margin: 0;
+		border-radius: 12px;
+		background: #eef3fa;
+		color: #364b67;
+		font-size: 16px;
+		line-height: 46px;
+	}
+	.editor-actions button::after { border: none; }
+	.editor-actions .editor-save { background: #1669ea; color: white; }
 </style>
 
 <style lang="scss">

@@ -78,7 +78,7 @@
 				<text class="wsf-ord-sub-fab__text">订阅通知</text>
 			</view>
 		</view>
-		<tabbar />
+		<!-- 原生 tabBar 已接管用户端底部菜单 -->
 	</view>
 
 	<!-- 轻喜到家 1:1 服务日程页 -->
@@ -135,7 +135,7 @@
 			</view>
 			<text v-if="isLoggedIn && list.length" class="qx-cal-empty-text">共 {{ list.length }} 条服务排班</text>
 		</view>
-		<tabbar />
+		<!-- 原生 tabBar 已接管用户端底部菜单 -->
 	</view>
 
 	<!-- 默认 100000 原版订单页（保持不变） -->
@@ -330,6 +330,8 @@
 	import MescrollEmpty from '@/components/mescroll/mescroll-empty/mescroll-empty.vue'
 	import useMescroll from '@/components/mescroll/hooks/useMescroll.js'
 	import { onLoad, onPageScroll, onReachBottom, onShow } from '@dcloudio/uni-app'
+	import { consumeHomeServiceTabReload } from '@/utils/homeServiceTabCache'
+	import { onHomeServiceUserTabShow } from '@/utils/homeServiceNativeTabBar'
 	import OrderMethods from '@/addon/home_service/user/pages/order/js/orderMethods';
 	import orderPopup from '@/addon/home_service/user/components/orderPopup/orderPopup.vue';
 	import useSystemStore from '@/stores/system';
@@ -513,9 +515,22 @@
 		});
 	});
 	onShow(() => {
-		if (siteStyle.value === 'wanshifu') loadWsfOrders();
-		if (getMescroll()) {
-			getMescroll().resetUpScroll()
+		onHomeServiceUserTabShow()
+		// switchTab 不能带 query：跳转前暂存的 order_status 在这里消费
+		const jump: any = uni.getStorageSync('home_service_order_tab_jump')
+		let force = false
+		if (jump && jump.order_status !== undefined) {
+			orderState.value = jump.order_status || ''
+			uni.removeStorageSync('home_service_order_tab_jump')
+			force = true
+		}
+		// 切回：site_id + token 未变且无业务写入 dirty 时直接复用，不重复请求首屏
+		if (consumeHomeServiceTabReload('order', force)) {
+			if (force) getOrderStatusFn()
+			if (siteStyle.value === 'wanshifu') loadWsfOrders();
+			if (getMescroll()) {
+				getMescroll().resetUpScroll()
+			}
 		}
 		uni.setNavigationBarTitle({
 			title: '订单列表',
