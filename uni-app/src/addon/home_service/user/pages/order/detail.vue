@@ -2,7 +2,7 @@
 	<view :style="themeColor()">
 		<template v-if="!loading">
 			<view v-if="detail" class="bg-[#f7f7f7] min-h-screen overflow-hidden body-bottom">
-				<view class="bg-linear text-white h-[300rpx] px-3 pt-5" :style="{paddingTop:navHeight + 'px'}">
+				<view class="bg-linear text-white hs-detail-head px-3 pt-5" :style="{paddingTop:navHeight + 'px'}">
 					<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 					<u-navbar :leftIconColor="scrollTop >= 10 ? '#111' : '#fff'"
 						:titleStyle="{ color:scrollTop >= 10 ? '#111' : '#fff'}" title="订单详情"
@@ -24,19 +24,19 @@
 							class="border-style px-[10rpx] text-[24rpx] py-[5rpx] rounded-[5rpx]">查看完成照片</text></view>
 
 					<view class="flex w-full mt-[35rpx]">
-					  <template v-if="Object.keys(detail.core_process)?.length > 0 && detail.order_status_info?.status == 'in_service'">
+					  <template v-if="Object.keys(detail.core_process || {})?.length > 0 && detail.order_status_info?.status == 'in_service'">
 					    <view 
 					      class="flex items-center" 
-					      v-for="(item, keyIndex) in Object.keys(detail.core_process)" 
+					      v-for="(item, keyIndex) in Object.keys(detail.core_process || {})" 
 					      :key="keyIndex"
-					      :style="{ width: `calc(100% / ${Object.keys(detail.core_process).length})` }"
+					      :style="{ width: `calc(100% / ${Object.keys(detail.core_process || {}).length})` }"
 					    >
 					      <view 
 					        class="h-[10rpx] flex-1" 
 					        :style="{ 
 					          backgroundColor: keyIndex === 0 ? 'transparent' : 
 					                          (stepsStatus >= keyIndex ? '#ffffff' : '#58D63E'),
-					          width: keyIndex === 0 ? '50%' : (keyIndex === Object.keys(detail.core_process).length - 1 ? '100%' : '50%')
+					          width: keyIndex === 0 ? '50%' : (keyIndex === Object.keys(detail.core_process || {}).length - 1 ? '100%' : '50%')
 					        }"
 					      ></view>
 					      <view 
@@ -58,17 +58,17 @@
 					      <view 
 					        class="h-[10rpx] flex-1" 
 					        :style="{ 
-					          backgroundColor: keyIndex === Object.keys(detail.core_process).length - 1 ? 'transparent' : 
+					          backgroundColor: keyIndex === Object.keys(detail.core_process || {}).length - 1 ? 'transparent' : 
 					                          (stepsStatus >= keyIndex ? '#ffffff' : '#58D63E'),
-					          width: keyIndex === Object.keys(detail.core_process).length - 1 ? '50%' : (keyIndex === 0 ? '100%' : '50%')
+					          width: keyIndex === Object.keys(detail.core_process || {}).length - 1 ? '50%' : (keyIndex === 0 ? '100%' : '50%')
 					        }"
 					      ></view>
 					    </view>
 					  </template>
 					</view>
-					<view class="flex justify-between" v-if="Object.keys(detail.core_process)?.length > 0 && detail.order_status_info?.status == 'in_service'" >
-						<view v-for="(item, keyIndex) in Object.keys(detail.core_process) " class="text-[26rpx] mt-[25rpx] text-center" :style="{ width: `calc(100% / ${Object.keys(detail.core_process).length - 1})` }">
-							{{Object.values(detail.core_process)[keyIndex]?.text}} 
+					<view class="flex justify-between" v-if="Object.keys(detail.core_process || {})?.length > 0 && detail.order_status_info?.status == 'in_service'" >
+						<view v-for="(item, keyIndex) in Object.keys(detail.core_process || {}) " class="text-[26rpx] mt-[25rpx] text-center" :style="{ width: `calc(100% / ${Object.keys(detail.core_process || {}).length - 1})` }">
+							{{Object.values(detail.core_process || {})[keyIndex]?.text}} 
 						</view>
 					</view>
 					
@@ -82,22 +82,25 @@
 				
 					<!-- #ifdef H5 -->
 					<view class="" :style="{
-						  marginTop: detail.order_status_info?.status == 'in_service' && detail?.order_log && detail?.order_log.length 
-						    ? '-135rpx' 
-						    : ( detail?.order_status_info?.status == 'finish' || detail?.order_status_info?.status == 'wait_check' 
-						      ? (detail?.check_photos && detail?.check_photos?.length ? '-170rpx' : '-240rpx')
-						      : detail?.order_status_info?.status == 'wait_pay'  ? '-200rpx' : '-230rpx')
+						  marginTop: '-40rpx'
 						}">
 					<!-- #endif -->
 					<!-- #ifndef H5 -->
 					<view class="" :style="{
-						  marginTop: detail.order_status_info?.status == 'in_service' && detail?.order_log && detail?.order_log.length 
-						    ? '-125rpx' 
-						    : ( detail?.order_status_info?.status == 'finish' || detail?.order_status_info?.status == 'wait_check' 
-						      ? (detail?.check_photos && detail?.check_photos?.length ? '-170rpx' : '-240rpx')
-						      : detail?.order_status_info?.status == 'wait_pay'  ? '-180rpx' : '-220rpx')
+						  marginTop: '-40rpx'
 						}">
 					<!-- #endif -->
+					<!-- 履约进度条：已下单 → 已接单 → 服务中 → 待验收 → 已完成 -->
+					<view v-if="fulfillStep >= 0" class="bg-[#fff] mx-3 px-[16rpx] pt-[26rpx] pb-[20rpx] rounded-lg mb-[25rpx] hs-flow">
+						<view v-for="(step, si) in fulfillSteps" :key="si" class="hs-flow__item">
+							<view class="hs-flow__line" :class="{ 'hs-flow__line--on': si > 0 && fulfillStep >= si, 'hs-flow__line--hide': si === 0 }"></view>
+							<view class="hs-flow__dot" :class="{ 'hs-flow__dot--on': fulfillStep >= si, 'hs-flow__dot--cur': fulfillStep === si }">
+								<text v-if="fulfillStep > si || (fulfillStep === fulfillSteps.length - 1 && si === fulfillStep)" class="hs-flow__check">✓</text>
+							</view>
+							<view class="hs-flow__line" :class="{ 'hs-flow__line--on': si < fulfillSteps.length - 1 && fulfillStep > si, 'hs-flow__line--hide': si === fulfillSteps.length - 1 }"></view>
+							<text class="hs-flow__label" :class="{ 'hs-flow__label--on': fulfillStep >= si }">{{ step }}</text>
+						</view>
+					</view>
 					<view class="bg-[#fff] mx-3 px-[25rpx] py-[15rpx] mt-[20rpx] rounded-lg mb-[25rpx]"
 						v-if="detail.add_item_list && detail.add_item_list?.length">
 						<view class="">
@@ -171,13 +174,37 @@
 							</view>
 						</view>
 					</view> -->
+					<!-- 待验收闭环：完工照 + 完工备注 + 自动验收倒计时 + 确认验收/申请售后 -->
+					<view v-if="isWaitCheck" class="bg-[#fff] mx-3 px-[25rpx] py-[24rpx] rounded-lg mb-[25rpx] hs-wait-check">
+						<view class="flex items-center justify-between">
+							<text class="text-[30rpx] font-bold">师傅已完成服务，请验收</text>
+							<text v-if="detail.service_finish_time" class="text-[22rpx] text-[#999]">{{ detail.service_finish_time }}</text>
+						</view>
+						<view v-if="autoCheckTip" class="hs-wait-check__tip">{{ autoCheckTip }}</view>
+						<view class="mt-[18rpx]">
+							<view class="text-[26rpx] text-[#666] mb-[12rpx]">完工照片</view>
+							<view v-if="checkPhotoList.length" class="flex flex-wrap">
+								<image v-for="(cp, ci) in checkPhotoList" :key="ci" :src="img(cp)" mode="aspectFill"
+									class="hs-wait-check__img" @click="previewCheckPhotos(ci)" />
+							</view>
+							<view v-else class="text-[24rpx] text-[#999]">师傅暂未上传完工照片</view>
+						</view>
+						<view class="mt-[18rpx]">
+							<view class="text-[26rpx] text-[#666] mb-[8rpx]">完工备注</view>
+							<view class="text-[26rpx] text-[#333] bg-[#F7F7F7] rounded-[10rpx] p-[18rpx]">{{ checkRemarkText || '师傅未填写完工备注' }}</view>
+						</view>
+						<view class="flex justify-end mt-[22rpx]">
+							<view class="hs-order-act hs-order-act--warn" @click="handleOrderAction(detail, 'action_refund')">申请售后</view>
+							<view class="hs-order-act hs-order-act--primary" @click="handleOrderAction(detail, 'again_check')">确认验收</view>
+						</view>
+					</view>
 					<view class="bg-[#fff] mx-3 px-[25rpx] py-[15rpx] rounded-lg mt-[20rpx]">
 						<view class="flex mb-[25rpx]">
 							<view class="flex flex-col">
 								<view class="flex items-center">
 									<text class="nc-iconfont nc-icon-dizhiguanliV6xx  mr-[5rpx]"></text>
 									<text
-										class="text-[28rpx] mt-[10rpx]  line-feed multi-hidden leading-[1.5]">{{ detail.taker_full_address }}{{detail.taker_address}}</text>
+										class="text-[28rpx] mt-[10rpx]  line-feed multi-hidden leading-[1.5]">{{ displayAddress }}</text>
 								</view>
 								<view class="text-[#666666] ml-[40rpx]">
 									<text class="text-[24rpx]">{{ detail.taker_name }}</text>
@@ -258,6 +285,9 @@
 							{{detail.member_message || '暂无留言'}}
 						</view>
 					</view> -->
+				</view>
+				<view class="mx-[25rpx] mt-[10rpx]" v-if="detail">
+					<order-service-mode :order="detail" hint block />
 				</view>
 				<!-- 动态表单：服务需求快照与选项加价 -->
 				<order-form-snapshot :detail="detail" />
@@ -465,8 +495,8 @@
 					<view :customStyle="{marginRight:'15rpx',marginLeft:'15rpx',width:'auto'}" size=""
 						@click="handleOrderAction(detail, btnItem.key)"
 						class="flex-1 text-[26rpx] justify-center border-1  border-solid border-[#999999] p-[30rpx] flex items-center leading-1 rounded-[5rpx] mb-[10rpx] !rounded-[10rpx] flex-1 px-[25rpx] !mx-[20rpx]"
-						:style="{borderColor:btnItem.color,color:btnItem.color}"
-						v-for="(btnItem, btnIndex) in detail.order_status_info?.action" :key="btnIndex">{{btnItem.name}}
+						:class="'hs-detail-act--' + actionTone(btnItem)"
+						v-for="(btnItem, btnIndex) in detailActions" :key="btnIndex">{{btnItem.name}}
 					</view>
 				</view>
 
@@ -629,6 +659,98 @@
 	};
 	import useConfigStore from '@/stores/config'
 	import orderFormSnapshot from '@/addon/home_service/components/order-form-snapshot/order-form-snapshot.vue'
+	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
+
+	const fulfillSteps = ['已下单', '已接单', '服务中', '待验收', '已完成']
+	const statusKey = computed(() => String(detail.value?.order_status_info?.status || detail.value?.order_status || ''))
+	const fulfillStep = computed(() => {
+		const st = statusKey.value
+		const d : any = detail.value || {}
+		if (st === 'close') return -1
+		if (st === 'wait_pay') return 0
+		if (st === 'wait_service' || st === 'wait_dispatch') return Number(d.technician_id) > 0 || d.technician?.real_name ? 1 : 0
+		if (st === 'in_service') return 2
+		if (st === 'wait_check') return 3
+		if (st === 'finish') return 4
+		return -1
+	})
+	const isWaitCheck = computed(() => statusKey.value === 'wait_check')
+	const toPhotoArray = (v : any) : string[] => {
+		if (!v) return []
+		if (Array.isArray(v)) return v.filter((x : any) => !!x).map((x : any) => String(x))
+		const str = String(v).trim()
+		if (!str) return []
+		if (str.startsWith('[')) {
+			try { const arr = JSON.parse(str); if (Array.isArray(arr)) return arr.filter(Boolean).map(String) } catch (e) {}
+		}
+		return str.split(',').map(x => x.trim()).filter(Boolean)
+	}
+	const checkPhotoList = computed(() => toPhotoArray(detail.value?.check_photos))
+	const previewCheckPhotos = (index : number) => {
+		const urls = checkPhotoList.value.map((u : string) => img(u))
+		if (!urls.length) return
+		uni.previewImage({ urls, current: index, indicator: 'number', loop: true })
+	}
+	const checkRemarkText = computed(() => {
+		const d : any = detail.value || {}
+		return String(d.check_remark || d.finish_remark || d.check_remark_text || d.service_finish_remark || '').trim()
+	})
+	const autoCheckTip = computed(() => {
+		const d : any = detail.value || {}
+		if (d.time_reminder && d.time_reminder.type === 'check_countdown' && d.time_reminder.text) return d.time_reminder.text + '，逾期将自动验收'
+		let ts = Number(d.auto_check_time || 0)
+		if (!ts && typeof d.auto_check_time === 'string') ts = Math.floor(new Date(d.auto_check_time.replace(/-/g, '/')).getTime() / 1000)
+		if (ts > 1e12) ts = Math.floor(ts / 1000)
+		if (!ts) {
+			const left = Number(d.auto_check_remain_seconds || d.auto_check_countdown || d.auto_check_remain || 0)
+			if (left > 0) ts = Math.floor(Date.now() / 1000) + left
+		}
+		if (!ts) return ''
+		const diff = ts - Math.floor(Date.now() / 1000)
+		if (diff <= 0) return '已到自动验收时间，系统将自动确认验收'
+		const days = Math.floor(diff / 86400)
+		const hours = Math.floor((diff % 86400) / 3600)
+		const minutes = Math.floor((diff % 3600) / 60)
+		return `距自动验收还剩 ${days ? days + '天' : ''}${hours}小时${minutes}分，逾期将自动确认验收`
+	})
+	const displayAddress = computed(() => {
+		const d : any = detail.value || {}
+		const full = String(d.taker_full_address || '').trim()
+		const addr = String(d.taker_address || '').trim()
+		const norm = (x : string) => x.replace(/\s+/g, '')
+		let out = ''
+		if (!full) out = addr
+		else if (!addr) out = full
+		else if (norm(full).indexOf(norm(addr)) >= 0) out = full
+		else if (norm(addr).indexOf(norm(full)) >= 0) out = addr
+		else out = full + addr
+		// 去掉整体重复一遍的情况，如「A A」或「AA」
+		const half = Math.floor(out.length / 2)
+		if (out.length >= 4 && out.length % 2 === 0 && out.slice(0, half) === out.slice(half)) out = out.slice(0, half)
+		const parts = out.split(/\s+/).filter(Boolean)
+		if (parts.length === 2 && parts[0] === parts[1]) out = parts[0]
+		// 省市区前缀重复：如「山西省太原市山西省太原市小店区」
+		const region = [d.taker_province, d.taker_city, d.taker_district].map((x : any) => String(x || '')).join('')
+		if (region && out.indexOf(region + region) === 0) out = out.slice(region.length)
+		return out
+	})
+	const actionTone = (btn : any) : string => {
+		const key = String(btn?.key || '')
+		const name = String(btn?.name || '')
+		if (key === 'action_refund' || name.indexOf('退款') >= 0 || name.indexOf('售后') >= 0) return 'warn'
+		if (['action_cancel', 'action_delete', 'action_contact_technician', 'cancel_demand'].includes(key)) return 'plain'
+		return 'primary'
+	}
+	const detailActions = computed(() => {
+		const d : any = detail.value || {}
+		const acts : any[] = Array.isArray(d.order_status_info?.action) ? [...d.order_status_info.action] : []
+		if (statusKey.value === 'wait_check') {
+			if (!acts.some((a : any) => a?.key === 'action_refund') && Number(d.is_card_order) !== 1) acts.unshift({ key: 'action_refund', name: '申请售后' })
+			if (!acts.some((a : any) => a?.key === 'again_check') && !d.refund_status) acts.push({ key: 'again_check', name: '确认验收' })
+		}
+		return acts
+	})
+
 	const list = ref([])
 	// let orderId = 0
 	const detail = ref<AnyObject | null>({
@@ -776,7 +898,7 @@
 	// 申请退款
 	const refundApplyFn = (orderItemId) => {
 		redirect({
-			url: '/addon/home_service/pages/refund/apply',
+			url: '/addon/home_service/user/pages/order/refund/apply',
 			param: {
 				order_id: detail.value.order_id,
 				order_item_id: orderItemId
@@ -913,5 +1035,126 @@
 	.body-bottom {
 		padding-bottom: env(safe-area-inset-bottom, 0);
 		padding-bottom: constant(safe-area-inset-bottom, 0);
+	}
+</style>
+<style lang="scss" scoped>
+	.hs-flow {
+		display: flex;
+		align-items: flex-start;
+		margin-top: 24rpx;
+		padding: 18rpx 0 6rpx;
+	}
+	.hs-flow__item {
+		flex: 1;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		position: relative;
+	}
+	.hs-detail-head {
+		min-height: 150rpx;
+		padding-bottom: 60rpx;
+		box-sizing: border-box;
+	}
+	.hs-flow {
+		display: flex;
+	}
+	.hs-flow__line {
+		flex: 1;
+		height: 4rpx;
+		margin-top: 16rpx;
+		background: #E5E7EB;
+	}
+	.hs-flow__line--on {
+		background: var(--primary-color);
+	}
+	.hs-flow__line--hide {
+		background: transparent !important;
+	}
+	.hs-flow__dot {
+		width: 28rpx;
+		height: 28rpx;
+		border-radius: 50%;
+		background: #E5E7EB;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-top: 4rpx;
+	}
+	.hs-flow__dot--on {
+		background: var(--primary-color);
+	}
+	.hs-flow__dot--cur {
+		box-shadow: 0 0 0 6rpx var(--primary-color-light, #ffe4de);
+	}
+	.hs-flow__check {
+		font-size: 20rpx;
+		line-height: 1;
+		color: #ffffff;
+		font-weight: bold;
+	}
+	.hs-flow__label {
+		width: 100%;
+		text-align: center;
+		margin-top: 10rpx;
+		font-size: 22rpx;
+		color: #999999;
+	}
+	.hs-flow__label--on {
+		color: var(--primary-color);
+		font-weight: bold;
+	}
+	.hs-wait-check {
+		border-left: 8rpx solid var(--primary-color);
+	}
+	.hs-wait-check__tip {
+		margin-top: 14rpx;
+		padding: 12rpx 18rpx;
+		border-radius: 10rpx;
+		font-size: 24rpx;
+		color: var(--primary-color);
+		background: var(--primary-color-light, #fff4ee);
+	}
+	.hs-wait-check__img {
+		width: 140rpx;
+		height: 140rpx;
+		border-radius: 12rpx;
+		margin: 0 14rpx 14rpx 0;
+		background: #f2f2f2;
+	}
+	.hs-order-act {
+		margin-left: 16rpx;
+		padding: 0 30rpx;
+		height: 64rpx;
+		line-height: 62rpx;
+		font-size: 26rpx;
+		border-radius: 32rpx;
+		border: 1rpx solid #d0d0d0;
+		box-sizing: border-box;
+	}
+	.hs-order-act--primary {
+		background: var(--primary-color);
+		border-color: var(--primary-color);
+		color: #ffffff;
+	}
+	.hs-order-act--warn {
+		background: #ffffff;
+		border-color: #EF4444;
+		color: #EF4444;
+	}
+	.hs-detail-act--primary {
+		background: var(--primary-color) !important;
+		border-color: var(--primary-color) !important;
+		color: #ffffff !important;
+	}
+	.hs-detail-act--plain {
+		background: #ffffff !important;
+		border-color: #d0d0d0 !important;
+		color: #666666 !important;
+	}
+	.hs-detail-act--warn {
+		background: #ffffff !important;
+		border-color: #EF4444 !important;
+		color: #EF4444 !important;
 	}
 </style>

@@ -5,6 +5,14 @@
 			<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 			<!-- #endif -->
 			<view v-if="detail" class="bg-[#f7f7f7] min-h-screen overflow-hidden pt-[25rpx]">
+				<!-- 超时强警示条（未超时不展示） -->
+				<view v-if="isOrderTimeout(detail)" class="tech-timeout-bar mx-[30rpx] mb-[10rpx]">
+					<text class="iconfont iconshijian text-[30rpx] mr-[12rpx] text-white"></text>
+					<view class="flex flex-col">
+						<text class="tech-timeout-bar__title">{{ orderTimeoutText(detail) }}</text>
+						<text class="tech-timeout-bar__sub">预约时间 {{ detail.reserve_service_time }}，请尽快联系客户并处理</text>
+					</view>
+				</view>
 				<view class="px-3 pt-5">
 					<view class="text-[42rpx] flex items-baseline">
 						<text class="font-bold">{{ t('order') }}{{ detail?.order_status_info?.name }}</text>
@@ -201,6 +209,32 @@
 					</view>
 				</view>
 
+				<!-- 进行中订单固定露出：联系客户 / 修改预约时间 / 异常报备 -->
+				<view v-if="showFulfillActions" class="mt-[30rpx]">
+					<view class="bg-[#fff] mx-[30rpx] p-[24rpx] rounded-lg flex items-center justify-between tech-fulfill-actions">
+						<view class="tech-fulfill-btn" @click="callPhone(detail?.taker_mobile)">
+							<text class="nc-iconfont nc-icon-dianhuaV6xx tech-fulfill-btn__ico"></text>
+							<text class="tech-fulfill-btn__text">联系客户</text>
+						</view>
+						<view class="tech-fulfill-btn" @click="handleOrderAction(detail, 'edit_reserve_service_time')">
+							<text class="nc-iconfont nc-icon-a-shijianV6xx-36 tech-fulfill-btn__ico"></text>
+							<text class="tech-fulfill-btn__text">修改预约时间</text>
+						</view>
+						<view class="tech-fulfill-btn tech-fulfill-btn--warn" @click="openExceptionReport">
+							<text class="nc-iconfont nc-icon-tanhaoV6xx tech-fulfill-btn__ico"></text>
+							<text class="tech-fulfill-btn__text">异常报备</text>
+						</view>
+					</view>
+					<view v-if="exceptionReports.length" class="bg-[#fff] mx-[30rpx] mt-[20rpx] p-[24rpx] rounded-lg">
+						<view class="text-[28rpx] font-bold mb-[10rpx]">异常报备记录</view>
+						<view v-for="(rp, ri) in exceptionReports" :key="ri" class="text-[24rpx] text-[#666] py-[8rpx]">
+							<text class="text-[#EF4444]">{{ rp.reason_name || rp.reason_text || rp.reason }}</text>
+							<text v-if="rp.remark"> · {{ rp.remark }}</text>
+							<text v-if="rp.create_time" class="text-[#999] ml-[10rpx]">{{ rp.create_time }}</text>
+						</view>
+					</view>
+				</view>
+
 				<order-additional-guide :order="detail" :order-id="orderId" :show-entry="detail?.order_status == 'in_service'" />
 
 				<view class="mt-[30rpx]">
@@ -287,6 +321,41 @@
 		</u-popup>
 		<order-popup :show="popupState.visible" :order="popupState.order" :action-key="popupState.actionKey"
 			@close="closePopup()" @confirm="handlePopupConfirm"></order-popup>
+		<!-- 异常报备弹窗 -->
+		<u-popup :show="exceptionVisible" mode="bottom" round="12" @close="exceptionVisible = false" zIndex="99">
+			<view class="tech-exception" :style="themeColor()">
+				<view class="text-center text-[32rpx] font-bold mb-[24rpx]">异常报备</view>
+				<view class="text-[28rpx] mb-[16rpx]">异常原因</view>
+				<view class="flex flex-wrap">
+					<view v-for="r in exceptionReasons" :key="r.value" class="tech-exception-reason"
+						:class="{ 'tech-exception-reason--active': exceptionForm.reason === r.value }"
+						@click="exceptionForm.reason = r.value">{{ r.label }}</view>
+				</view>
+				<view class="text-[28rpx] mt-[20rpx] mb-[16rpx]">备注说明</view>
+				<textarea v-model="exceptionForm.remark" class="tech-exception-remark" maxlength="200"
+					placeholder="请补充说明现场情况（选填）" placeholder-class="text-[#bbb]" />
+				<view class="text-[28rpx] mt-[20rpx] mb-[16rpx]">拍照上传（选填）</view>
+				<view class="flex flex-wrap gap-3">
+					<view class="relative w-[120rpx] h-[120rpx]" v-for="(pimg, pidx) in exceptionForm.images" :key="pidx">
+						<image class="w-[100%] h-[100%] rounded-[14rpx]" :src="img(pimg)" mode="aspectFill" />
+						<view class="absolute top-0 right-0 bg-[#373737] flex justify-end h-[28rpx] w-[28rpx] rounded-bl-[40rpx]"
+							@click="exceptionForm.images.splice(pidx, 1)">
+							<text class="nc-iconfont nc-icon-guanbiV6xx !text-[20rpx] mt-[2rpx] mr-[2rpx] text-white"></text>
+						</view>
+					</view>
+					<u-upload v-if="exceptionForm.images.length < 6" accept="image" @afterRead="exceptionAfterRead" multiple
+						:maxCount="6 - exceptionForm.images.length">
+						<view class="w-[120rpx] h-[120rpx] flex items-center justify-center border-1 border-[#cccccc] border-solid rounded-[14rpx]">
+							<text class="iconfont iconjiahaoV6xx1 text-[50rpx] text-[#9c9c9c]"></text>
+						</view>
+					</u-upload>
+				</view>
+				<view class="flex mt-[36rpx] pb-[10rpx]">
+					<view class="tech-exception-cancel" @click="exceptionVisible = false">取消</view>
+					<view class="tech-exception-submit" @click="submitExceptionReport">提交报备</view>
+				</view>
+			</view>
+		</u-popup>
 		<pay ref="payRef"></pay>
 		<loading-page :loading="loading"></loading-page>
 	</view>
@@ -310,6 +379,9 @@
 	let topTabbarData = topTabarObj.setTopTabbarParam({ title: '订单详情', topStatusBar: { textColor: '#333' } })
 	import { popupState, closePopup, confirmPopup } from '@/addon/home_service/technician/pages/order/js/popupStatus'
 	import orderFormSnapshot from '@/addon/home_service/components/order-form-snapshot/order-form-snapshot.vue'
+	import { isOrderTimeout, orderTimeoutText } from '@/addon/home_service/utils/orderTimeout'
+	import { reportOrderException } from '@/addon/home_service/technician/api/order'
+	import { uploadImage } from '@/app/api/system'
 	const showImage = ref(false)
 	const showCheckImage = ref(false)
 	// 处理订单按钮点击
@@ -660,6 +732,68 @@
 		controlTimer(false)
 	})
 
+	// 进行中状态（待服务 / 服务中）固定露出履约操作
+	const showFulfillActions = computed(() => {
+		const st = String(detail.value?.order_status_info?.status || detail.value?.order_status || '')
+		return st === 'wait_service' || st === 'wait_dispatch' || st === 'in_service'
+	})
+
+	// ===== 异常报备 =====
+	const exceptionVisible = ref(false)
+	const exceptionSubmitting = ref(false)
+	const exceptionReasons = [
+		{ value: 'cannot_contact', label: '联系不上客户' },
+		{ value: 'address_mismatch', label: '地址不符' },
+		{ value: 'customer_reschedule', label: '客户临时改期' },
+		{ value: 'cannot_work', label: '现场无法施工' }
+	]
+	const exceptionForm = ref<{ reason : string; remark : string; images : string[] }>({ reason: '', remark: '', images: [] })
+	const exceptionReports = computed<any[]>(() => {
+		const d : any = detail.value || {}
+		const list = d.exception_report_list || d.exception_reports || d.exception_list || d.report_list
+		return Array.isArray(list) ? list : []
+	})
+	const openExceptionReport = () => {
+		exceptionForm.value = { reason: '', remark: '', images: [] }
+		exceptionVisible.value = true
+	}
+	const exceptionAfterRead = (event : any) => {
+		const files = Array.isArray(event.file) ? event.file : [event.file]
+		files.forEach((f : any) => {
+			if (exceptionForm.value.images.length >= 6) return
+			uploadImage({ filePath: f.url, name: 'file' }).then((res : any) => {
+				if (exceptionForm.value.images.length < 6) exceptionForm.value.images.push(res.data.url)
+			}).catch(() => {
+				uni.showToast({ title: '图片上传失败', icon: 'none' })
+			})
+		})
+	}
+	const submitExceptionReport = () => {
+		if (!exceptionForm.value.reason) {
+			uni.showToast({ title: '请选择异常原因', icon: 'none' })
+			return
+		}
+		if (exceptionSubmitting.value) return
+		exceptionSubmitting.value = true
+		const picked = exceptionReasons.find(r => r.value === exceptionForm.value.reason)
+		reportOrderException({
+			order_id: detail.value?.order_id || orderId,
+			// 后端 reason 为文本（≤200 字），直接提交原因文案
+			reason: picked?.label || exceptionForm.value.reason,
+			remark: exceptionForm.value.remark.trim(),
+			images: exceptionForm.value.images.join(',')
+		}).then((res : any) => {
+			exceptionVisible.value = false
+			uni.showToast({ title: res?.msg && res.msg !== 'SUCCESS' ? res.msg : '报备成功', icon: 'none' })
+			getOrderDetailFu()
+		}).catch((err : any) => {
+			const msg = String(err?.msg || '')
+			uni.showToast({ title: msg || '报备失败，请稍后重试', icon: 'none' })
+		}).finally(() => {
+			exceptionSubmitting.value = false
+		})
+	}
+
 	// 预览完成照片
 	const openCheckPhotos = () => {
 		showCheckImage.value = true
@@ -697,6 +831,117 @@
 
 	.border-style {
 		border: 2rpx solid #4a6bff;
+	}
+
+	.tech-timeout-bar {
+		display: flex;
+		align-items: center;
+		background: #EF4444;
+		border-radius: 14rpx;
+		padding: 20rpx 24rpx;
+		color: #ffffff;
+	}
+
+	.tech-timeout-bar__title {
+		color: #ffffff;
+		font-size: 32rpx;
+		font-weight: bold;
+		line-height: 1.3;
+	}
+
+	.tech-timeout-bar__sub {
+		color: rgba(255, 255, 255, 0.9);
+		font-size: 22rpx;
+		margin-top: 6rpx;
+	}
+
+	.tech-fulfill-btn {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 68rpx;
+		margin: 0 8rpx;
+		border-radius: 34rpx;
+		border: 2rpx solid var(--primary-color);
+		color: var(--primary-color);
+		background: #ffffff;
+	}
+
+	.tech-fulfill-btn__ico {
+		font-size: 28rpx;
+		margin-right: 6rpx;
+		color: var(--primary-color);
+	}
+
+	.tech-fulfill-btn__text {
+		font-size: 24rpx;
+		color: var(--primary-color);
+		white-space: nowrap;
+	}
+
+	.tech-fulfill-btn--warn {
+		border-color: #EF4444;
+	}
+
+	.tech-fulfill-btn--warn .tech-fulfill-btn__ico,
+	.tech-fulfill-btn--warn .tech-fulfill-btn__text {
+		color: #EF4444;
+	}
+
+	.tech-exception {
+		padding: 30rpx 30rpx calc(30rpx + env(safe-area-inset-bottom));
+		background: #ffffff;
+		border-radius: 24rpx 24rpx 0 0;
+	}
+
+	.tech-exception-reason {
+		padding: 12rpx 26rpx;
+		margin: 0 16rpx 16rpx 0;
+		border-radius: 32rpx;
+		border: 2rpx solid #e5e5e5;
+		background: #f6f6f6;
+		font-size: 26rpx;
+		color: #333333;
+	}
+
+	.tech-exception-reason--active {
+		border-color: var(--primary-color);
+		color: var(--primary-color);
+		background: var(--primary-color-light, #fff4ee);
+		font-weight: bold;
+	}
+
+	.tech-exception-remark {
+		width: 100%;
+		height: 150rpx;
+		box-sizing: border-box;
+		padding: 18rpx 20rpx;
+		background: #f6f6f6;
+		border-radius: 12rpx;
+		font-size: 26rpx;
+	}
+
+	.tech-exception-cancel,
+	.tech-exception-submit {
+		flex: 1;
+		height: 80rpx;
+		line-height: 80rpx;
+		text-align: center;
+		border-radius: 40rpx;
+		font-size: 28rpx;
+	}
+
+	.tech-exception-cancel {
+		margin-right: 24rpx;
+		background: #f2f2f2;
+		color: #333333;
+	}
+
+	.tech-exception-submit {
+		background: var(--primary-color);
+		color: #ffffff;
+		font-weight: bold;
 	}
 </style>
 <style lang="scss">

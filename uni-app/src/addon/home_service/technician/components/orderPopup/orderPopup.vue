@@ -77,10 +77,13 @@
 
 			<template v-if="actionKey === 'action_save_check'">
 				<view class="text-center mb-[20rpx] text-[32rpx] font-bold">
-					上传图片
+					服务完成
 				</view>
-				<view class="text-[28rpx] my-[25rpx]">
+				<view class="text-[28rpx] mt-[25rpx] mb-[8rpx]">
 					完成拍照：
+				</view>
+				<view class="text-[24rpx] text-[var(--primary-color)] mb-[20rpx]">
+					建议上传完工效果照，便于客户验收
 				</view>
 				<view class="flex flex-wrap gap-3">
 					<view class="relative w-[120rpx] !h-[120rpx] layout-one-content " v-for="(item,index) in imgList"
@@ -103,6 +106,11 @@
 						</u-upload>
 					</block>
 				</view>
+				<view class="text-[28rpx] mt-[30rpx] mb-[16rpx]">
+					完工说明/备注：
+				</view>
+				<textarea v-model="checkRemark" class="tech-check-remark" maxlength="200"
+					placeholder="请填写完工说明，如服务内容、现场情况等（选填）" placeholder-class="text-[#bbb]" />
 			</template>
 			<view class="w-full h-[120rpx] bg-[#fff]">
 				<view
@@ -163,6 +171,8 @@
 
 	// 图片列表
 	const imgList = ref<string[]>([])
+	// 完工说明/备注
+	const checkRemark = ref<string>('')
 
 	// 处理图片上传
 	const afterRead = (event : any) => {
@@ -227,7 +237,8 @@
 	const handleConfirm = (value ?: any) => {
 		// 根据不同的actionKey返回不同的数据
 		if (props.actionKey === 'action_photo_taken' || props.actionKey === 'action_save_check') {
-			emit('confirm', { imgList: imgList.value });
+			emit('confirm', { imgList: imgList.value, check_remark: props.actionKey === 'action_save_check' ? checkRemark.value : '' });
+			checkRemark.value = '';
 		} else {
 			emit('confirm');
 		}
@@ -240,6 +251,16 @@
 </script>
 
 <style scoped>
+	.tech-check-remark {
+		width: 100%;
+		height: 160rpx;
+		box-sizing: border-box;
+		padding: 18rpx 20rpx;
+		background: #f6f6f6;
+		border-radius: 12rpx;
+		font-size: 26rpx;
+		line-height: 1.5;
+	}
 	.footer {
 		height: calc(100rpx + var(--top-m) + var(--top-m) + constant(safe-area-inset-bottom)) !important;
 		height: calc(100rpx + var(--top-m) + var(--top-m) + env(safe-area-inset-bottom)) !important;

@@ -57,12 +57,17 @@
 				>
 					<view class="flex justify-between items-center text-[24rpx] text-[#666]">
 						<text>预约时间：{{ item.reserve_service_time }}</text>
-						<text class="text-[#00C27F] font-bold">{{ item.order_status_info?.name }}</text>
+						<text class="text-[var(--primary-color)] font-bold">{{ item.order_status_info?.name }}</text>
 					</view>
 					<view class="mt-[16rpx] text-[28rpx] font-bold text-[#222]">
 						{{ item.item?.[0]?.item_name || '家政服务订单' }}
 					</view>
-					<view class="mt-[10rpx] text-[26rpx] text-[#FF4D2D] font-bold">¥{{ item.order_money }}</view>
+					<view class="mt-[10rpx] text-[26rpx] text-[var(--price-text-color)] font-bold">¥{{ item.order_money }}</view>
+					<view v-if="orderActions(item).length" class="flex justify-end flex-wrap mt-[20rpx] pt-[20rpx] u-border-top-f2" @click.stop>
+						<view v-for="(btnItem, btnIndex) in orderActions(item)" :key="btnIndex"
+							class="hs-order-act" :class="'hs-order-act--' + actionTone(btnItem)"
+							@click.stop="handleOrderAction(item, btnItem.key)">{{ btnItem.name }}</view>
+					</view>
 				</view>
 			</view>
 			<view v-else class="wsf-ord-empty">
@@ -70,6 +75,10 @@
 			</view>
 		</view>
 
+		<pay ref="payRef"></pay>
+		<order-popup :show="popupState.visible" :order="popupState.order"
+			:action-key="popupState.actionKey" @close="closePopup()"
+			@confirm="handlePopupConfirm"></order-popup>
 		<!-- 右下角可选订阅通知浮标 -->
 		<view v-if="showWsfSubscribe" class="wsf-ord-sub-fab">
 			<text class="wsf-ord-sub-fab__close" @click.stop="showWsfSubscribe = false">×</text>
@@ -128,6 +137,26 @@
 			</view>
 		</view>
 
+		<!-- 订单列表：卡片底部操作按钮栏 -->
+		<view v-if="isLoggedIn && qxOrders.length" class="qx-ord-list">
+			<view v-for="item in qxOrders" :key="item.order_id" class="bg-white p-[24rpx] rounded-[16rpx] mb-[20rpx]" @click="toDetail(item)">
+				<view class="flex justify-between items-center text-[24rpx] text-[#666]">
+					<view class="flex items-center">
+						<order-service-mode-tag :order="item" />
+						<text>预约时间：{{ item.reserve_service_time }}</text>
+					</view>
+					<text class="text-[var(--primary-color)] font-bold">{{ item.order_status_info?.name }}</text>
+				</view>
+				<view class="mt-[16rpx] text-[28rpx] font-bold text-[#222]">{{ item.item?.[0]?.item_name || '家政服务订单' }}</view>
+				<view class="mt-[10rpx] text-[26rpx] text-[var(--price-text-color)] font-bold">¥{{ item.order_money }}</view>
+				<view v-if="orderActions(item).length" class="flex justify-end flex-wrap mt-[20rpx] pt-[20rpx]" style="border-top: 1rpx solid #f2f2f2;" @click.stop>
+					<view v-for="(btnItem, btnIndex) in orderActions(item)" :key="btnIndex"
+						class="hs-order-act" :class="'hs-order-act--' + actionTone(btnItem)"
+						@click.stop="handleOrderAction(item, btnItem.key)">{{ btnItem.name }}</view>
+				</view>
+			</view>
+		</view>
+
 		<!-- 日程空态区 -->
 		<view class="qx-cal-empty">
 			<view class="qx-cal-empty-box">
@@ -135,6 +164,10 @@
 			</view>
 			<text v-if="isLoggedIn && list.length" class="qx-cal-empty-text">共 {{ list.length }} 条服务排班</text>
 		</view>
+		<pay ref="payRef"></pay>
+		<order-popup :show="popupState.visible" :order="popupState.order"
+			:action-key="popupState.actionKey" @close="closePopup()"
+			@confirm="handlePopupConfirm"></order-popup>
 		<!-- 原生 tabBar 已接管用户端底部菜单 -->
 	</view>
 
@@ -301,10 +334,10 @@
 					</view>
 					<view class="flex justify-end mt-3">
 						<view 
-						class=" ml-[20rpx] text-[24rpx] border-1 border-solid border-[#cccccc] p-[25rpx] flex items-center leading-1 rounded-[10rpx]"
+						class="hs-order-act" :class="'hs-order-act--' + actionTone(btnItem)"
 							size="small" @click="handleOrderAction(item, btnItem.key)"
 							v-for="(btnItem, btnIndex) in item.order_status_info.action"
-							:style="{borderColor:btnItem.color,color:btnItem.color}" :key="btnIndex">{{btnItem.name}}</view>
+							:key="btnIndex">{{btnItem.name}}</view>
 					</view>
 				</view>
 			</template>
@@ -336,6 +369,7 @@
 	import orderPopup from '@/addon/home_service/user/components/orderPopup/orderPopup.vue';
 	import useSystemStore from '@/stores/system';
 	import { t } from '@/locale'
+	import orderServiceModeTag from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import useConfigStore from "@/stores/config";
 	import { topTabar } from '@/utils/topTabbar';
 	const topNav = ref(false);
@@ -516,6 +550,7 @@
 	});
 	onShow(() => {
 		onHomeServiceUserTabShow()
+		if (siteStyle.value === 'qingxi') loadQxOrders()
 		// switchTab 不能带 query：跳转前暂存的 order_status 在这里消费
 		const jump: any = uni.getStorageSync('home_service_order_tab_jump')
 		let force = false
@@ -656,6 +691,33 @@
 
 	}
 	// ====== 1:1 站点风格（万师傅 100001 / 轻喜到家 100002） ======
+	// 订单操作按钮：优先后端 action；待验收兜底补「确认验收」「申请售后」
+	const orderActions = (item : any) : any[] => {
+		const acts : any[] = Array.isArray(item?.order_status_info?.action) ? [...item.order_status_info.action] : []
+		const st = String(item?.order_status_info?.status || item?.order_status || '')
+		if (st === 'wait_check') {
+			if (!acts.some((a : any) => a?.key === 'again_check') && !item?.refund_status) acts.push({ key: 'again_check', name: '确认验收' })
+			if (!acts.some((a : any) => a?.key === 'action_refund') && Number(item?.is_card_order) !== 1) acts.push({ key: 'action_refund', name: '申请售后' })
+		}
+		return acts
+	}
+	const actionTone = (btn : any) : string => {
+		const key = String(btn?.key || '')
+		const name = String(btn?.name || '')
+		if (key === 'action_refund' || name.indexOf('退款') >= 0 || name.indexOf('售后') >= 0) return 'warn'
+		if (['action_cancel', 'action_delete', 'action_contact_technician', 'cancel_demand'].includes(key)) return 'plain'
+		return 'primary'
+	}
+	const qxOrders = ref<Array<any>>([])
+	const loadQxOrders = () => {
+		if (siteStyle.value !== 'qingxi' || !getToken()) return
+		getOrderList({ page: 1, limit: 50, order_status: '' }).then((res : any) => {
+			qxOrders.value = res?.data?.data || []
+		}).catch(() => {
+			qxOrders.value = []
+		})
+	}
+
 	const siteStyle = computed(() => {
 		const sid = String(getSiteId('') || '');
 		if (sid === '100001') return 'wanshifu';
@@ -811,7 +873,7 @@
 	display: flex;
 	flex-direction: column;
 	box-sizing: border-box;
-	padding-bottom: 120rpx;
+	padding-bottom: 260rpx;
 }
 .wsf-ord-top {
 	background: #FFFFFF;
@@ -856,7 +918,7 @@
 	color: #333333;
 }
 .wsf-ord-tab--active .wsf-ord-tab__text {
-	color: #00C27F;
+	color: var(--primary-color);
 	font-weight: 600;
 }
 .wsf-ord-tab__line {
@@ -865,7 +927,7 @@
 	width: 96rpx;
 	height: 6rpx;
 	border-radius: 999rpx;
-	background: #00C27F;
+	background: var(--primary-color);
 }
 .wsf-ord-body {
 	flex: 1;
@@ -924,11 +986,11 @@
 	width: 340rpx;
 	height: 86rpx;
 	border-radius: 999rpx;
-	background: #00C27F;
+	background: var(--primary-color);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: 0 8rpx 20rpx rgba(0, 194, 127, 0.24);
+	box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.08);
 }
 .wsf-ord-login-btn__text {
 	font-size: 30rpx;
@@ -938,7 +1000,7 @@
 .wsf-ord-sub-fab {
 	position: fixed;
 	right: 24rpx;
-	bottom: 140rpx;
+	bottom: 220rpx;
 	z-index: 40;
 	display: flex;
 	flex-direction: column;
@@ -960,7 +1022,7 @@
 	line-height: 1;
 }
 .wsf-ord-sub-fab__pill {
-	background: linear-gradient(90deg, #00C27F 0%, #00A86B 100%);
+	background: var(--primary-color);
 	border-radius: 999rpx;
 	padding: 6rpx 18rpx;
 	margin-top: -6rpx;
@@ -975,7 +1037,7 @@
 .qx-cal-page {
 	min-height: 100vh;
 	background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 18%, #F5F6F8 100%);
-	padding-bottom: 140rpx;
+	padding-bottom: 260rpx;
 	box-sizing: border-box;
 }
 .qx-cal-nav {
@@ -1157,11 +1219,47 @@
 		color: #555555;
 	}
 	.wsf-ord-mode--active {
-		background: #e9faf3;
-		border-color: #00c27f;
+		background: var(--primary-color-light, #fff4ee);
+		border-color: var(--primary-color);
 	}
 	.wsf-ord-mode--active .wsf-ord-mode__text {
-		color: #00a86b;
+		color: var(--primary-color);
 		font-weight: 600;
+	}
+</style>
+
+<style lang="scss">
+	.hs-order-act {
+		margin-left: 16rpx;
+		margin-top: 8rpx;
+		padding: 0 26rpx;
+		height: 60rpx;
+		line-height: 58rpx;
+		font-size: 24rpx;
+		border-radius: 30rpx;
+		border: 1rpx solid #d0d0d0;
+		box-sizing: border-box;
+		white-space: nowrap;
+	}
+	.hs-order-act--primary {
+		background: var(--primary-color);
+		border-color: var(--primary-color);
+		color: #ffffff;
+	}
+	.hs-order-act--plain {
+		background: #ffffff;
+		border-color: #d0d0d0;
+		color: #666666;
+	}
+	.hs-order-act--warn {
+		background: #ffffff;
+		border-color: #EF4444;
+		color: #EF4444;
+	}
+	.qx-ord-list {
+		padding: 0 24rpx 40rpx;
+	}
+	.u-border-top-f2 {
+		border-top: 1rpx solid #f2f2f2;
 	}
 </style>

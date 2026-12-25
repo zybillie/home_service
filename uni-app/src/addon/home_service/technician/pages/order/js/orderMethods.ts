@@ -6,6 +6,39 @@ import { openPopup, closePopup } from './popupStatus'
 
 const systemStore = useSystemStore()
 
+/**
+ * 后端拦截「增项未支付」：错误码 HOME_SERVICE_ORDER_ITEM_NOT_PAY，文案「当前订单有项目未支付，请先支付」
+ */
+const isUnpaidItemError = (err : any) : boolean => {
+	const msg = String(err?.msg || err?.message || err?.data?.msg || '')
+	const code = String(err?.code ?? err?.data?.code ?? '')
+	return code === 'HOME_SERVICE_ORDER_ITEM_NOT_PAY' || msg.indexOf('HOME_SERVICE_ORDER_ITEM_NOT_PAY') >= 0
+		|| (msg.indexOf('未支付') >= 0 && (msg.indexOf('项目') >= 0 || msg.indexOf('增项') >= 0 || msg.indexOf('附加') >= 0))
+}
+
+const showUnpaidItemGuide = (data : any) : void => {
+	uni.showModal({
+		title: '有增项服务未支付',
+		content: '当前订单存在客户尚未支付的增项服务，暂时无法提交服务完成。可前往增项页查看，或提醒客户尽快完成支付。',
+		confirmText: '查看增项',
+		cancelText: '提醒客户付款',
+		success: (res) => {
+			if (res.confirm) {
+				uni.navigateTo({
+					url: '/addon/home_service/technician/pages/order/additional?order_id=' + data.order_id
+				})
+			} else if (res.cancel) {
+				const mobile = data?.taker_mobile || data?.member?.mobile
+				if (mobile) {
+					uni.makePhoneCall({ phoneNumber: String(mobile), fail: () => {} })
+				} else {
+					uni.showToast({ title: '请提醒客户在订单中支付增项服务', icon: 'none' })
+				}
+			}
+		}
+	})
+}
+
 class OrderMethods {
 	/**
 	 * 处理订单操作
@@ -91,15 +124,26 @@ class OrderMethods {
 			const params = {
 				order_id: data.order_id
 			};
+			const serviceName = data?.item?.[0]?.item_name || data?.item_name || '当前服务项目'
 
-			startService(params).then((res) => {
-				uni.showToast({ title: res.msg, icon: 'none' });
-				if (callback && typeof callback === 'function') {
-					callback();
+			// 二次确认防误触：确认已到场后再开始服务
+			uni.showModal({
+				title: '确认开始服务',
+				content: `服务项目：${serviceName}\n请确认您已到达服务现场，现在开始施工？`,
+				confirmText: '开始服务',
+				cancelText: '取消',
+				success: (modalRes) => {
+					if (!modalRes.confirm) return
+					startService(params).then((res) => {
+						uni.showToast({ title: res.msg, icon: 'none' });
+						if (callback && typeof callback === 'function') {
+							callback();
+						}
+					}).catch((err) => {
+						uni.showToast({ title: err.msg || '操作失败', icon: 'none' });
+					});
 				}
-			}).catch((err) => {
-				uni.showToast({ title: err.msg || '操作失败', icon: 'none' });
-			});
+			})
 		}
 
 		/**
@@ -124,7 +168,8 @@ class OrderMethods {
 
 						const params = {
 							order_id: data.order_id,
-							check_photos: popupData.imgList.toString()
+							check_photos: (popupData?.imgList || []).toString(),
+							check_remark: String(popupData?.check_remark || '').trim()
 						};
 						const res = await saveCheck(params);
 						uni.showToast({ title: res.msg, icon: 'none' });
@@ -132,7 +177,11 @@ class OrderMethods {
 							callback(); // 触发刷新
 						}
 					} catch (err : any) {
-						uni.showToast({ title: err.msg || '操作失败', icon: 'none' });
+						if (isUnpaidItemError(err)) {
+							showUnpaidItemGuide(data)
+						} else {
+							uni.showToast({ title: err?.msg || '操作失败', icon: 'none' });
+						}
 					} finally {
 						closePopup();
 					}

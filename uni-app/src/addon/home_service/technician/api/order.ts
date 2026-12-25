@@ -166,3 +166,10 @@ export function editServiceTime(params: Record<string, any>) {
 export function cancelIntent(params: Record<string, any>) {
     return request.post(`home_service/technician/intent/cancelQuotation`, params, { showSuccessMessage: true })
 }
+/**
+ * 师傅异常报备（联系不上客户 / 地址不符 / 客户临时改期 / 现场无法施工）
+ * 路由以后端实际落盘为准，见 utils/exceptionReportRoute
+ */
+export function reportOrderException(params: Record<string, any>) {
+    return request.post(`home_service/technician/order/abnormal`, params, { showSuccessMessage: false, showErrorMessage: false })
+}

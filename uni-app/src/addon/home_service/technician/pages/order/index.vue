@@ -69,7 +69,7 @@
 				@up="getListFn">
 				<view class="bg-[#fff] mb-[20rpx] mx-[20rpx] rounded-[16rpx] p-[20rpx]" @click.stop="redirect({url:'/addon/home_service/technician/pages/order/detail',param:{order_id:item.order_id}})"
 					v-for="(item, index) in orderList" :key="index"
-					:class="[{'margin-top-style': (index== 0 && orderStatusList[orderStatusIndex].key == 'wait_service' && (timeOutOrder.timeout_count || timeOutOrder.about_to_timeout_count))}]">
+					:class="[{'margin-top-style': (index== 0 && orderStatusList[orderStatusIndex].key == 'wait_service' && (timeOutOrder.timeout_count || timeOutOrder.about_to_timeout_count))}, {'tech-timeout-card': isOrderTimeout(item)}]">
 					<view class="flex justify-between items-center" v-if="item.reserve_service_time">
 						<view class="flex items-center">
 							<order-service-mode :order="item" />
@@ -93,7 +93,14 @@
 					<view class="text-[24rpx] text-[#999999] mb-[20rpx] mt-[10rpx]">
 						{{t('orderNoTit')}}：{{item.order_no}}
 					</view>
-					<view class="flex items-center" v-if="item.time_reminder &&  item.time_reminder.text">
+					<!-- 超时强警示：红底白字 -->
+					<view class="flex items-center" v-if="isOrderTimeout(item)">
+						<view class="tech-timeout-badge flex items-center">
+							<text class="iconfont iconshijian text-[26rpx] leading-1 mr-[8rpx] text-white"></text>
+							<text class="tech-timeout-badge__text">{{ orderTimeoutText(item) }}</text>
+						</view>
+					</view>
+					<view class="flex items-center" v-else-if="item.time_reminder &&  item.time_reminder.text">
 						<view class="flex items-center border-1 border-solid p-[8rpx] rounded-[5rpx]"
 							:style="{borderColor:item.time_reminder.color}">
 							<text class="iconfont iconshijian text-[26rpx] leading-1 mr-[10rpx]"
@@ -290,6 +297,7 @@
 	import { useTechnicianGate } from '@/addon/home_service/technician/hooks/useTechnicianGate'
 	import { useFixedHeaderOffset } from '@/addon/home_service/technician/hooks/useFixedHeaderOffset'
 	import orderFormTags from '@/addon/home_service/components/order-form-tags/order-form-tags.vue'
+	import { isOrderTimeout, orderTimeoutText } from '@/addon/home_service/utils/orderTimeout'
 
 	// 1. 小程序菜单按钮（胶囊）信息：用于计算适配距离
 	const menuButtonInfo = ref({});
@@ -485,6 +493,26 @@
 
 	.margin-top-style {
 		margin-top: 86rpx !important;
+	}
+
+	/* 超时卡片：左侧红色警示边 */
+	.tech-timeout-card {
+		border-left: 8rpx solid #EF4444;
+		box-sizing: border-box;
+	}
+
+	/* 超时标记：红底白字 */
+	.tech-timeout-badge {
+		background: #EF4444;
+		border-radius: 8rpx;
+		padding: 8rpx 16rpx;
+	}
+
+	.tech-timeout-badge__text {
+		color: #ffffff;
+		font-size: 24rpx;
+		font-weight: bold;
+		line-height: 1.2;
 	}
 
 	.activeStyle {
