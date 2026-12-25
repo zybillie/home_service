@@ -1,5 +1,5 @@
 <template>
-	<view :style="themeColor()" class="pb-[30rpx]">
+	<view :style="themeColor()" class="pb-[160rpx]">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
@@ -221,10 +221,10 @@
 				</view>
 			</view>
 		</view>
-		<!-- 提交按钮 -->
+		<!-- 提交按钮：发布需求为独立表单页，不挂底部 tabbar -->
 		<view class="w-full bg-[#fff]">
 			<view
-				class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full fixed bottom-0 left-0 right-0 box-border z-10 bg-[#fff] bottom-[90rpx]">
+				class="intent-submit-bar py-[var(--top-m)] px-[var(--sidebar-m)] w-full fixed bottom-0 left-0 right-0 box-border z-[100] bg-[#fff]">
 				<button hover-class="none"
 					class="!bg-[var(--primary-color)] !text-[#fff] !rounded-lg h-[80rpx] !leading-[80rpx] rounded-[10rpx] !text-[26rpx] font-500 relative z-999"
 					@click="submitOrder">提交并发布需求
@@ -249,7 +249,7 @@
 						</view>
 						<view class="flex flex-wrap flex-1">
 							<view
-								class="text-[24rpx] bg-[#EFFBF1] text-[#00961B] rounded-[5rpx] mb-[20rpx] mr-[20rpx] px-[15rpx] py-[10rpx]"
+								class="text-[24rpx] bg-[var(--primary-color-light,#f6f6f6)] text-[var(--primary-color)] rounded-[5rpx] mb-[20rpx] mr-[20rpx] px-[15rpx] py-[10rpx]"
 								v-for="(selectedItem, index) in selectedCategories" :key="selectedItem.category_id">
 								{{selectedItem.category_name}}
 								<text class="text-[26rpx] ml-[15rpx] nc-iconfont nc-icon-cuohaoV6xx1"
@@ -268,7 +268,7 @@
 					<view class="mb-[24rpx]" v-for="(item,index) in categoryTree" :key="item.category_id">
 						<view class="flex items-center">
 							<view v-if="isCategorySelected(item)"
-								class="nc-iconfont nc-icon-duihaoV6xx-1 text-center leading-[30rpx] rounded-[4rpx] text-[25rpx] w-[30rpx] h-[30rpx] bg-[#00961B] text-[#fff]"
+								class="nc-iconfont nc-icon-duihaoV6xx-1 text-center leading-[30rpx] rounded-[4rpx] text-[25rpx] w-[30rpx] h-[30rpx] bg-[var(--primary-color)] text-[#fff]"
 								@click="toggleCategory(item)">
 							</view>
 							<view v-else
@@ -281,7 +281,7 @@
 						</view>
 						<view class="flex flex-wrap" v-if="item.children && item.children?.length">
 							<view class="mr-[20rpx] text-[26rpx] p-[20rpx] truncate mt-[20rpx] rounded-[10rpx]"
-								:style="{color:isCategorySelected(childItem) ? 'text-[#00961B]' : 'text-[#333333]',backgroundColor: isCategorySelected(childItem) ?'#EFFBF1' : '#F6F6F6'}"
+								:style="{color: isCategorySelected(childItem) ? 'var(--primary-color)' : '#333333', backgroundColor: isCategorySelected(childItem) ? 'var(--primary-color-light, #f6f6f6)' : '#F6F6F6'}"
 								v-for="(childItem,childIndex) in item.children" :key="childItem.category_id"
 								@click="addCategorySingle(childItem)">
 								{{childItem.category_name}}
@@ -291,7 +291,6 @@
 				</view>
 			</view>
 		</u-popup>
-		<tabbar />
 		<!-- 时间选择组件 -->
 		<order-select-time 
 	ref="selectTime" 
@@ -499,24 +498,31 @@
 			selectedAddress.value = formattedAddress
 		}
 
-		// 无论是否有地址，都尝试恢复表单数据
-		// 这确保即使在复杂的跳转流程后也能恢复表单数据
-		const formBackup = (selectAddress && selectAddress.formBackup) || uni.getStorageSync('intent_order_form_backup')
+		// 从地址页返回时恢复已选分类和需求描述。
+		// 不在这里删除备份：redirectTo 可能连续触发 onShow，删掉后第二次会把表单冲空。
+		const storedBackup = uni.getStorageSync('intent_order_form_backup')
+		const callbackBackup = selectAddress && selectAddress.formBackup
+		const expectRestore = uni.getStorageSync('intent_order_expect_restore') || selectAddress || newAddedAddress
+		const formBackup = expectRestore ? (storedBackup || callbackBackup) : null
 		if (formBackup) {
-			console.log('恢复表单数据:', formBackup)
-			// 恢复表单数据
-			formData.value = { ...formData.value, ...formBackup.formData }
-			// 确保数组类型数据正确恢复
-			selectedCategories.value = Array.isArray(formBackup.selectedCategories) ? [...formBackup.selectedCategories] : []
-			selectedSpecialRequirements.value = Array.isArray(formBackup.selectedSpecialRequirements) ? [...formBackup.selectedSpecialRequirements] : []
-			typeIndex.value = formBackup.typeIndex
-
-			// 重新获取特殊需求（因为分类可能有变化）
+			if (formBackup.formData) {
+				formData.value = { ...formData.value, ...formBackup.formData }
+			}
+			if (Array.isArray(formBackup.selectedCategories) && formBackup.selectedCategories.length) {
+				selectedCategories.value = [...formBackup.selectedCategories]
+			}
+			if (Array.isArray(formBackup.selectedSpecialRequirements)) {
+				selectedSpecialRequirements.value = [...formBackup.selectedSpecialRequirements]
+			}
+			if (formBackup.typeIndex === 0 || formBackup.typeIndex === 1) {
+				typeIndex.value = formBackup.typeIndex
+			}
+			if (formBackup.selectedAddress && !addressToUse) {
+				selectedAddress.value = formBackup.selectedAddress
+			}
 			if (selectedCategories.value.length > 0) {
 				getSpecialRequirements()
 			}
-			// 清理备份数据
-			uni.removeStorageSync('intent_order_form_backup')
 		}
 
 		// 如果有地址，更新表单中的地址相关信息
@@ -705,13 +711,15 @@
 		formData: JSON.parse(JSON.stringify(formData.value)) || {},
 		selectedCategories: JSON.parse(JSON.stringify(selectedCategories.value)) || [],
 		selectedSpecialRequirements: JSON.parse(JSON.stringify(selectedSpecialRequirements.value)) || [],
-		typeIndex: typeIndex.value
+		typeIndex: typeIndex.value,
+		selectedAddress: selectedAddress.value ? JSON.parse(JSON.stringify(selectedAddress.value)) : null
 	}
 	
 	console.log('准备保存表单备份:', formBackup)
 	
 	// 存储表单数据到本地，确保复杂跳转后也能恢复
 	uni.setStorageSync('intent_order_form_backup', formBackup)
+	uni.setStorageSync('intent_order_expect_restore', 1)
 
 	uni.setStorage({
 	key: 'selectAddressCallback',
@@ -890,6 +898,8 @@
 
 	// 重置表单数据
 	const resetForm = () => {
+		uni.removeStorageSync('intent_order_form_backup')
+		uni.removeStorageSync('intent_order_expect_restore')
 		// 重置表单基础数据
 		formData.value = {
 			serviceContent: '', // 需求信息描述
@@ -1127,6 +1137,11 @@ const getStamp = (e) => {
 		height: calc(100rpx + var(--top-m) + var(--top-m) + env(safe-area-inset-bottom)) !important;
 	}
 
+	.intent-submit-bar {
+		padding-bottom: calc(20rpx + constant(safe-area-inset-bottom));
+		padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+	}
+
 	.active-style {
 		background-size: 100% 100%;
 	}
@@ -1141,9 +1156,9 @@ const getStamp = (e) => {
 		color:gray
 	}
 	.active-color-style{
-		background-color:#EFFBF1 ;
-		color:#00961B;
-		border-color:#00961B ;
+		background-color: var(--primary-color-light, #f6f6f6);
+		color: var(--primary-color);
+		border-color: var(--primary-color);
 	}
 	.no-active-color-style{
 		background-color:#F8F8F8 ;

@@ -315,17 +315,6 @@
 		}
 	})
 
-	// 主题色处理
-	const themeColor = () => {
-		return {
-			'--primary-color': '#07C160',
-			'--price-text-color': '#EF000C',
-			'--text-color-light6': '#999999',
-			'--page-bg-color': '#F5F5F5',
-			'--top-m': '20rpx',
-			'--rounded-big': '20rpx'
-		}
-	}
 </script>
 
 <style lang="scss" scoped>

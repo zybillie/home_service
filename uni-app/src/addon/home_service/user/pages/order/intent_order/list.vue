@@ -82,9 +82,9 @@
 							<view class="time text-[#F11414]">
 								<text class="time__item">{{ item.timeData?.days }}天</text>
 								<text
-									class="time__item">{{ item.timeData?.hours>10?item.timeData?.hours:'0'+item.timeData?.hours}}:</text>
-								<text class="time__item">{{ item.timeData?.minutes }}:</text>
-								<text class="time__item">{{ item.timeData?.seconds }}</text>
+									class="time__item">{{ pad2(item.timeData?.hours) }}:</text>
+								<text class="time__item">{{ pad2(item.timeData?.minutes) }}:</text>
+								<text class="time__item">{{ pad2(item.timeData?.seconds) }}</text>
 							</view>
 						</u-count-down>
 					</view>
@@ -165,9 +165,9 @@
 									<view class="time text-[var(--primary-color)]">
 										<text class="time__item">{{ item.timeData?.days }}天</text>
 										<text
-											class="time__item">{{ item.timeData?.hours>10?item.timeData?.hours:'0'+item.timeData?.hours}}:</text>
-										<text class="time__item">{{ item.timeData?.minutes }}:</text>
-										<text class="time__item">{{ item.timeData?.seconds }}</text>
+											class="time__item">{{ pad2(item.timeData?.hours) }}:</text>
+										<text class="time__item">{{ pad2(item.timeData?.minutes) }}:</text>
+										<text class="time__item">{{ pad2(item.timeData?.seconds) }}</text>
 									</view>
 								</u-count-down>
 								后，自动关闭报价
@@ -247,6 +247,9 @@
 					class="part"></mescroll-empty>
 			</view>
 		</mescroll-body>
+		<view class="intent-publish-bar">
+			<view class="intent-publish-btn" @click="goPublish">+ 发布需求</view>
+		</view>
 		<pay ref="payRef"></pay>
 		<loading-page :loading="loading"></loading-page>
 	</view>
@@ -315,6 +318,10 @@
 			);
 		}
 	};
+	const pad2 = (n : any) => String(Number(n) || 0).padStart(2, '0')
+	const goPublish = () => {
+		redirect({ url: '/addon/home_service/user/pages/order/intent_order/payment' })
+	}
 	const onChange = (e : any, index) => {
 		orderList.value[index].timeData = e
 	}
@@ -381,5 +388,30 @@
 	}
 	:deep(.mescroll-empty) {
 		margin-top: 0rpx !important;
+	}
+	:deep(.mescroll-body) {
+		padding-bottom: calc(160rpx + env(safe-area-inset-bottom)) !important;
+	}
+	.intent-publish-bar {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 90;
+		background: #fff;
+		padding: 16rpx 32rpx;
+		padding-bottom: calc(16rpx + constant(safe-area-inset-bottom));
+		padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+		box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+	}
+	.intent-publish-btn {
+		height: 80rpx;
+		line-height: 80rpx;
+		text-align: center;
+		border-radius: 12rpx;
+		background: var(--primary-color);
+		color: #fff;
+		font-size: 28rpx;
+		font-weight: 600;
 	}
 </style>

@@ -104,10 +104,20 @@
 			})
 
 		} else if (data.name) {
-			if (uni.getStorageSync('addressInfo')) {
-				Object.assign(formData.value, uni.getStorageSync('addressInfo'))
+			const savedAddress = uni.getStorageSync('addressInfo')
+			if (savedAddress) {
+				Object.assign(formData.value, savedAddress)
 			}
-			formData.value.address = data.name;
+			const pickedName = decodeURIComponent(String(data.name || '')).trim()
+			const filledDetail = String((savedAddress && savedAddress.address) || formData.value.address || '').trim()
+			// 地图回传「我的位置」时保留用户已填写的详细地址
+			if (filledDetail && (pickedName === '我的位置' || pickedName === '')) {
+				formData.value.address = filledDetail
+			} else if (!filledDetail && pickedName === '我的位置') {
+				formData.value.address = ''
+			} else if (pickedName) {
+				formData.value.address = filledDetail || pickedName
+			}
 			getAddress(data.latng);
 			const tempArr = getQueryVariable('latng').split(',');
 			formData.value.lat = tempArr[0];

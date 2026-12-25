@@ -97,9 +97,9 @@
 								<view class="time text-[#F11414]">
 									<text class="time__item">{{ item.intent?.timeData?.days }}天</text>
 									<text
-										class="time__item">{{ item.intent?.timeData?.hours>10?item.intent?.timeData?.hours:'0'+item.intent?.timeData?.hours}}:</text>
-									<text class="time__item">{{ item.intent?.timeData?.minutes }}:</text>
-									<text class="time__item">{{ item.intent?.timeData?.seconds }}</text>
+										class="time__item">{{ pad2(item.intent?.timeData?.hours) }}:</text>
+									<text class="time__item">{{ pad2(item.intent?.timeData?.minutes) }}:</text>
+									<text class="time__item">{{ pad2(item.intent?.timeData?.seconds) }}</text>
 								</view>
 							</u-count-down>
 						</view>
@@ -110,9 +110,9 @@
 								<view class="time text-[#F11414]">
 									<text class="time__item">{{ item.intent?.timeData?.days }}天</text>
 									<text
-										class="time__item">{{ item.intent?.timeData?.hours>10?item.intent?.timeData?.hours:'0'+item.intent?.timeData?.hours}}:</text>
-									<text class="time__item">{{ item.intent?.timeData?.minutes }}:</text>
-									<text class="time__item">{{ item.intent?.timeData?.seconds }}</text>
+										class="time__item">{{ pad2(item.intent?.timeData?.hours) }}:</text>
+									<text class="time__item">{{ pad2(item.intent?.timeData?.minutes) }}:</text>
+									<text class="time__item">{{ pad2(item.intent?.timeData?.seconds) }}</text>
 								</view>
 							</u-count-down>
 						</view>
@@ -283,6 +283,7 @@
 </template>
 
 <script setup lang="ts">
+	const pad2 = (n: any) => String(Number(n) || 0).padStart(2, '0')
 	import themeIcon from '@/addon/home_service/technician/components/theme-icon/theme-icon.vue'
 	import { img, redirect, getToken ,timeStampTurnTime} from '@/utils/common'
 	import { ref, computed, onMounted } from 'vue'

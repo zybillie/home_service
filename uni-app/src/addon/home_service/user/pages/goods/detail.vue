@@ -145,9 +145,9 @@
 				</view>
 				<view class="flex flex-wrap">
 					<view
-						class="bg-[#F6F6F6] rounded-[10rpx] rounded--[10rpx] border-[1px] border-[#F5FFF6] rounded-[4rpx] mr-[24rpx] px-[15rpx] border-solid text-[26rpx] py-[10rpx] !rounded-[8rpx] mt-[24rpx]"
+						class="bg-[#F6F6F6] rounded-[10rpx] rounded--[10rpx] border-[1px] border-[var(--primary-color-light, #f6f6f6)] rounded-[4rpx] mr-[24rpx] px-[15rpx] border-solid text-[26rpx] py-[10rpx] !rounded-[8rpx] mt-[24rpx]"
 						@click="selectSpecPill(item)"
-						:style="{borderColor: item.sku_name == detail.sku_name ? 'var(--primary-color)' : '#F5FFF6',color: item.sku_name == detail.sku_name ? 'var(--primary-color)' : '#333',backgroundColor: item.sku_name == detail.sku_name ? '#F5FFF6' : '#F6F6F6'}"
+						:style="{borderColor: item.sku_name == detail.sku_name ? 'var(--primary-color)' : 'var(--primary-color-light, #f6f6f6)',color: item.sku_name == detail.sku_name ? 'var(--primary-color)' : '#333',backgroundColor: item.sku_name == detail.sku_name ? 'var(--primary-color-light, #f6f6f6)' : '#F6F6F6'}"
 						v-for="(item,index) in detail.skuList">
 						{{ item.sku_name }}
 					</view>
@@ -262,7 +262,7 @@
 								</view>
 								<view class="flex flex-wrap max-h-[60rpx] overflow-hidden">
 									<view
-										class="bg-[#F5FFF6]  rounded--[10rpx] border-[1px] border-[#F5FFF6] rounded-[4rpx] mr-[24rpx] text-[24rpx] px-[15rpx] border-solid py-[10rpx] mt-[15rpx]"
+										class="bg-[var(--primary-color-light, #f6f6f6)]  rounded--[10rpx] border-[1px] border-[var(--primary-color-light, #f6f6f6)] rounded-[4rpx] mr-[24rpx] text-[24rpx] px-[15rpx] border-solid py-[10rpx] mt-[15rpx]"
 										v-for="(item,index) in item.category_name">
 										{{ item.category_name }}
 									</view>
@@ -271,7 +271,7 @@
 								<view class="flex mt-[16rpx] justify-between  w-[50vw]">
 									<view class="flex items-center w-[100%]">
 										<view
-											class="pr-[10rpx] bg-[#F5FFF6] p-[10rpx] !text-[var(--primary-color)] rounded-[5rpx] text-[26rpx] mr-[15rpx]">
+											class="pr-[10rpx] bg-[var(--primary-color-light, #f6f6f6)] p-[10rpx] !text-[var(--primary-color)] rounded-[5rpx] text-[26rpx] mr-[15rpx]">
 											{{t('userEvaluate')}}
 										</view>
 										<view
@@ -300,7 +300,7 @@
 					<view class="my-[15rpx]">
 						<u-scroll-list :indicator="false">
 							<view v-for="(item, index) in recommendPackages" :key="index"
-								class="mr-[30rpx] bg-[#F5FFF6] p-[24rpx] rounded-lg">
+								class="mr-[30rpx] bg-[var(--primary-color-light, #f6f6f6)] p-[24rpx] rounded-lg">
 								<view class="flex w-[400rpx] items-center ">
 									<view class="font-bold text-[32rpx] leading-[1.5] truncate mr-[5rpx] max-w-[260rpx]">{{item.card_name}}
 									</view>
@@ -1489,9 +1489,9 @@
 	.hs-coupon-tag {
 		flex-shrink: 0;
 		font-size: 22rpx;
-		color: #FF4D2D;
-		border: 1rpx solid #FFB3A6;
-		background: #FFF5F2;
+		color: var(--primary-color);
+		border: 1rpx solid var(--primary-color);
+		background: var(--primary-color-light, #f6f6f6);
 		border-radius: 6rpx;
 		padding: 4rpx 10rpx;
 		line-height: 1.3;
@@ -1584,7 +1584,7 @@
 		margin-right: 20rpx;
 		font-size: 24rpx;
 		color: #fff;
-		background: #FF4D2D;
+		background: var(--primary-color);
 		border-radius: 28rpx;
 		padding: 10rpx 22rpx;
 	}

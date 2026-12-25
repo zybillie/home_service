@@ -8,7 +8,7 @@
 					<text class="wsf-cat-city__arrow">▾</text>
 				</view>
 				<view class="wsf-cat-search-box">
-					<image class="wsf-cat-search-ico" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C27F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E" mode="aspectFit" />
+					<view class="wsf-cat-search-ico"></view>
 					<input
 						class="wsf-cat-search-ipt"
 						type="text"
@@ -110,7 +110,7 @@
 			<text class="wsf-cat-float-tip__close" @click="showWsfFloatTip = false">×</text>
 		</view>
 		<view v-if="catConfig.show_cart_fab !== false" class="wsf-cat-cart-fab" @click="redirect({ url: '/addon/home_service/user/pages/order/list' })">
-			<image class="wsf-cat-cart-fab__ico" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C27F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L21 7H6'/%3E%3C/svg%3E" mode="aspectFit" />
+			<view class="wsf-cat-cart-fab__ico"></view>
 		</view>
 		<!-- 原生 tabBar 已接管用户端底部菜单 -->
 	</view>
@@ -1295,7 +1295,7 @@
 	flex: 1;
 	height: 68rpx;
 	background: #FFFFFF;
-	border: 2rpx solid #00C27F;
+	border: 2rpx solid var(--primary-color);
 	border-radius: 999rpx;
 	padding: 0 24rpx;
 	display: flex;
@@ -1307,6 +1307,9 @@
 	height: 30rpx;
 	flex-shrink: 0;
 	display: block;
+	background-color: var(--primary-color);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .wsf-cat-search-ipt {
 	flex: 1;
@@ -1322,19 +1325,24 @@
 	flex: 1;
 	white-space: nowrap;
 	width: 0;
+	min-width: 0;
+	padding-right: 8rpx;
+	box-sizing: border-box;
+	overflow: hidden;
 }
 .wsf-cat-l1-row {
 	display: inline-flex;
 	align-items: flex-start;
-	gap: 18rpx;
-	padding-right: 16rpx;
+	gap: 6rpx;
+	padding-right: 20rpx;
 }
 .wsf-cat-l1-item {
 	display: inline-flex;
 	flex-direction: column;
 	align-items: center;
-	width: 124rpx;
+	width: 112rpx;
 	gap: 8rpx;
+	flex-shrink: 0;
 }
 .wsf-cat-l1-ico-wrap {
 	width: 88rpx;
@@ -1348,7 +1356,7 @@
 	overflow: hidden;
 }
 .wsf-cat-l1-ico-wrap--active {
-	border-color: #00C27F;
+	border-color: var(--primary-color);
 }
 .wsf-cat-l1-ico {
 	width: 68rpx;
@@ -1359,7 +1367,7 @@
 	border-radius: 999rpx;
 }
 .wsf-cat-l1-label--active {
-	background: #00C27F;
+	background: var(--primary-color);
 }
 .wsf-cat-l1-label__text {
 	font-size: 22rpx;
@@ -1371,14 +1379,17 @@
 	font-weight: 600;
 }
 .wsf-cat-expand-btn {
-	width: 56rpx;
+	width: 64rpx;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	padding-left: 8rpx;
+	padding-left: 10rpx;
 	border-left: 1rpx solid rgba(0, 0, 0, 0.06);
 	flex-shrink: 0;
+	position: relative;
+	z-index: 3;
+	background: #fff;
 }
 .wsf-cat-expand-btn__text {
 	font-size: 22rpx;
@@ -1435,8 +1446,8 @@
 	color: #333333;
 }
 .wsf-cat-drawer__item--active {
-	background: #E8F9F2;
-	color: #00A86B;
+	background: var(--primary-color-light, #f6f6f6);
+	color: var(--primary-color);
 	font-weight: 600;
 }
 .wsf-cat-body {
@@ -1475,7 +1486,7 @@
 	width: 6rpx;
 	height: 36rpx;
 	border-radius: 0 6rpx 6rpx 0;
-	background: #00C27F;
+	background: var(--primary-color);
 }
 .wsf-cat-left-badge {
 	background: linear-gradient(90deg, #FF5A36 0%, #FF3B30 100%);
@@ -1561,7 +1572,7 @@
 }
 .wsf-cat-float-tip__link {
 	font-size: 21rpx;
-	color: #00DF8E;
+	color: var(--primary-color);
 	font-weight: 600;
 	white-space: nowrap;
 	flex-shrink: 0;
@@ -1582,8 +1593,8 @@
 	height: 80rpx;
 	border-radius: 50%;
 	background: #FFFFFF;
-	border: 2rpx solid #00C27F;
-	box-shadow: 0 6rpx 16rpx rgba(0, 194, 127, 0.16);
+	border: 2rpx solid var(--primary-color);
+	box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.08);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -1592,6 +1603,9 @@
 	width: 40rpx;
 	height: 40rpx;
 	display: block;
+	background-color: var(--primary-color);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L21 7H6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L21 7H6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* ====== 轻喜到家 1:1 全部商品/分类页 ====== */

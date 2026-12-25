@@ -89,9 +89,9 @@
 						<view class="flex flex-col items-center bg-[#F6F6F6] px-[5rpx] py-[30rpx] rounded-[50rpx]">
 							<view class="text-[24rpx]">
 								<view class="text-center mb-[5rpx]">
-									{{item.distance}}
+									{{ formatDistance(item.distance) }}
 								</view>
-								<view class="text-center">
+								<view class="text-center" v-if="hasDistance(item.distance)">
 									km
 								</view>
 							</view>
@@ -230,6 +230,9 @@
 </template>
 
 <script setup lang="ts">
+	const hasDistance = (d: any) => d !== null && d !== undefined && String(d).trim() !== ''
+	const formatDistance = (d: any) => hasDistance(d) ? d : '--'
+
 	import { img, redirect, getToken } from '@/utils/common'
 	import { ref, computed, onMounted } from 'vue'
 	import useSystemStore from '@/stores/system';

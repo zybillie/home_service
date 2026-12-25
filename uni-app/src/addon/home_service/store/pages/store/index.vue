@@ -23,7 +23,7 @@
 						</view>
 					</view>
 					<view class="flex">
-						<text class="text-[26rpx] text-[#999999] truncate w-[450rpx]">{{storeInfo.full_address}}{{storeInfo.full_address}}{{storeInfo.full_address}}{{storeInfo.full_address}}{{storeInfo.full_address}}</text>
+						<text class="text-[26rpx] text-[#999999] truncate w-[450rpx]">{{storeInfo.full_address}}</text>
 						<!-- <view class="bg-[#F4F9FF] text-[22rpx] p-[10rpx] rounded-[10rpx] px-[15rpx] mr-[15rpx]">
 							保洁服务
 						</view>

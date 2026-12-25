@@ -42,7 +42,7 @@
 					class="w-[100vw] ml-[-20rpx] h-[25rpx] bg-[#f6f6f6] mb-[-12rpx] mt-[10rpx] rounded-tl-xl rounded-tr-xl">
 			</view>
 		</view>
-		<view class="mescroll-box bg-[#f8f8f8]">
+		<view class="mescroll-box bg-[#f8f8f8] tech-hall-list">
 			<mescroll-body ref="mescrollRef" :top="listTop" :down="{ use: false }" @init="mescrollInit"
 						   @up="getListFn">
 				<view class="bg-[#fff] my-[20rpx] mx-[20rpx] rounded-[16rpx] p-[20rpx]" @click.stop="grabOrderFn(item)"
@@ -55,7 +55,8 @@
 							<view class="flex items-center" v-if="statusIndex == 2">
 								<image :src="img('addon/home_service/intent//qiangdan.png')" class="w-[80rpx] h-[30rpx] p-[5rpx]  mr-[5rpx]" mode="aspectFit"></image>
 							</view>
-							<order-service-mode :order="item" class="mr-[12rpx]" />
+							<order-service-mode v-if="statusIndex != 1" :order="item" class="mr-[12rpx]" />
+							<view v-else class="tech-bid-tag mr-[12rpx]">竞价</view>
 							<view class="text-[28rpx]" v-if="statusIndex == 0">
 								{{item.reserve_service_time}}
 							</view>
@@ -71,7 +72,7 @@
 						</view>
 						<view v-else>
 							<view >
-								<view class="text-[26rpx]" v-if="item.type == 'bid'" :class="[{'text-[#FF0000]':item.status == 'bidding'},{'text-[#999]':item.status == 'close'},
+								<view class="text-[26rpx]" v-if="statusIndex == 1 || item.type == 'bid'" :class="[{'text-[#FF0000]':item.status == 'bidding'},{'text-[#999]':item.status == 'close'},
 									{'text-[var(--primary-color)]':item.status == 'signed'},{'text-[#999999]':item.status == 'cancel'}]">
 									{{item.status_name}}
 								</view>
@@ -640,5 +641,25 @@
 		background: #ff3b30;
 		border-radius: 16rpx;
 		box-sizing: border-box;
+	}
+</style>
+
+<style lang="scss">
+	.tech-bid-tag {
+		display: inline-flex;
+		align-items: center;
+		font-size: 22rpx;
+		line-height: 32rpx;
+		padding: 2rpx 14rpx;
+		border-radius: 8rpx;
+		color: #fff;
+		background: var(--primary-color);
+		white-space: nowrap;
+	}
+	.tech-hall-list :deep(.mescroll-body) {
+		padding-bottom: calc(140rpx + env(safe-area-inset-bottom)) !important;
+	}
+	.tech-hall-list button {
+		position: relative;
 	}
 </style>

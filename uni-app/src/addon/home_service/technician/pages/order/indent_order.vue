@@ -4,7 +4,7 @@
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
 		<template v-if="!loading">
-			<view v-if="detail" class="bg-[#f7f7f7] min-h-screen overflow-hidden">
+			<view v-if="detail" class="bg-[#f7f7f7] min-h-screen overflow-hidden pb-[220rpx]">
                 <!-- #ifdef H5 -->
 				<view class="h-[800rpx] w-full">
                     <template v-if="systemStore.mapConfig.map_type == 'tencent'">
@@ -84,9 +84,9 @@
 						</view>
 					</view>
 					<view class="flex w-[100%]">
-						<view class="flex flex-col w-[100%] p-[20rpx] box-border rounded-lg my-[20rpx]" :style="{backgroundImage:'url(' + img('/addon/home_service/intent/map-bg.png') + ')'}">
+						<view class="hs-intent-addr flex flex-col w-[100%] p-[20rpx] box-border rounded-lg my-[20rpx]">
 							<view class="flex items-center justify-between">
-								<image :src="img('/addon/home_service/intent/address-icon.png')" mode="" class="w-[46rpx] h-[46rpx]  mr-[20rpx]"></image>
+								<view class="hs-intent-addr__pin mr-[20rpx]"></view>
 								<view
 									class="flex-1 text-[28rpx] mt-[10rpx]  leading-[1.5] w-[70%]">
 									<view class="truncate text-[30rpx]">
@@ -805,4 +805,28 @@ const limitDecimalPlaces = () => {
         width: 100%;
         height: 800rpx;
     }
+
+	.hs-intent-addr {
+		background: linear-gradient(90deg, var(--primary-color-light, #f6f6f6) 0%, #ffffff 100%);
+	}
+	.hs-intent-addr__pin {
+		width: 46rpx;
+		height: 46rpx;
+		border-radius: 50%;
+		background: var(--primary-color);
+		position: relative;
+		flex-shrink: 0;
+	}
+	.hs-intent-addr__pin::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 42%;
+		width: 14rpx;
+		height: 14rpx;
+		margin-left: -7rpx;
+		margin-top: -7rpx;
+		border-radius: 50%;
+		background: #fff;
+	}
 </style>

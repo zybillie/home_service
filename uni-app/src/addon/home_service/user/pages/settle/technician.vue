@@ -1,5 +1,15 @@
 <template>
-	<view class="bg-[#fff] min-h-screen overflow-hidden" v-if="!loading" :style="themeColor()">
+	<view class="bg-[#fff] min-h-screen overflow-hidden" v-if="!loading && approvedTechnician" :style="themeColor()">
+		<view class="flex flex-col items-center px-[40rpx] pt-[160rpx]">
+			<image class="w-[220rpx] h-[220rpx]" mode="aspectFit" :src="img('addon/home_service/user/settle/submit-success.png')"></image>
+			<view class="text-[40rpx] text-gray-800 mt-[40rpx] mb-[24rpx]">申请已通过</view>
+			<view class="text-[26rpx] text-[#999] text-center leading-[1.6]">您已是认证师傅，无需重复提交入驻申请</view>
+			<button hover-class="none"
+				class="!bg-[var(--primary-color)] !text-[#fff] h-[80rpx] leading-[80rpx] rounded-[12rpx] text-[28rpx] mt-[60rpx] w-[80%]"
+				@click="enterTechnician">进入师傅端</button>
+		</view>
+	</view>
+	<view class="bg-[#fff] min-h-screen overflow-hidden" v-else-if="!loading" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
@@ -176,6 +186,7 @@
 	import { onLoad, onShow } from '@dcloudio/uni-app'
 	import { getSettleCategoryList } from '@/addon/home_service/user/api/settle'
 	import { getTechnicianApply } from '@/addon/home_service/user/api/settle'
+	import { getTechnicianInfo } from '@/addon/home_service/technician/api/technician'
 	import { topTabar } from '@/utils/topTabbar';
 	// 系统状态管理
 	const topTabarObj = topTabar()
@@ -230,22 +241,45 @@
 		})
 	}
 	const sbumitStatus = ref(0)
+	const approvedTechnician = ref(false)
+	const enterTechnician = () => {
+		redirect({ url: '/addon/home_service/technician/pages/index', mode: 'reLaunch' })
+	}
+	const markApprovedIfTechnician = () => {
+		return getTechnicianInfo({}).then((res: any) => {
+			const data = res && res.data
+			if (data && !Array.isArray(data) && (data.id || data.technician_id || data.member_id || data.real_name)) {
+				approvedTechnician.value = true
+				return true
+			}
+			return false
+		}).catch(() => false)
+	}
 	const getTechnicianApplyFn = () => {
 		loading.value = true;
 		getTechnicianApply().then((res) => {
-			sbumitStatus.value = res.data.audit_status
-			if (sbumitStatus.value == 0 || sbumitStatus.value == 1 || sbumitStatus.value == -1) {
-				setTimeout(() => {
-					loading.value = false;
-				}, 1000)
-				redirect({ url: '/addon/home_service/user/pages/settle/submit_success', mode: 'reLaunch', param: { status: sbumitStatus.value, formType: 'technician' } })
+			const data = res && res.data ? res.data : {}
+			sbumitStatus.value = data.audit_status
+			if (Number(sbumitStatus.value) === 1) {
+				approvedTechnician.value = true
+				loading.value = false
+				return
 			}
-			setTimeout(() => {
-				loading.value = false;
-			}, 1000)
+			markApprovedIfTechnician().then((ok) => {
+				if (ok) {
+					loading.value = false
+					return
+				}
+				if (sbumitStatus.value == 0 || sbumitStatus.value == -1) {
+					redirect({ url: '/addon/home_service/user/pages/settle/submit_success', mode: 'reLaunch', param: { status: sbumitStatus.value, formType: 'technician' } })
+				}
+				loading.value = false
+			})
 		}).catch(() => {
-			// 未提交过入驻申请等情况：留在入驻页，避免未处理的 Promise 拒绝
-			loading.value = false
+			// 未提交过入驻申请：若账号已是认证师傅，展示通过态
+			markApprovedIfTechnician().finally(() => {
+				loading.value = false
+			})
 		})
 	}
 	onLoad(() => {

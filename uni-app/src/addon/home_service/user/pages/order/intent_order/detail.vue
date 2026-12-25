@@ -14,11 +14,11 @@
 					<!-- #endif -->
 					<view class="flex items-baseline flex-col text-[#fff] my-[10rpx]">
 						<text class="font-bold text-[38rpx] ">{{ t('order') }}{{ detail?.status_name}}</text>
-						<text class="text-[24rpx] mt-[25rpx]" v-if="detail.status == 'bidding'">服务需求提交发布，等待师傅报价</text>
+						<text class="text-[24rpx] mt-[25rpx]" v-if="detail.status == 'bidding' && hasQuotes">已有师傅报价，请对比选择合适师傅</text>
+						<text class="text-[24rpx] mt-[25rpx]" v-else-if="detail.status == 'bidding'">服务需求提交发布，等待师傅报价</text>
 						<text class="text-[24rpx] mt-[25rpx]" v-if="detail.status == 'close'">订单已关闭</text>
 						<text class="text-[24rpx] mt-[25rpx]" v-if="detail.status == 'cancel'">订单已取消</text>
 						<text class="text-[24rpx] mt-[25rpx]" v-if="detail.status == 'signed'">签约成功！师傅将按约定提供服务</text>
-						<text class="text-[24rpx] mt-[25rpx]" v-if="detail.status == 'bidding'">服务需求提交发布，等待师傅报价</text>
 						<text class="text-[24rpx] mt-[25rpx]" v-if="detail.status == 'grabbing'">抢单进行中，师傅正在火速响应</text>
 						<text class="text-[24rpx] mt-[25rpx]" v-if="detail.status == 'wait_pay'">请先支付订单</text>
 					</view>
@@ -68,9 +68,9 @@
 							</view>
 						</view>
 						<view class="flex w-[100%]">
-							<view class="flex flex-col w-[100%] border-box rounded-lg my-[20rpx] p-[20rpx] box-border" :style="{backgroundImage:'url(' + img('/addon/home_service/intent/map-bg.png') + ')'}">
+							<view class="hs-intent-addr flex flex-col w-[100%] border-box rounded-lg my-[20rpx] p-[20rpx] box-border">
 								<view class="flex items-center justify-between">
-									<image :src="img('/addon/home_service/intent/address-icon.png')" mode="" class="w-[46rpx] h-[46rpx]  mr-[20rpx]"></image>
+									<view class="hs-intent-addr__pin mr-[20rpx]"></view>
 									<view
 										class="flex-1 text-[28rpx] mt-[10rpx]  leading-[1.5] w-[70%]">
 										<view class="truncate text-[30rpx]">
@@ -94,7 +94,7 @@
 								</text>
 							</view>
 							<view class="text-[28rpx] leading-[1.5]">
-								{{ detail.taker_name }}  {{ detail.taker_mobile }}
+								{{ detail.taker_name }}  {{ maskMobile(detail.taker_mobile) }}
 							</view>
 						</view>
 						<view class="flex mt-[10rpx] items-center">
@@ -395,6 +395,17 @@
 			phoneNumber: e,
 		});
 	}
+	const maskMobile = (mobile: any) => {
+		const s = String(mobile || '')
+		if (/^\d{11}$/.test(s)) return s.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2')
+		if (s.length >= 7) return s.slice(0, 3) + '****' + s.slice(-4)
+		return s
+	}
+	const hasQuotes = computed(() => {
+		const list = detail.value && (detail.value.item_list || detail.value.item)
+		if (Array.isArray(list) && list.length > 0) return true
+		return Array.isArray(childList.value) && childList.value.length > 0
+	})
 	const childList = ref([])
 	const getIntentChildListFn = () =>{
 		let params = {
@@ -542,5 +553,29 @@
 		background: #ffffff !important;
 		border-color: #d0d0d0 !important;
 		color: #666666 !important;
+	}
+
+	.hs-intent-addr {
+		background: linear-gradient(90deg, var(--primary-color-light, #f6f6f6) 0%, #ffffff 100%);
+	}
+	.hs-intent-addr__pin {
+		width: 46rpx;
+		height: 46rpx;
+		border-radius: 50%;
+		background: var(--primary-color);
+		position: relative;
+		flex-shrink: 0;
+	}
+	.hs-intent-addr__pin::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 42%;
+		width: 14rpx;
+		height: 14rpx;
+		margin-left: -7rpx;
+		margin-top: -7rpx;
+		border-radius: 50%;
+		background: #fff;
 	}
 </style>

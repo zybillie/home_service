@@ -4,7 +4,7 @@
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
 		<template v-if="!loading">
-			<view v-if="detail" class="bg-[#f7f7f7] min-h-screen overflow-hidden">
+			<view v-if="detail && detail.order_id" class="bg-[#f7f7f7] min-h-screen overflow-hidden">
                 <!-- #ifdef H5 -->
 				<view class="h-[800rpx] w-full">
                     <template v-if="systemStore.mapConfig.map_type == 'tencent'">
@@ -197,8 +197,8 @@
 				<u-empty :icon="img('static/resource/images/order_empty.png')" :text="t('orderInfoNotObtained')" />
 			</view>
 
-			<!-- 提交按钮 -->
-			<view class="w-full footer bg-[#fff]">
+			<!-- 提交按钮：无有效订单时隐藏 -->
+			<view class="w-full footer bg-[#fff]" v-if="detail && detail.order_id">
 				<view
 					class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] fixed bottom-0 left-0 right-0 box-border">
 					<button hover-class="none"

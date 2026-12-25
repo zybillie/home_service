@@ -12,7 +12,7 @@
 				<text class="text-[28rpx] font-bold text-[#111] ml-[12rpx]">{{ modeInfo.isQuote ? '报价 / 增项' : '增项服务' }}</text>
 			</view>
 			<view class="text-[24rpx] leading-[36rpx] mt-[10rpx]" :class="modeInfo.isQuote ? 'text-[var(--primary-color)]' : 'text-[#666]'">
-				{{ modeInfo.isQuote ? '预约 / 上门报价订单：请上门检测后按下方参考价目向客户报价，客户确认后再施工。' : '一口价订单明码标价，按所选规格结算；增项仅限客户现场确认的额外增项。' }}
+				{{ modeInfo.kind === 'card' ? '次卡订单：按客户已购次卡核销，按所选规格结算；增项仅限客户现场确认的额外增项。' : (modeInfo.isQuote ? '预约 / 上门报价订单：请上门检测后按下方参考价目向客户报价，客户确认后再施工。' : '一口价订单明码标价，按所选规格结算；增项仅限客户现场确认的额外增项。') }}
 			</view>
 		</view>
 		<!-- 参考价目：商品配置的增项（点选可快速填入名称与参考价） -->
