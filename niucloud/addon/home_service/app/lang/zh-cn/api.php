@@ -52,6 +52,9 @@ return [
 
     /*********************************************  策略 ****************************************************/
     'HOME_SERVICE_CITY_STRATEGY_IS_EXIST' => '当前城市策略已存在！！',
+    'HOME_SERVICE_CITY_STRATEGY_WAY_INVALID' => '城市策略计算方式不合法，仅支持 + 或 *',
+    'HOME_SERVICE_CITY_STRATEGY_VALUE_INVALID' => '城市策略数值必须大于0',
+    'HOME_SERVICE_ORDER_CROSS_CITY_NOT_ALLOWED' => '不可跨城抢单',
 
     /*********************************************  技师休息 ****************************************************/
     'HOME_SERVICE_REST_DATE_NOT_EMPTY' => '休息时间不能为空',

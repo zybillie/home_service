@@ -45,6 +45,10 @@ class  CoreGrabOrderService extends BaseCoreService
             ['o.is_grab', '=', 1],
             ['o.order_status', '=', OrderDict::WAIT_DISPATCH],
         ];
+        // 同城筛选条件
+        if (!empty($where['taker_city']) && (int)$where['taker_city'] > 0) {
+            $condition[] = ['o.taker_city', '=', (int)$where['taker_city']];
+        }
         // 分类筛选条件
         if (isset($where['category_ids'])) {
             $categoryIds = is_array($where['category_ids']) ? $where['category_ids'] : explode(',', $where['category_ids']);
@@ -76,9 +80,13 @@ class  CoreGrabOrderService extends BaseCoreService
      */
     public function getPage(array $where, $site_id = 0)
     {
-        $field = 'order_id, order_no,site_id,store_id, order_status, create_time, order_money, pay_money, taker_longitude, taker_latitude, member_message, buy_type, reserve_service_time_stamp, taker_address, taker_full_address';
+        $field = 'order_id, order_no,site_id,store_id, order_status, create_time, order_money, pay_money, taker_city, taker_longitude, taker_latitude, member_message, buy_type, reserve_service_time_stamp, taker_address, taker_full_address';
         $order = 'create_time desc';
-        $search_model = $this->model->where([['site_id', '=', $site_id], ['pay_time', '>', 0], ['store_id', '=', 0], ['order_status', '=', OrderDict::DISPATCH]])
+        $baseWhere = [['site_id', '=', $site_id], ['pay_time', '>', 0], ['store_id', '=', 0], ['order_status', '=', OrderDict::DISPATCH]];
+        if (!empty($where['taker_city']) && (int)$where['taker_city'] > 0) {
+            $baseWhere[] = ['taker_city', '=', (int)$where['taker_city']];
+        }
+        $search_model = $this->model->where($baseWhere)
             ->withSearch(['order_status', 'category_ids', 'is_grab'], $where)
             ->field($field)
             ->with(['item' => function ($query) {

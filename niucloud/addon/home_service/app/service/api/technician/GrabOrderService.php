@@ -51,6 +51,10 @@ class GrabOrderService extends BaseApiService
     public function grabCategory()
     {
         $where['category_ids'] = $this->technician_info['category_id'] ?? '';
+        $techCityId = (int)($this->technician_info['city_id'] ?? 0);
+        if ($techCityId > 0) {
+            $where['taker_city'] = $techCityId;
+        }
         return (new CoreGrabOrderService)->grabCategory($where, $this->site_id);
     }
 
@@ -67,6 +71,10 @@ class GrabOrderService extends BaseApiService
         if (empty($where['lat']) && !empty($this->technician_info['lat'])) { $where['lat'] = $this->technician_info['lat']; }
         if (empty($where['lng']) && !empty($this->technician_info['lng'])) { $where['lng'] = $this->technician_info['lng']; }
         $where['is_grab'] = GoodsDict::GRAB_MODE_BOTH . ',' . GoodsDict::GRAB_MODE_TECHNICIAN;
+        $techCityId = (int)($this->technician_info['city_id'] ?? 0);
+        if ($techCityId > 0) {
+            $where['taker_city'] = $techCityId;
+        }
         $list = (new CoreGrabOrderService)->getPage($where, $this->site_id);
         foreach ($list['data'] as &$team) {
             $team['technician_commission'] = (new CoreOrderCommissionService)->computeTechnicianCommission($team['site_id'], $this->technician_info['id'], $team['store_id'], $team['order_money']);
@@ -110,7 +118,7 @@ class GrabOrderService extends BaseApiService
         $lock = CoreGrabLockService::acquire('grab:order:' . (int)$orderId, 5, 'HOME_SERVICE_ORDER_GRAB_FAILED');
         try {
         $order = $this->model
-            ->where('order_id', $orderId) // 简化查询条件
+            ->where([['order_id', '=', $orderId], ['site_id', '=', $this->site_id]])
             ->with(['item' => function ($query) {
                 $query->field('order_id, is_force_clock_in, is_force_departure');
             }])
@@ -127,6 +135,7 @@ class GrabOrderService extends BaseApiService
         try {
             $updateResult = $this->model
                 ->where('order_id', $orderId)
+                ->where('site_id', $this->site_id)
                 ->where('order_status', OrderDict::WAIT_DISPATCH) // 确保状态未变
                 ->where('technician_id', 0) // 确保未被其他技师抢单
                 ->where('store_id', 0) // 确保未被门店接单
@@ -176,6 +185,11 @@ class GrabOrderService extends BaseApiService
             !empty($order->store_id);
         if ($invalid) {
             throw new CommonException('HOME_SERVICE_ORDER_IS_NOT_GRAB');
+        }
+        $techCityId = (int)($this->technician_info['city_id'] ?? 0);
+        $orderCityId = (int)($order->taker_city ?? 0);
+        if ($techCityId > 0 && $orderCityId !== $techCityId) {
+            throw new CommonException('HOME_SERVICE_ORDER_CROSS_CITY_NOT_ALLOWED');
         }
     }
 

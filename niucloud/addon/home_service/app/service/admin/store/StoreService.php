@@ -90,7 +90,7 @@ class StoreService extends BaseAdminService
         $account_stats = (new StoreAccountService)->batchGetStats($this->site_id, $StoreIds);
         foreach ($list['data'] as &$datum) {
             $storeId = $datum['store_id'];
-            $datum['technician_count'] = (new StoreTechnicianService)->getCount(['store_id' => $storeId]);
+            $datum['technician_count'] = (new StoreTechnicianService)->getCount(['store_id' => $storeId, 'site_id' => $this->site_id]);
             $datum['time_service_process_total_count'] = $orderTimeStatsMap[$storeId]['service_process_total_count'] ?? 0;
             $datum['time_total_order_money'] = $orderTimeStatsMap[$storeId]['total_order_money'] ?? 0;
             $datum['total_pending_settlement_money'] = $account_stats[$storeId]['total_pending_settlement_money'] ?? 0;

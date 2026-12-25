@@ -54,7 +54,12 @@ class GrabOrderService extends BaseApiService
      */
     public function grabCategory()
     {
-        return (new CoreGrabOrderService)->grabCategory([], $this->site_id);
+        $where = [];
+        $storeCityId = (int)($this->store_info['city_id'] ?? 0);
+        if ($storeCityId > 0) {
+            $where['taker_city'] = $storeCityId;
+        }
+        return (new CoreGrabOrderService)->grabCategory($where, $this->site_id);
     }
 
 
@@ -67,6 +72,10 @@ class GrabOrderService extends BaseApiService
     {
         $where['category_ids'] = ($where['category_id'] === 'all') ? '' : $where['category_id'] ?? '';
         $where['is_grab'] = GoodsDict::GRAB_MODE_BOTH . ',' . GoodsDict::GRAB_MODE_STORE;
+        $storeCityId = (int)($this->store_info['city_id'] ?? 0);
+        if ($storeCityId > 0) {
+            $where['taker_city'] = $storeCityId;
+        }
         $list = (new CoreGrabOrderService)->getPage($where, $this->site_id);
         foreach ($list['data'] as &$team) {
             $team['store_commission'] = bcmul($team['order_money'], bcmul($this->store_info['service_ratio'], 0.01, 2), 2);
@@ -108,7 +117,7 @@ class GrabOrderService extends BaseApiService
         $lock = CoreGrabLockService::acquire('grab:order:' . (int)$orderId, 5, 'HOME_SERVICE_ORDER_GRAB_FAILED');
         try {
         $order = $this->model
-            ->where('order_id', $orderId) // 简化查询条件
+            ->where([['order_id', '=', $orderId], ['site_id', '=', $this->site_id]])
             ->findOrEmpty();
         if ($order->isEmpty()) {
             throw new CommonException('ORDER_NOT_EXIST');
@@ -126,6 +135,7 @@ class GrabOrderService extends BaseApiService
         try {
             $updateResult = $this->model
                 ->where('order_id', $orderId)
+                ->where('site_id', $this->site_id)
                 ->where('order_status', StoreOrderDict::WAIT_DISPATCH) // 确保状态未变
                 ->where('technician_id', 0) // 确保未被技师抢单
                 ->where('store_id', 0) // 确保未被其他门店抢单
@@ -160,6 +170,11 @@ class GrabOrderService extends BaseApiService
             !empty($order->store_id);
         if ($invalid) {
             throw new CommonException('HOME_SERVICE_ORDER_IS_NOT_GRAB');
+        }
+        $storeCityId = (int)($this->store_info['city_id'] ?? 0);
+        $orderCityId = (int)($order->taker_city ?? 0);
+        if ($storeCityId > 0 && $orderCityId !== $storeCityId) {
+            throw new CommonException('HOME_SERVICE_ORDER_CROSS_CITY_NOT_ALLOWED');
         }
     }
 

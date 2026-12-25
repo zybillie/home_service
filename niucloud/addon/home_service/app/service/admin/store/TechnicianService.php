@@ -16,6 +16,7 @@ use addon\home_service\app\dict\technician\TechnicianDict;
 use addon\home_service\app\service\core\store\CoreTechnicianService;
 use core\base\BaseAdminService;
 use addon\home_service\app\model\store\StoreTechnician;
+use addon\home_service\app\model\technician\Technician;
 use core\exception\AdminException;
 
 
@@ -91,8 +92,15 @@ class TechnicianService extends BaseAdminService
      */
     public function getCount($where)
     {
-        $count = $this->model->withSearch(["store_id"], $where)->where([['site_id', '=', $this->site_id], ['status', '=', 1]])->count();
-        return $count;
+        $siteId = $where['site_id'] ?? $this->site_id;
+        $condition = [
+            ['site_id', '=', $siteId],
+            ['status', 'in', [(string)TechnicianDict::ON, (string)TechnicianDict::OFF]],
+        ];
+        if (isset($where['store_id']) && $where['store_id'] !== '') {
+            $condition[] = ['store_id', '=', (int)$where['store_id']];
+        }
+        return (new Technician())->where($condition)->count();
     }
 
 

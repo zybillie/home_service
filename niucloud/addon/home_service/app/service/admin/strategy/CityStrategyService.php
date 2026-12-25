@@ -26,10 +26,27 @@ use think\Model;
 class CityStrategyService extends BaseAdminService
 {
 
+    const VALID_WAYS = ['+', '*'];
+
     public function __construct()
     {
         parent::__construct();
         $this->model = new CityStrategy();
+    }
+
+    /**
+     * 校验城市策略计算方式与数值
+     * @param array $data
+     */
+    private function validateStrategyData(array $data): void
+    {
+        $way = $data['way'] ?? '';
+        if (!in_array($way, self::VALID_WAYS, true)) {
+            throw new CommonException('HOME_SERVICE_CITY_STRATEGY_WAY_INVALID');
+        }
+        if (!isset($data['value']) || !is_numeric($data['value']) || (float)$data['value'] <= 0) {
+            throw new CommonException('HOME_SERVICE_CITY_STRATEGY_VALUE_INVALID');
+        }
     }
 
 
@@ -91,6 +108,7 @@ class CityStrategyService extends BaseAdminService
      */
     public function add(array $data)
     {
+        $this->validateStrategyData($data);
         $strategy_info = $this->getWhereInfo([['city_id', '=', $data['city_id']]]);
         if (empty($strategy_info)) {
             $data['site_id'] = $this->site_id;
@@ -111,6 +129,7 @@ class CityStrategyService extends BaseAdminService
      */
     public function edit(int $id, array $data)
     {
+        $this->validateStrategyData($data);
         $this->model->where([['id', '=', $id], ['site_id', '=', $this->site_id]])->update($data);
         return true;
     }

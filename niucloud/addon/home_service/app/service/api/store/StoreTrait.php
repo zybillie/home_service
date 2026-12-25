@@ -24,7 +24,7 @@ trait StoreTrait
             return;
         }
         $this->store_info = (new Store())
-            ->field('store_id,site_id,member_id,mobile,is_default,store_name,headimg,service_ratio')
+            ->field('store_id,site_id,member_id,mobile,is_default,store_name,headimg,service_ratio,province_id,city_id,district_id')
             ->where([
                 ['member_id', '=', $this->member_id],
                 ['site_id', '=', $this->site_id],
