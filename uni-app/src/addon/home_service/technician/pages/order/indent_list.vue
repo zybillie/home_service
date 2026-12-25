@@ -4,19 +4,19 @@
 		<u-navbar title="一键下单" bgColor="#111" :placeholder="true" :titleStyle="{ color:'#fff'}" leftIconColor="#fff" @leftClick="leftCilick">
 		</u-navbar>
 		<!-- #endif -->
-		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border">
+		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border tech-fixed-header">
 			<!-- #ifdef MP-WEIXIN -->
 			<view class="w-full h-[20rpx] bg-[#111]"></view>
 			<!-- #endif -->
 			<!-- 新任务标题 -->
-			<view class="flex justify-between">
-				<view class="flex flex-1">
-					<view class="w-[580rpx]">
+			<view class="flex justify-between items-center tech-tab-row">
+				<view class="flex flex-1 min-w-0 tech-tab-left">
+					<view class="w-[580rpx] max-w-full min-w-0 tech-indent-tabs">
 						<u-tabs :list="statusList" lineColor="#fff" @change="changeStatusindex" :current="statusIndex" keyName="title" :lineWidth="30" :inactiveStyle="{color:'#efefef'}"
 							:activeStyle="{color:'#fff',fontWeight:'bold',borderColor:'#fff'}"></u-tabs>
 					</view>
 				</view>
-				<view class="flex items-center">
+				<view class="flex items-center flex-shrink-0 tech-tab-right">
 					<view class="h-[28rpx] w-[1px] bg-gradient-to-b from-white to-gray-700"></view>
 					<!-- 刷新按钮 -->
 					<view class="flex items-center ml-[20rpx]" @click="clacOrderList">
@@ -29,7 +29,7 @@
 			<view class="w-[100vw] ml-[-20rpx] h-[25rpx] bg-[#f6f6f6] mb-[-12rpx] mt-[10rpx] rounded-tl-xl rounded-tr-xl"></view>
 		</view>
 		<view class="mescroll-box bg-[#f8f8f8]" >
-			<mescroll-body ref="mescrollRef" :top="navHeight + 'px'" :down="{ use: false }" @init="mescrollInit"
+			<mescroll-body ref="mescrollRef" :top="listTop" :down="{ use: false }" @init="mescrollInit"
 				@up="getListFn">
 				<view class="bg-[#fff] my-[20rpx] mx-[20rpx] rounded-[16rpx] p-[20rpx]" @click.stop="grabOrderFn(item)"
 					v-for="(item, index) in orderList" :key="index">
@@ -285,6 +285,7 @@
 <script setup lang="ts">
 	import { img, redirect, getToken ,timeStampTurnTime} from '@/utils/common'
 	import { ref, computed, onMounted } from 'vue'
+	import { useFixedHeaderOffset } from '@/addon/home_service/technician/hooks/useFixedHeaderOffset'
 	import useSystemStore from '@/stores/system';
 	import MescrollBody from '@/components/mescroll/mescroll-body/mescroll-body.vue'
 	import MescrollEmpty from '@/components/mescroll/mescroll-empty/mescroll-empty.vue'
@@ -308,7 +309,10 @@
 		// #ifdef H5
 		return 50; // H5：固定高度（可根据设计调整）
 		// #endif
-	});
+	});
+	// H5：按固定头部实际渲染高度动态计算列表顶部偏移
+	const { listTop, measureFixedHeader } = useFixedHeaderOffset(navHeight)
+
 	const getIntentStatusListFn = () =>{
 		getIntentStatusList().then((res : any) =>{
 			Object.keys(res.data).forEach((key:any) =>{
@@ -478,4 +482,65 @@ const handleTypeClick = (idx : number) => {
 </style>
 <style lang="scss">
 @import '@/addon/home_service/technician/style/index.scss';
+</style>
+
+<style lang="scss">
+	/* 顶部筛选条自适应：左侧标签可收缩，右侧操作固定不收缩，窄屏收紧间距，保证「刷新」完整显示 */
+	.tech-tab-row {
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+	.tech-tab-left {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+	.tech-tab-right {
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+	.tech-tab-item {
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+	.tech-indent-tabs {
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		overflow: hidden;
+	}
+	@media screen and (max-width: 374px) {
+		.tech-tab-item {
+			margin-right: 20rpx !important;
+			font-size: 26rpx !important;
+		}
+		.tech-tab-right .ml-2 {
+			margin-left: 6rpx !important;
+		}
+		.tech-tab-right .mr-\[20rpx\],
+		.tech-tab-right .ml-\[20rpx\] {
+			margin-right: 10rpx !important;
+			margin-left: 10rpx !important;
+		}
+	}
+
+.tech-indent-tabs .u-tabs__wrapper__scroll-view-wrapper,
+.tech-indent-tabs .uni-scroll-view,
+.tech-indent-tabs .u-tabs {
+	overflow: hidden !important;
+}
+.tech-indent-tabs {
+	clip-path: inset(0);
+}
+@media screen and (max-width: 374px) {
+	.tech-indent-tabs .u-tabs__wrapper__nav__item {
+		padding-left: 8rpx !important;
+		padding-right: 8rpx !important;
+	}
+}
+.tech-tab-right {
+	position: relative;
+	z-index: 2;
+	background: #111;
+}
 </style>

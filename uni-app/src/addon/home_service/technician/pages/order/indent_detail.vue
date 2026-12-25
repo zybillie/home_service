@@ -514,8 +514,7 @@
 			passedTime.value = calcPassedTime(targetTime);
 			loading.value = false
 			getStatus()
-		}).catch((err) => {
-			console.error('获取订单详情失败:', err)
+		}).catch(() => {
 			loading.value = false
 			controlTimer(false)
 		})
@@ -735,12 +734,22 @@
 	 * @returns {number|null} 时间戳（转换失败返回 null）
 	 */
 	function timeStrToTimestamp(timeStr, isSecond = false) {
-		// 生成 Date 对象（解析 "YYYY-MM-DD HH:mm:ss" 格式）
-		const targetDate = new Date(timeStr);
+		// 空值 / 未加载 / 非标准时间字符串：直接返回 null，不输出 console.error
+		if (timeStr === undefined || timeStr === null || timeStr === '' || timeStr === 0 || timeStr === '0') {
+			return null;
+		}
+		let targetDate : Date;
+		if (typeof timeStr === 'number' || /^\d+$/.test(String(timeStr).trim())) {
+			const n = Number(timeStr);
+			targetDate = new Date(n < 1e12 ? n * 1000 : n);
+		} else {
+			// iOS / Safari 不支持 "YYYY-MM-DD HH:mm:ss"，统一转成 "YYYY/MM/DD HH:mm:ss"
+			const normalized = String(timeStr).trim().replace(/-/g, '/').replace('T', ' ');
+			targetDate = new Date(normalized);
+		}
 
 		// 校验日期是否有效（避免 Invalid Date 情况）
 		if (isNaN(targetDate.getTime())) {
-			console.error("时间格式错误，请使用 'YYYY-MM-DD HH:mm:ss' 格式");
 			return null;
 		}
 

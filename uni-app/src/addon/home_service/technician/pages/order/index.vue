@@ -6,14 +6,14 @@
 	<view v-else class="bg-[#f6f6f6]">
 		<technician-header bgColor="#111111" titleColor="#fff" v-model:statusIndex="currentStatus"
 			@changeStatus="changeStatus" />
-		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border"
+		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border tech-fixed-header"
 			v-if="orderStatusList.length">
 			<!-- #ifdef MP-WEIXIN -->
 			<view class="w-full h-[20rpx] bg-[#111]"></view>
 			<!-- #endif -->
 			<!-- 新任务标题 -->
-			<view class="flex justify-between flex-1 h-[40px] box-border">
-				<view class="flex justify-between flex-1 pr-[40rpx]">
+			<view class="flex justify-between items-center flex-1 h-[40px] box-border tech-tab-row">
+				<view class="flex justify-between flex-1 min-w-0 pr-[40rpx] tech-tab-left">
 					<view class="text-[#d6d6d6] flex flex-col items-center justify-center"
 						v-for="(item,index) in orderStatusList" :key="index" @click="changeOrderStatus(index)">
 						<view class="leading-[70rpx] relative text-[28rpx]"
@@ -29,7 +29,7 @@
 					</view>
 				</view>
 
-				<view class="flex items-center">
+				<view class="flex items-center flex-shrink-0 tech-tab-right">
 					<view class="h-[28rpx] w-[1px] bg-gradient-to-b from-white to-gray-700"></view>
 					<!-- 刷新按钮 -->
 					<view class="flex items-center ml-[20rpx]" @click="clacOrderList">
@@ -65,7 +65,7 @@
 			</view>
 		</view>
 		<view class="mescroll-box bg-[#f8f8f8]">
-			<mescroll-body ref="mescrollRef" :top="navHeight + 'px'" :down="{ use: false }" @init="mescrollInit"
+			<mescroll-body ref="mescrollRef" :top="listTop" :down="{ use: false }" @init="mescrollInit"
 				@up="getListFn">
 				<view class="bg-[#fff] mb-[20rpx] mx-[20rpx] rounded-[16rpx] p-[20rpx]" @click.stop="redirect({url:'/addon/home_service/technician/pages/order/detail',param:{order_id:item.order_id}})"
 					v-for="(item, index) in orderList" :key="index"
@@ -288,6 +288,7 @@
 	import { onLoad, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
 	import notTechnician from '@/addon/home_service/technician/components/not-technician/not-technician.vue'
 	import { useTechnicianGate } from '@/addon/home_service/technician/hooks/useTechnicianGate'
+	import { useFixedHeaderOffset } from '@/addon/home_service/technician/hooks/useFixedHeaderOffset'
 
 	// 1. 小程序菜单按钮（胶囊）信息：用于计算适配距离
 	const menuButtonInfo = ref({});
@@ -301,7 +302,8 @@
 		// #ifdef H5
 		return 58; // H5：固定高度
 		// #endif
-	});
+	});
+
 
 	const clacOrderList = () => {
 		orderList.value = []
@@ -337,6 +339,8 @@
 		})
 	}
 	const { techGate, checkTechnician } = useTechnicianGate()
+	// H5：按固定头部实际渲染高度动态计算列表顶部偏移
+	const { listTop, measureFixedHeader } = useFixedHeaderOffset(navHeight, techGate)
 	onLoad(() => {
 		checkTechnician().then((ok) => {
 			if (!ok) {
@@ -485,4 +489,45 @@
 </style>
 <style lang="scss">
 @import '@/addon/home_service/technician/style/index.scss';
+</style>
+
+<style lang="scss">
+	/* 顶部筛选条自适应：左侧标签可收缩，右侧操作固定不收缩，窄屏收紧间距，保证「刷新」完整显示 */
+	.tech-tab-row {
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+	.tech-tab-left {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+	.tech-tab-right {
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+	.tech-tab-item {
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+	.tech-indent-tabs {
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		overflow: hidden;
+	}
+	@media screen and (max-width: 374px) {
+		.tech-tab-item {
+			margin-right: 20rpx !important;
+			font-size: 26rpx !important;
+		}
+		.tech-tab-right .ml-2 {
+			margin-left: 6rpx !important;
+		}
+		.tech-tab-right .mr-\[20rpx\],
+		.tech-tab-right .ml-\[20rpx\] {
+			margin-right: 10rpx !important;
+			margin-left: 10rpx !important;
+		}
+	}
 </style>
