@@ -69,9 +69,9 @@
 					<view class="mt-[30rpx] flex" v-if="detail.status_info?.action && detail.status_info?.action.length">
 						<button v-for="(btnItem,btnIndex) in detail.status_info?.action" :key="btnIndex"
 							@click.stop="handleOrderAction(detail, btnItem.key)" :style="{
-							  color: btnItem.key == 'grab_order' ? '#111' : '#fff',
+							  color: '#fff',
 							  backgroundColor: btnItem.key == 'grab_order' 
-							    ? '#FFCD00' 
+							    ? 'var(--primary-color)' 
 							    : 'var(--technician-bg-one)',
 							  border: btnItem.key == 'grab_order' 
 							    ? 'none' 

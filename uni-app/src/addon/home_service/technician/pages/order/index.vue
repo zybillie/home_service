@@ -1,15 +1,15 @@
 <template>
-	<view v-if="techGate !== 'ok'" class="bg-[#f6f6f6] min-h-screen">
+	<view v-if="techGate !== 'ok'" class="bg-[#f6f6f6] min-h-screen" :style="themeColor()">
 		<not-technician v-if="techGate !== 'checking'" :mode="techGate" />
 		<tabbar :value="1"></tabbar>
 	</view>
-	<view v-else class="bg-[#f6f6f6]">
-		<technician-header bgColor="#111111" titleColor="#fff" v-model:statusIndex="currentStatus"
+	<view v-else class="bg-[#f6f6f6]" :style="themeColor()">
+		<technician-header bgColor="var(--primary-color)" titleColor="#fff" v-model:statusIndex="currentStatus"
 			@changeStatus="changeStatus" />
-		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border tech-fixed-header"
+		<view class="bg-[var(--primary-color)] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border tech-fixed-header"
 			v-if="orderStatusList.length">
 			<!-- #ifdef MP-WEIXIN -->
-			<view class="w-full h-[20rpx] bg-[#111]"></view>
+			<view class="w-full h-[20rpx] bg-[var(--primary-color)]"></view>
 			<!-- #endif -->
 			<!-- 新任务标题 -->
 			<view class="flex justify-between items-center flex-1 h-[40px] box-border tech-tab-row">
@@ -72,10 +72,7 @@
 					:class="[{'margin-top-style': (index== 0 && orderStatusList[orderStatusIndex].key == 'wait_service' && (timeOutOrder.timeout_count || timeOutOrder.about_to_timeout_count))}]">
 					<view class="flex justify-between items-center" v-if="item.reserve_service_time">
 						<view class="flex items-center">
-							<view class="flex items-center mr-[15rpx]" v-if="item.buy_type == 'reservation'">
-								<image :src="img('/addon/home_service/technician/yuyue-icon.png')"
-									class="w-[70rpx] h-auto mr-[5rpx]" mode="widthFix"></image>
-							</view>
+							<order-service-mode :order="item" />
 							<view class="flex items-center mr-[15rpx]" v-if="item.is_abnormal == 1">
 								<image :src="img('/addon/home_service/technician/error-icon.png')"
 									class="w-[70rpx] h-auto mr-[5rpx]" mode="widthFix"></image>
@@ -253,6 +250,7 @@
 </template>
 
 <script setup lang="ts">
+	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { img, redirect, getToken } from '@/utils/common'
 	import OrderMethods from '@/addon/home_service/technician/pages/order/js/orderMethods';
 	import orderPopup from '@/addon/home_service/technician/components/orderPopup/orderPopup.vue';

@@ -10,7 +10,7 @@
       }">
 			<!-- #ifdef H5 -->
 			<!-- 导航栏内容区：居中标题 -->
-			<view class=" flex justify-between bg-[#111] w-[100%] h-[100%]">
+			<view class=" flex justify-between bg-transparent w-[100%] h-[100%]">
 				<view class="text-[#fff] bg-[#2A2A2A] flex items-center px-[20rpx] rounded-[40rpx]" @click="statusShow = true">
 					<block  v-if="!statusLoading">
 						<view class="" v-if="props.statusIndex == 1">
@@ -39,7 +39,7 @@
 			</view>
 			<!-- #endif -->
 			<!-- #ifdef MP-WEIXIN -->
-			<view class=" flex justify-between bg-[#111] w-[100%] h-[100%]">
+			<view class=" flex justify-between bg-transparent w-[100%] h-[100%]">
 				<view class="text-[#fff] bg-[#2A2A2A] flex items-center px-[20rpx] rounded-[40rpx]"  @click="statusShow = true" v-if="!statusLoading">
 					<!-- <image :src="img('/addon/home_service/technician/time.png')" class="w-[25rpx] h-[25rpx]"
 						mode="aspectFit"></image>

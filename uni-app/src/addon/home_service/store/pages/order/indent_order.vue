@@ -188,7 +188,7 @@
 						@click="submitOrder(detail)" :class="{'opacity-50': btnDisabled}">提交报价
 					</button>
 					<button hover-class="none" v-else
-						class=" !text-[#111] !bg-[#FFCD00] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
+						class=" !text-[#fff] !bg-[var(--primary-color)] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
 						@click="submitOrder(detail)" :class="{'opacity-50': btnDisabled}">我要抢单
 					</button>
 				</view>

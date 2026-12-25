@@ -31,10 +31,7 @@
 					<view class="flex justify-between mb-[10rpx]">
 						<view class="flex items-center">
 							<view class="flex items-center rounded-l-[50rpx] rounded-r-[6rpx] mr-[10rpx]">
-								<view class="flex items-center mr-[5rpx]" v-if="detail.buy_type == 'reservation'">
-									<image :src="img('/addon/home_service/technician/yuyue-icon.png')"
-										class="w-[70rpx] mr-[5rpx] h-auto" mode="widthFix"></image>
-								</view>
+								<order-service-mode :order="detail" />
 								<view class="flex items-center mr-[5rpx]" v-if="detail.is_abnormal == 1">
 									<image :src="img('/addon/home_service/technician/error-icon.png')"
 										class="w-[70rpx] mr-[5rpx] h-auto" mode="widthFix"></image>
@@ -138,6 +135,9 @@
 							<view class=" price-font"><text
 									class="!text-[24rpx]">￥</text>{{ detail?.item[0].item_money }}</view>
 						</view>
+						<order-service-mode :order="detail" hint block class="mt-[20rpx]" />
+						<!-- 动态表单：用户填写的服务需求与选项加价 -->
+						<order-form-snapshot :detail="detail" class="!mx-0 !mt-[20rpx] mb-[24rpx] !p-[24rpx] bg-[#FAFAFA]" />
 						<view class="bg-[#F6F6F6] p-[30rpx] text-[24rpx] text-[#999999] my-[24rpx] rounded-[10rpx]"
 							>
 							{{ t('remarkPrefix') }}{{detail.member_message || '暂无备注信息'}}
@@ -202,7 +202,7 @@
 				<view
 					class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] fixed bottom-0 left-0 right-0 box-border">
 					<button hover-class="none"
-						class=" !text-[#111] !text-[#fff] !bg-[#FBD700] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
+						class=" !text-[#111] !text-[#fff] !bg-[var(--primary-color)] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
 						@click="submitOrder(detail)"
 						:class="{'opacity-50': btnDisabled}">我要抢单
 					</button>
@@ -228,6 +228,8 @@
 </template>
 
 <script setup lang="ts">
+	import orderFormSnapshot from '@/addon/home_service/components/order-form-snapshot/order-form-snapshot.vue'
+	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { ref, computed, onMounted, onUnmounted } from 'vue'
 	import { onLoad, onShow } from '@dcloudio/uni-app'
 	import { img, redirect, copy } from '@/utils/common'

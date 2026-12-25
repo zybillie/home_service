@@ -1,12 +1,12 @@
 <template>
 	<view class="bg-[#f6f6f6]">
 		<!-- #ifdef MP-WEIXIN -->
-		<u-navbar title="一键下单" bgColor="#111" :placeholder="true" :titleStyle="{ color:'#fff'}" leftIconColor="#fff" @leftClick="leftCilick">
+		<u-navbar title="一键下单" bgColor="var(--primary-color)" :placeholder="true" :titleStyle="{ color:'#fff'}" leftIconColor="#fff" @leftClick="leftCilick">
 		</u-navbar>
 		<!-- #endif -->
-		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border tech-fixed-header">
+		<view class="bg-[var(--primary-color)] px-[20rpx] pb-1 items-center fixed w-full z-index-999 box-border tech-fixed-header">
 			<!-- #ifdef MP-WEIXIN -->
-			<view class="w-full h-[20rpx] bg-[#111]"></view>
+			<view class="w-full h-[20rpx] bg-[var(--primary-color)]"></view>
 			<!-- #endif -->
 			<!-- 新任务标题 -->
 			<view class="flex justify-between items-center tech-tab-row">
@@ -199,9 +199,9 @@
 					<view class="mt-[20rpx] flex" v-if="item.status_info?.action && item.status_info?.action.length">
 						<button v-for="(btnItem,btnIndex) in item.status_info?.action" :key="btnIndex"
 							@click.stop="handleOrderAction(item, btnItem.key)" :style="{
-							  color: btnItem.key == 'grab_order' ? '#111' : '#fff',
+							  color: '#fff',
 							  backgroundColor: btnItem.key == 'grab_order' 
-							    ? '#FFCD00' 
+							    ? 'var(--primary-color)' 
 							    : 'var(--technician-bg-one)',
 							  border: btnItem.key == 'grab_order' 
 							    ? 'none' 
@@ -541,6 +541,6 @@ const handleTypeClick = (idx : number) => {
 .tech-tab-right {
 	position: relative;
 	z-index: 2;
-	background: #111;
+	background: var(--primary-color);
 }
 </style>

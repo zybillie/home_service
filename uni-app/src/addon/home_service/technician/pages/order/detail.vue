@@ -66,15 +66,7 @@
 				<view class="bg-[#fff] my-[30rpx] mx-[30rpx] rounded-[16rpx] p-[30rpx] mt-[0rpx]">
 					<view class="flex justify-between mb-[10rpx]">
 						<view class="flex items-center">
-							<view class="flex items-center bg-[#00CE2D] rounded-l-[50rpx] rounded-r-[6rpx] mr-[20rpx]"
-								v-if="detail.item[0]?.buy_type == 'reservation'">
-								<image :src="img('/addon/home_service/technician/white-time.png')"
-									class="block w-[20rpx] h-[20rpx] p-[5rpx] bg-[#04E24A] rounded-[50%] mr-[5rpx]"
-									mode="aspectFit"></image>
-								<view class="text-[20rpx] text-[#fff]  pr-[8rpx]">
-									{{ t('pre') }}
-								</view>
-							</view>
+							<order-service-mode :order="detail" />
 							<view class="text-[26rpx] text-[#666666] flex items-center pt-[2rpx]">
 								{{detail?.reserve_service_time}}
 							</view>
@@ -165,6 +157,7 @@
 							<view class="price-font"><text
 									class="!text-[24rpx]">￥</text>{{ detail?.item[0].item_money }}</view>
 						</view>
+						<order-service-mode :order="detail" hint block class="mt-[20rpx]" />
 						<!-- 动态表单：用户填写的服务需求与选项加价 -->
 						<order-form-snapshot :detail="detail" class="!mx-0 !mt-0 mb-[24rpx] !p-[24rpx] bg-[#FAFAFA]" />
 						<view class="bg-[#F6F6F6] p-[30rpx] text-[24rpx] my-[24rpx] rounded-[10rpx]">
@@ -189,14 +182,6 @@
 									<text class="!text-[22rpx]">￥</text>{{ detail.technician_sum_commission }}</view>
 							</view>
 						</view>
-						<view v-if="detail?.order_status == 'in_service'"
-							@click="redirect({url:'/addon/home_service/technician/pages/order/additional',param:{order_id:orderId}})"
-							class="flex justify-between text-[26rpx] pt-[30rpx] border-top-[2rpx] border-[solid] border-[#f1f1f1]">
-							<view>{{ t('additionalService') }}</view>
-							<view
-								class="text-[var(--price-text-color)] price-font text-[24rpx] text-[#999999] font-bold">
-								<text class="iconfont iconarrow-right  text-[26rpx]"></text></view>
-						</view>
 						<view
 							class="flex justify-between text-[26rpx] pt-[30rpx] border-top-[2rpx] border-[solid] border-[#f1f1f1]">
 							<view>{{ t('serviceFee') }}</view>
@@ -215,6 +200,8 @@
 						</view>
 					</view>
 				</view>
+
+				<order-additional-guide :order="detail" :order-id="orderId" :show-entry="detail?.order_status == 'in_service'" />
 
 				<view class="mt-[30rpx]">
 					<view class="bg-[#fff] mx-[30rpx] p-[30rpx] mt-[30rpx] rounded-[10rpx]">
@@ -306,6 +293,8 @@
 </template>
 
 <script setup lang="ts">
+	import orderAdditionalGuide from '@/addon/home_service/components/order-additional-guide/order-additional-guide.vue'
+	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { ref, computed, onMounted, onUnmounted } from 'vue'
 	import { onLoad, onShow } from '@dcloudio/uni-app'
 	import { img, redirect, copy, timeStampTurnTime } from '@/utils/common'

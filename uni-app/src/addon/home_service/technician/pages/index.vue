@@ -1,14 +1,14 @@
 <template>
-	<view v-if="techGate !== 'ok'" class="bg-[#f6f6f6] min-h-screen">
+	<view v-if="techGate !== 'ok'" class="bg-[#f6f6f6] min-h-screen" :style="themeColor()">
 		<not-technician v-if="techGate !== 'checking'" :mode="techGate" />
 		<tabbar :value="0"></tabbar>
 	</view>
-	<view v-else class="bg-[#f6f6f6]">
-		<technician-header bgColor="#111111" titleColor="#fff" v-model:statusIndex="currentStatus"
+	<view v-else class="bg-[#f6f6f6]" :style="themeColor()">
+		<technician-header bgColor="var(--primary-color)" titleColor="#fff" v-model:statusIndex="currentStatus"
 						   @changeStatus="changeStatus" />
-		<view class="bg-[#111] px-[20rpx] pb-1 items-center fixed w-full z-index-105 box-border tech-fixed-header">
+		<view class="bg-[var(--primary-color)] px-[20rpx] pb-1 items-center fixed w-full z-index-105 box-border tech-fixed-header">
 			<!-- #ifdef MP-WEIXIN -->
-			<view class="w-full h-[20rpx] bg-[#111]"></view>
+			<view class="w-full h-[20rpx] bg-[var(--primary-color)]"></view>
 			<!-- #endif -->
 			<!-- 新任务标题 -->
 			<view class="flex justify-between items-center tech-tab-row">
@@ -55,15 +55,7 @@
 							<view class="flex items-center" v-if="statusIndex == 2">
 								<image :src="img('addon/home_service/intent//qiangdan.png')" class="w-[80rpx] h-[30rpx] p-[5rpx]  mr-[5rpx]" mode="aspectFit"></image>
 							</view>
-							<view class="flex items-center bg-[#00CE2D] rounded-l-[50rpx] rounded-r-[6rpx] mr-[20rpx]"
-								  v-if="item.buy_type == 'reservation'">
-								<image :src="img('/addon/home_service/technician/white-time.png')"
-									   class="w-[20rpx] h-[20rpx] p-[5rpx] bg-[#04E24A] rounded-[50%] mr-[5rpx]"
-									   mode="aspectFit"></image>
-								<view class="text-[20rpx] text-[#fff]  pr-[8rpx]">
-									预
-								</view>
-							</view>
+							<order-service-mode :order="item" class="mr-[12rpx]" />
 							<view class="text-[28rpx]" v-if="statusIndex == 0">
 								{{item.reserve_service_time}}
 							</view>
@@ -181,7 +173,7 @@
 								class="text-[28rpx] h-[80rpx] leading-[80rpx] font-bold text-white !bg-[var(--technician-bg-one)]"
 								@click.stop="grabOrderFn(item)" v-if="statusIndex == 1">提交报价</button>
 						<button type=""
-								class="text-[28rpx] h-[80rpx] leading-[80rpx] font-bold text-[#111] !bg-[#FFCD00]"
+								class="text-[28rpx] h-[80rpx] leading-[80rpx] font-bold text-[#fff] !bg-[var(--primary-color)]"
 								@click.stop="grabOrderFn(item)" v-if="statusIndex == 2">我要抢单</button>
 					</view>
 				</view>
@@ -257,6 +249,7 @@
 </template>
 
 <script setup lang="ts">
+	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { img, redirect, getToken } from '@/utils/common'
 	import { ref, computed, onMounted } from 'vue'
 	import TechnicianHeader from '@/addon/home_service/technician/components/technician-header/technician-header.vue'

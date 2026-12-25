@@ -6,15 +6,13 @@
 
 <script setup lang="ts">
 	import { computed } from 'vue'
+	import { buildFormTags } from '@/addon/home_service/utils/serviceMode'
 	const props = defineProps({
-		item: { type: Object, default: () => ({}) }
+		item: { type: Object, default: () => ({}) },
+		limit: { type: Number, default: 4 }
 	})
-	const tags = computed<string[]>(() => {
-		let arr: any = (props.item as any)?.form_tags
-		if (typeof arr === 'string') { try { arr = JSON.parse(arr) } catch (e) { arr = [] } }
-		if (!Array.isArray(arr)) return []
-		return arr.map((x: any) => (typeof x === 'string' ? x : (x?.label || x?.text || ''))).filter(Boolean).slice(0, 8)
-	})
+	// form_tags 优先；缺省时从 form_snapshot 自动提取前 3~4 条关键摘要；都没有则不占位
+	const tags = computed<string[]>(() => buildFormTags(props.item, props.limit || 4))
 </script>
 
 <style lang="scss" scoped>

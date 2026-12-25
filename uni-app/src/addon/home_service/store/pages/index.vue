@@ -54,10 +54,7 @@
 					:class="[{'margin-top-style': orderCurrent == 'in_progress' && index == 0}]">
 					<view class="flex justify-between">
 						<view class="flex items-center">
-							<view class="flex items-center mr-[15rpx]" v-if="item.buy_type == 'reservation'">
-								<image :src="img('/addon/home_service/technician/yuyue-icon.png')"
-									class="w-[70rpx] h-auto mr-[5rpx]" mode="widthFix"></image>
-							</view>
+							<order-service-mode :order="item" />
 							<view class="flex items-center mr-[15rpx]" v-if="item.is_abnormal == 1">
 								<image :src="img('/addon/home_service/technician/error-icon.png')"
 									class="w-[70rpx] h-auto mr-[5rpx]" mode="widthFix"></image>
@@ -88,6 +85,7 @@
 							</view>
 						</view>
 					</view>
+					<order-form-tags :item="item" />
 					<view class="flex mt-[20rpx]">
 						<view
 							class="flex flex-col items-center justify-between bg-[#F6F6F6] px-[5rpx] py-[30rpx] rounded-[50rpx]">
@@ -225,6 +223,8 @@
 </template>
 
 <script setup lang="ts">
+	import orderFormTags from '@/addon/home_service/components/order-form-tags/order-form-tags.vue'
+	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { img, redirect, getToken } from '@/utils/common'
 	import { ref, computed, onMounted, nextTick } from 'vue'
 	import storeHeader from '@/addon/home_service/store/components/store-header/store-header.vue'

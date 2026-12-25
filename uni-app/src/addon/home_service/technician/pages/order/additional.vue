@@ -4,6 +4,30 @@
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
 		<u-tabs :list="orderStatus" @click="click" keyName="label" @change="changeTabs"></u-tabs>
+		<!-- 按服务模式区分的增项提示 -->
+		<view v-if="modeInfo.name" class="hs-additional-mode m-[25rpx] mb-0 p-[24rpx] rounded-lg" :class="modeInfo.isQuote ? 'is-quote' : 'is-fixed'">
+			<view class="flex items-center">
+				<text class="hs-additional-mode__tag">{{ modeInfo.name }}</text>
+				<text class="text-[28rpx] font-bold text-[#111] ml-[12rpx]">{{ modeInfo.isQuote ? '报价 / 增项' : '增项服务' }}</text>
+			</view>
+			<view class="text-[24rpx] leading-[36rpx] mt-[10rpx]" :class="modeInfo.isQuote ? 'text-[var(--primary-color)]' : 'text-[#666]'">
+				{{ modeInfo.isQuote ? '预约 / 上门报价订单：请上门检测后按下方参考价目向客户报价，客户确认后再施工。' : '一口价订单明码标价，按所选规格结算；增项仅限客户现场确认的额外增项。' }}
+			</view>
+		</view>
+		<!-- 参考价目：商品配置的增项（点选可快速填入名称与参考价） -->
+		<view v-if="referenceList.length" class="bg-[#fff] m-[25rpx] rounded-lg p-[25rpx]">
+			<view class="flex items-center justify-between pb-[10rpx]">
+				<view class="text-[30rpx] font-bold">参考价目</view>
+				<view class="text-[22rpx] text-[#999]">点选填入服务费用</view>
+			</view>
+			<view v-for="(ad, ai) in referenceList" :key="ai" class="flex items-center justify-between py-[16rpx] hs-reference-row" @click="pickReference(ad)">
+				<view class="text-[26rpx] text-[#333] flex-1 min-w-0 truncate">{{ ad.name || ad.title }}</view>
+				<view class="text-[26rpx] ml-[20rpx] flex-shrink-0" :class="modeInfo.isQuote ? 'text-[var(--primary-color)]' : 'text-[#999]'">
+					<text v-if="ad.price !== undefined && ad.price !== null && ad.price !== ''">￥{{ ad.price }}<text v-if="ad.unit" class="text-[22rpx] text-[#999]">/{{ ad.unit }}</text></text>
+					<text v-else class="text-[#999]">面议</text>
+				</view>
+			</view>
+		</view>
 		<view class="m-[25rpx]" v-if="!loading">
 			<view class="bg-[#fff] rounded-lg p-[25rpx] mb-[25rpx]" v-for="(orderItem,orderIndex) in orderList"
 				:key="orderIndex" v-if="orderList.length">
@@ -123,7 +147,7 @@
 			<view class="mx-[25rpx] pb-[25rpx]">
 				<view class="bg-[#f6f6f6] flex justify-between p-[25rpx] rounded-lg">
 					<view class="text-[28rpx] leading-5">
-						服务费用：
+						服务费用：<text v-if="referenceName" class="text-[24rpx] text-[var(--primary-color)]">{{ referenceName }}</text>
 					</view>
 					<view>
 						<input type="number" placeholder="请输入" min="0" class="w-[250rpx] text-right"
@@ -152,6 +176,8 @@
 </template>
 
 <script setup lang="ts">
+	import { grabOrderDetail } from '@/addon/home_service/technician/api/order'
+	import { resolveServiceMode, readAdditionalManageList } from '@/addon/home_service/utils/serviceMode'
 	import { ref, computed, onMounted, onUnmounted } from 'vue'
 	import { grabAddOrderDetail, getGoodsItem, editGoodsItem, addGoodsItem } from '@/addon/home_service/technician/api/order'
 	import { onLoad } from '@dcloudio/uni-app'
@@ -275,6 +301,34 @@
 		payStatus.value = e.value
 		getDetail()
 	}
+	// ===== 服务模式 + 参考价目 =====
+	const orderInfo = ref<any>({})
+	const queryMode = ref('')
+	const referenceName = ref('')
+	const modeInfo = computed(() => {
+		const o: any = { ...(orderInfo.value || {}) }
+		if (!o.service_mode && queryMode.value) o.service_mode = queryMode.value
+		return resolveServiceMode(o)
+	})
+	const referenceList = computed(() => {
+		const own = readAdditionalManageList(orderInfo.value)
+		if (own.length) return own
+		return (goodsItem.value || []).filter((x: any) => x && (x.name || x.title))
+	})
+	const pickReference = (ad: any) => {
+		referenceName.value = ad.name || ad.title || ''
+		if (ad.price !== undefined && ad.price !== null && ad.price !== '' && !isNaN(Number(ad.price))) {
+			servicePrice.value = formatMoney(Number(ad.price)).toString()
+		}
+		calcAllNum()
+	}
+	const loadOrderInfo = () => {
+		if (!orderId.value || String(orderId.value) === '0') return
+		grabOrderDetail(Number(orderId.value)).then((res: any) => {
+			if (res && res.data && !Array.isArray(res.data)) orderInfo.value = res.data
+		}).catch(() => {})
+	}
+
 	const orderId = ref('')
 	const hasOrder = computed(() => !!orderId.value && String(orderId.value) !== '0')
 	onLoad((option : any) => {
@@ -282,6 +336,8 @@
 			scrollToTop();
 		});
 		orderId.value = option.order_id || 0
+		queryMode.value = option.service_mode || ''
+		loadOrderInfo()
 		getGoodsItemFn()
 	})
 	const orderList = ref([])
@@ -394,6 +450,26 @@
 </script>
 
 <style scoped>
+	.hs-additional-mode.is-quote {
+		background: var(--primary-color-light, #FFF4EE);
+		border: 2rpx solid var(--primary-color, #FF6A00);
+	}
+	.hs-additional-mode.is-fixed {
+		background: #fff;
+		border: 1rpx solid #ECECEC;
+	}
+	.hs-additional-mode__tag {
+		font-size: 22rpx;
+		line-height: 32rpx;
+		padding: 2rpx 12rpx;
+		border-radius: 8rpx;
+		color: var(--primary-color, #FF6A00);
+		border: 1rpx solid var(--primary-color, #FF6A00);
+		background: #fff;
+	}
+	.hs-reference-row + .hs-reference-row {
+		border-top: 1rpx solid #F3F3F3;
+	}
 	.footer {
 		height: calc(100rpx + var(--top-m) + var(--top-m) + constant(safe-area-inset-bottom)) !important;
 		height: calc(100rpx + var(--top-m) + var(--top-m) + env(safe-area-inset-bottom)) !important;

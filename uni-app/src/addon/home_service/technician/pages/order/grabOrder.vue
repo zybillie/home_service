@@ -31,12 +31,9 @@
 					class="bg-[#fff] my-[30rpx] mx-[30rpx] rounded-[16rpx] p-[30rpx] mt-[-60rpx] relative z-index-999">
 					<view class="flex justify-between mb-[10rpx]">
 						<view class="flex items-center">
+							<order-service-mode :order="detail" />
 							<view class="flex items-center rounded-l-[50rpx] rounded-r-[6rpx] mr-[10rpx]"
-								v-if="detail.buy_type == 'reservation' || detail.is_abnormal == 1 || detail.is_card_order == 1">
-								<view class="flex items-center mr-[5rpx]" v-if="detail.buy_type == 'reservation'">
-									<image :src="img('/addon/home_service/technician/yuyue-icon.png')"
-										class="w-[70rpx] mr-[5rpx] h-auto" mode="widthFix"></image>
-								</view>
+								v-if="detail.is_abnormal == 1 || detail.is_card_order == 1">
 								<view class="flex items-center mr-[5rpx]" v-if="detail.is_abnormal == 1">
 									<image :src="img('/addon/home_service/technician/error-icon.png')"
 										class="w-[70rpx] mr-[5rpx] h-auto" mode="widthFix"></image>
@@ -142,6 +139,7 @@
 							<view class=" price-font"><text
 									class="!text-[24rpx]">￥</text>{{ detail?.item?.[0]?.item_money || detail?.pay_money || '0.00' }}</view>
 						</view>
+						<order-service-mode :order="detail" hint block class="mt-[20rpx]" />
 						<!-- 动态表单：用户填写的服务需求与选项加价 -->
 						<order-form-snapshot :detail="detail" class="!mx-0 !mt-0 mb-[24rpx] !p-[24rpx] bg-[#FAFAFA]" />
 						<view class="bg-[#F6F6F6] p-[30rpx] text-[24rpx] text-[#999999] my-[24rpx] rounded-[10rpx]">
@@ -242,6 +240,7 @@
 </template>
 
 <script setup lang="ts">
+	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { ref, computed, onMounted, onUnmounted } from 'vue'
 	import { onLoad, onShow } from '@dcloudio/uni-app'
 	import { img, redirect, copy } from '@/utils/common'
