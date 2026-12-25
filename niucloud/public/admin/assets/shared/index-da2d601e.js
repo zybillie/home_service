@@ -1,0 +1,13 @@
+import { _ as o } from "./virtual_addon-empty-c6937308.js";
+import { _ as t } from "./core-shared-e8f5bf5e.js";
+import "@element-plus/icons-vue";
+import "vue";
+import "axios";
+import "element-plus";
+import "vue-i18n";
+import "pinia";
+import "vue-router";
+const c = /* @__PURE__ */ t(o, [["__scopeId", "data-v-1b2b0f32"]]);
+export {
+  c as default
+};

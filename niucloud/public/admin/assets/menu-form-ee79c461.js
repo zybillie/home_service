@@ -1,0 +1,1 @@
+import{_ as o}from"./menu-form.vue_vue_type_script_setup_true_lang-16698b1f.js";import"vue";import"/admin/assets/shared/admin-lang.js";import"./index-7f1c9e0b.js";import"pinia";import"@element-plus/icons-vue";import"axios";import"vue-router";import"/admin/assets/shared/admin-lang.js";export{o as default};

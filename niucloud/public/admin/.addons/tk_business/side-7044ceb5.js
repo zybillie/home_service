@@ -1,0 +1,74 @@
+import { ElMenu as b, ElScrollbar as w, ElMain as C, ElContainer as B } from "element-plus/es";
+import { defineComponent as M, ref as _, computed as V, onMounted as F, openBlock as u, createBlock as m, withCtx as l, createVNode as c, unref as f, createElementBlock as I, Fragment as N, renderList as q, pushScopeId as D, popScopeId as L, createElementVNode as O } from "vue";
+import { useRoute as U } from "vue-router";
+import { u as j } from "./system-a592d76c.js";
+import { u as z, f as i } from "./user-59ce33de.js";
+import A from "./menu-item-93bf33e0.js";
+import { _ as G } from "./_plugin-vue_export-helper-dad06003.js";
+import "pinia";
+import "/admin/assets/shared/core-shared.js";
+import "./index-5a4bd000.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "./tabbar-2fd18b1b.js";
+import "/admin/assets/shared/core-shared.js";
+import "./addon-loader-31d45337.js";
+import "./index.vue_vue_type_script_setup_true_lang-5a5a43e9.js";
+const H = (a) => (D("data-v-28367514"), a = a(), L(), a), J = /* @__PURE__ */ H(() => /* @__PURE__ */ O("div", { class: "h-[48px]" }, null, -1)), K = /* @__PURE__ */ M({
+  __name: "side",
+  setup(a) {
+    const d = j(), s = z(), h = U(), o = s.siteInfo, v = s.routers, x = s.addonIndexRoute, r = _([]), t = {};
+    V(() => d.website);
+    const p = _([]);
+    if (F(() => {
+    }), v.forEach((e) => {
+      e.original_name = e.name, e.meta.addon == "" ? (e.children && e.children.length && (e.name = i(e.children)), r.value.push(e)) : e.meta.addon != "" && (o == null ? void 0 : o.apps.length) == 1 && (o == null ? void 0 : o.apps[0].key) == e.meta.addon ? e.children ? (e.children.forEach((n) => {
+        n.original_name = n.name, n.children && n.children.length && (n.name = i(n.children));
+      }), r.value.unshift(...e.children)) : r.value.unshift(e) : t[e.meta.addon] = e;
+    }), (o == null ? void 0 : o.apps.length) > 1) {
+      const e = [];
+      o == null || o.apps.forEach((n) => {
+        t[n.key] && (t[n.key].name = x[n.key], e.push(t[n.key]));
+      }), r.value.unshift(...e);
+    }
+    return p.value = r.value.map((e) => e.name), (e, n) => {
+      const y = b, k = w, E = C, S = B;
+      return u(), m(S, { class: "flex flex-col" }, {
+        default: l(() => [
+          c(E, { class: "menu-wrap" }, {
+            default: l(() => [
+              c(k, { class: "menu-scrollbar flex-1 h-0" }, {
+                default: l(() => [
+                  c(y, {
+                    "default-active": f(h).name,
+                    "default-openeds": p.value,
+                    router: !0,
+                    "unique-opened": !1,
+                    collapse: f(d).menuIsCollapse
+                  }, {
+                    default: l(() => [
+                      (u(!0), I(N, null, q(r.value, (g, R) => (u(), m(A, {
+                        routes: g,
+                        key: R
+                      }, null, 8, ["routes"]))), 128))
+                    ]),
+                    _: 1
+                  }, 8, ["default-active", "default-openeds", "collapse"]),
+                  J
+                ]),
+                _: 1
+              })
+            ]),
+            _: 1
+          })
+        ]),
+        _: 1
+      });
+    };
+  }
+});
+const ce = /* @__PURE__ */ G(K, [["__scopeId", "data-v-28367514"]]);
+export {
+  ce as default
+};

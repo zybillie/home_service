@@ -1,0 +1,1 @@
+import{_ as o}from"./notice-wechat.vue_vue_type_script_setup_true_lang-ab952a2c.js";import"vue";import"/admin/assets/shared/admin-lang.js";import"./notice-9f6243a0.js";import"./index-7f1c9e0b.js";import"pinia";import"@element-plus/icons-vue";import"axios";import"vue-router";import"/admin/assets/shared/admin-lang.js";export{o as default};

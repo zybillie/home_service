@@ -1,0 +1,1 @@
+import{_ as o}from"./detail.vue_vue_type_style_index_0_lang-5ba34d60.js";import"./index-7f1c9e0b.js";import"vue";import"pinia";import"@element-plus/icons-vue";import"axios";import"/admin/assets/shared/admin-lang.js";import"vue-router";import"/admin/assets/shared/admin-lang.js";import"./recharge-4275ea0c.js";export{o as default};
