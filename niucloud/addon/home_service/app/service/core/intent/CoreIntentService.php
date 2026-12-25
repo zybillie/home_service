@@ -23,6 +23,7 @@ use addon\home_service\app\model\intent\IntentOrderItem;
 use addon\home_service\app\model\order\Order;
 use addon\home_service\app\model\order\OrderItem;
 use addon\home_service\app\model\technician\Technician;
+use addon\home_service\app\service\core\graborder\CoreGrabLockService;
 use addon\home_service\app\service\core\order\CoreOrderLogService;
 use app\model\pay\Pay;
 use app\service\core\pay\CorePayService;
@@ -160,6 +161,8 @@ class CoreIntentService extends BaseApiService
      */
     public function add($data)
     {
+        $lock = CoreGrabLockService::acquire('grab:intent:' . (int)($data['intent_id'] ?? 0), 5, 'INTENT_IS_SIGNED');
+        try {
         Db::startTrans();
         try {
             if($data['type'] == IntentDict::BID){
@@ -178,10 +181,17 @@ class CoreIntentService extends BaseApiService
                 }else{
                     throw new CommonException('INTENT_ITEM_ERROR');
                 }
-                $intent_order = $this->intentBuyInfo($this->site_id,$data['intent_id']);
-                if (empty($intent_order)) throw new CommonException('INTENT_ITEM_ERROR');
+                // 事务内对主表加行锁，校验仍处于 BIDDING 状态后再判重防并发重复报价
+                $intent_order_model = (new Intent())->where([
+                    ['site_id', '=', $this->site_id],
+                    ['id', '=', $data['intent_id']],
+                ])->lock(true)->findOrEmpty();
+                if ($intent_order_model->isEmpty() || $intent_order_model['type'] != IntentDict::BID || $intent_order_model['status'] != IntentDict::BIDDING) {
+                    throw new CommonException('INTENT_ITEM_ERROR');
+                }
+                $intent_order = $intent_order_model->toArray();
 
-                $intent_order_item = $intent_order_item_model->where($intent_order_item_where)->findOrEmpty();
+                $intent_order_item = $intent_order_item_model->where($intent_order_item_where)->lock(true)->findOrEmpty();
                 if (!$intent_order_item->isEmpty()) throw new CommonException('INTENT_ITEM_BID_IS_EXIST');
 
                 $save_data = [
@@ -216,8 +226,18 @@ class CoreIntentService extends BaseApiService
                 ],$intent_item_id);
 
             }elseif ($data['type'] == IntentDict::BUY){
-                $intent_buy_info = $this->intentBuyInfo($this->site_id,$data['intent_id']);
-                if (empty($intent_buy_info)) throw new CommonException('INTENT_ERROR');
+                // 事务内对主表加排他行锁并二次校验 GRABBING 状态，防止一口价并发超抢
+                $intent_buy_model = (new Intent())->where([
+                    ['site_id', '=', $this->site_id],
+                    ['id', '=', $data['intent_id']],
+                ])->lock(true)->findOrEmpty();
+                if ($intent_buy_model->isEmpty() || $intent_buy_model['type'] != IntentDict::BUY) {
+                    throw new CommonException('INTENT_ERROR');
+                }
+                if ($intent_buy_model['status'] != IntentDict::GRABBING) {
+                    throw new CommonException('INTENT_IS_SIGNED');
+                }
+                $intent_buy_info = $intent_buy_model->toArray();
 
                 if ($data['source'] == 'store' && $data['store_id'] >= 0){
                     $uid = $data['store_id'];
@@ -329,13 +349,20 @@ class CoreIntentService extends BaseApiService
                 (new OrderItem())->insertAll($order_goods_data);
                 $order_data['order_id'] = $order['order_id'];
 
-                (new Intent())->where([['site_id', '=', $this->site_id], ['id', '=', $data['intent_id']]])->update([
+                $intentUpdated = (new Intent())->where([
+                    ['site_id', '=', $this->site_id],
+                    ['id', '=', $data['intent_id']],
+                    ['status', '=', IntentDict::GRABBING],
+                ])->update([
                     'order_id' => $order['order_id'],
                     'technician_id' => $data['technician_id'] ?? 0,
                     'store_id' => $data['store_id'] ?? 0,
                     'status' => IntentDict::SIGNED,
                     'accept_time' => time(),
                 ]);
+                if ($intentUpdated !== 1) {
+                    throw new CommonException('INTENT_IS_SIGNED');
+                }
 
                 // 更新支付单的 trade_id
                 (new Pay())
@@ -378,6 +405,9 @@ class CoreIntentService extends BaseApiService
         } catch (\Exception $e) {
             Db::rollback();
             throw new CommonException($e->getMessage());
+        }
+        } finally {
+            CoreGrabLockService::release($lock);
         }
     }
 
@@ -631,6 +661,9 @@ class CoreIntentService extends BaseApiService
                 if(in_array($value['intent']['status'],[IntentDict::BIDDING,IntentDict::GRABBING])){
                     $value['intent']['expire_time'] = ($value['intent']['auto_close_time'] - time()) * 1000;
                 }
+                if (!empty($where['lat']) && !empty($where['lng']) && !empty($value['intent']['taker_latitude']) && !empty($value['intent']['taker_longitude'])) {
+                    $value['intent']['distance'] = $this->calcDistanceKm((float)$where['lat'], (float)$where['lng'], (float)$value['intent']['taker_latitude'], (float)$value['intent']['taker_longitude']);
+                }
             }
         }
         return $list;
@@ -666,6 +699,9 @@ class CoreIntentService extends BaseApiService
         $intent_info['intent']['reserve_service_time'] = $this->formatTime($intent_info['intent']['reserve_service_time_stamp']);
         if(in_array($intent_info['intent']['status'],[IntentDict::BIDDING,IntentDict::GRABBING])){
             $intent_info['intent']['expire_time'] = ($intent_info['intent']['auto_close_time'] - time()) * 1000;
+        }
+        if (!empty($where['lat']) && !empty($where['lng']) && !empty($intent_info['intent']['taker_latitude']) && !empty($intent_info['intent']['taker_longitude'])) {
+            $intent_info['intent']['distance'] = $this->calcDistanceKm((float)$where['lat'], (float)$where['lng'], (float)$intent_info['intent']['taker_latitude'], (float)$intent_info['intent']['taker_longitude']);
         }
         return $intent_info;
     }
@@ -834,6 +870,16 @@ class CoreIntentService extends BaseApiService
         }
     }
 
+
+    private function calcDistanceKm(float $lat1, float $lng1, float $lat2, float $lng2): float
+    {
+        $radLat1 = deg2rad($lat1);
+        $radLat2 = deg2rad($lat2);
+        $a = $radLat1 - $radLat2;
+        $b = deg2rad($lng1) - deg2rad($lng2);
+        $s = 2 * asin(sqrt(pow(sin($a / 2), 2) + cos($radLat1) * cos($radLat2) * pow(sin($b / 2), 2)));
+        return round($s * 6371, 1);
+    }
 
     public function formatTime($timestamp)
     {

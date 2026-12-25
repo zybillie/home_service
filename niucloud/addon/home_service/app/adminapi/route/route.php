@@ -677,6 +677,11 @@ Route::group('home_service', function () {
     Route::delete('giftcard/:id', 'addon\home_service\app\adminapi\controller\giftcard\Giftcard@del');
 
     /***************************************************** 营销活动：PICC 保障团单 ****************************************************/
+    // 营销活动选美术配置
+    Route::get('marketing/art_style', 'addon\home_service\app\adminapi\controller\marketing\ArtStyle@getConfig');
+    Route::put('marketing/art_style', 'addon\home_service\app\adminapi\controller\marketing\ArtStyle@setConfig');
+    Route::post('marketing/art_style', 'addon\home_service\app\adminapi\controller\marketing\ArtStyle@setConfig');
+
     Route::get('insurance/config', 'addon\home_service\app\adminapi\controller\insurance\Insurance@getConfig');
     Route::put('insurance/config', 'addon\home_service\app\adminapi\controller\insurance\Insurance@setConfig');
     Route::post('insurance/config', 'addon\home_service\app\adminapi\controller\insurance\Insurance@setConfig');

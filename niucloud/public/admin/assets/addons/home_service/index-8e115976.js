@@ -1,0 +1,64 @@
+import { ElAside as l, ElDrawer as _ } from "element-plus/es";
+import { defineComponent as u, computed as c, watch as f, openBlock as w, createElementBlock as x, Fragment as y, createVNode as t, withCtx as m, unref as i } from "vue";
+import { useRoute as h } from "vue-router";
+import p from "./side-1cb92c79.js";
+import { u as b } from "./system-e8d93e22.js";
+import { _ as D } from "./_plugin-vue_export-helper-dad06003.js";
+import "/admin/assets/shared/core-shared.js";
+import "./user-66eb5c19.js";
+import "pinia";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "./tabbar-10263a45.js";
+import "/admin/assets/shared/core-shared.js";
+import "./addon-loader-cc1d8a11.js";
+import "./menu-item-e8668400.js";
+import "./index.vue_vue_type_style_index_0_lang-18dc23a0.js";
+import "/admin/assets/shared/admin-lang.js";
+
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "./index-a8ef9e07.js";
+const V = /* @__PURE__ */ u({
+  __name: "index",
+  setup(k) {
+    const e = b();
+    c(() => e.dark);
+    const s = h();
+    return f(s, () => {
+      e.$patch((o) => {
+        o.menuDrawer = !1;
+      });
+    }), (o, r) => {
+      const a = l, n = _;
+      return w(), x(y, null, [
+        t(a, { class: "layout-aside w-auto" }, {
+          default: m(() => [
+            t(p, { class: "hidden-xs-only slide" })
+          ]),
+          _: 1
+        }),
+        t(n, {
+          modelValue: i(e).menuDrawer,
+          "onUpdate:modelValue": r[0] || (r[0] = (d) => i(e).menuDrawer = d),
+          direction: "ltr",
+          "with-header": !1,
+          "custom-class": "aside-drawer",
+          size: "210px"
+        }, {
+          default: m(() => [
+            t(p)
+          ]),
+          _: 1
+        }, 8, ["modelValue"])
+      ], 64);
+    };
+  }
+});
+const Q = /* @__PURE__ */ D(V, [["__scopeId", "data-v-cb57f8db"]]);
+export {
+  Q as default
+};

@@ -1,1 +1,0 @@
-import{_ as o}from"./add-table.vue_vue_type_script_setup_true_lang-02caf522.js";import"vue";import"/admin/assets/shared/admin-lang.js";import"./tools-aa49cbee.js";import"./index-715e6192.js";import"pinia";import"@element-plus/icons-vue";import"axios";import"vue-router";import"/admin/assets/shared/admin-lang.js";export{o as default};

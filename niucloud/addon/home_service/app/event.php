@@ -12,6 +12,8 @@ return [
         'BottomNavigation' => ['addon\home_service\app\listener\BottomNavigationListener'],
 
         'WapIndex' => ['addon\home_service\app\listener\WapIndexListener'],
+        // 应用管理 → 营销活动聚合入口
+        'ShowCustomer' => ['addon\home_service\app\listener\ShowCustomerListener'],
 
         //主题色
         'ThemeColor' => ['addon\home_service\app\listener\diy\ThemeColorListener'],

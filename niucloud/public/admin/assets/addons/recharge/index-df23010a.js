@@ -1,0 +1,60 @@
+import { ElAside as l, ElDrawer as _ } from "element-plus/es";
+import { defineComponent as u, computed as c, watch as f, openBlock as w, createElementBlock as x, Fragment as y, createVNode as t, withCtx as m, unref as s } from "vue";
+import { useRoute as h } from "vue-router";
+import a from "./side-f971e6ed.js";
+import { u as b } from "./system-de3a04b7.js";
+import { _ as D } from "./_plugin-vue_export-helper-dad06003.js";
+import "/admin/assets/shared/core-shared.js";
+import "./user-4c1b5e37.js";
+import "pinia";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "/admin/assets/shared/core-shared.js";
+import "./tabbar-f7972123.js";
+import "/admin/assets/shared/core-shared.js";
+import "./addon-loader-5dddf908.js";
+import "./menu-item-4b5e9325.js";
+import "./index.vue_vue_type_script_setup_true_lang-5a5a43e9.js";
+import "/admin/assets/shared/core-shared.js";
+import "./index-e324f98a.js";
+import "/admin/assets/shared/core-shared.js";
+const V = /* @__PURE__ */ u({
+  __name: "index",
+  setup(k) {
+    const e = b();
+    c(() => e.dark);
+    const i = h();
+    return f(i, () => {
+      e.$patch((o) => {
+        o.menuDrawer = !1;
+      });
+    }), (o, r) => {
+      const p = l, n = _;
+      return w(), x(y, null, [
+        t(p, { class: "layout-aside w-auto" }, {
+          default: m(() => [
+            t(a, { class: "hidden-xs-only slide" })
+          ]),
+          _: 1
+        }),
+        t(n, {
+          modelValue: s(e).menuDrawer,
+          "onUpdate:modelValue": r[0] || (r[0] = (d) => s(e).menuDrawer = d),
+          direction: "ltr",
+          "with-header": !1,
+          "custom-class": "aside-drawer",
+          size: "210px"
+        }, {
+          default: m(() => [
+            t(a)
+          ]),
+          _: 1
+        }, 8, ["modelValue"])
+      ], 64);
+    };
+  }
+});
+const L = /* @__PURE__ */ D(V, [["__scopeId", "data-v-cb57f8db"]]);
+export {
+  L as default
+};

@@ -202,6 +202,20 @@
 		border-bottom: none !important;
 	}
 
+	/* 展开态自适应高度：
+	   1) 公共样式 .table-search-wrap .el-form { margin-bottom: -18px } 会把折叠容器高度缩短 18px，
+	      叠加 .el-collapse-item__wrap 的 overflow: hidden，导致展开后最后一行筛选被裁切，这里抵消该负边距 */
+	.dynamicCollapseForm ::v-deep .el-collapse-item__wrap .el-form {
+		margin-bottom: 0 !important;
+	}
+
+	/* 2) 展开完成后高度随内容自适应，不再被固定高度 / overflow: hidden 裁切；收起态仍为 display: none，不受影响 */
+	.dynamicCollapseForm ::v-deep .el-collapse-item.is-active .el-collapse-item__wrap:not(.collapse-transition) {
+		height: auto !important;
+		max-height: none !important;
+		overflow: visible !important;
+	}
+
 	.dynamicCollapseForm.border-style {
 		border-top: 1px solid #eaeaea !important;
 		border-bottom: 1px solid #eaeaea !important;

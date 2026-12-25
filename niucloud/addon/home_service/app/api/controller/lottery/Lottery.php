@@ -19,7 +19,11 @@ class Lottery extends BaseApiController
 
     public function info(int $id = 0)
     {
-        return success((new LotteryService())->getInfo($id));
+        $info = (new LotteryService())->getInfo($id);
+        if (is_array($info)) {
+            $info['art_config'] = (new \addon\home_service\app\service\core\marketing\CoreMarketingArtService())->getActivityArtConfig((int)$this->request->siteId(), 'lottery');
+        }
+        return success($info);
     }
 
     public function draw(int $id)

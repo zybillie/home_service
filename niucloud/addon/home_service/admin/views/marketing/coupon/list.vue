@@ -5,7 +5,10 @@
 
             <div class="flex justify-between items-center">
                 <span class="text-page-title">{{ pageName }}</span>
-                <el-button type="primary" @click="handleChange">{{ t('addCoupon') }}</el-button>
+                <div class="flex items-center gap-[10px]">
+                    <marketing-activity-actions activity="coupon_popup" />
+                    <el-button type="primary" @click="handleChange">{{ t('addCoupon') }}</el-button>
+                </div>
             </div>
 
             <!-- 搜索 -->
@@ -153,6 +156,7 @@ import couponCollection from '@/addon/home_service/views/marketing/coupon/compon
 import CouponSendRecords from '@/addon/home_service/views/marketing/coupon/components/coupon-send-records.vue'
 import couponSendPopup from '@/addon/home_service/views/marketing/coupon/components/coupon-send-popop.vue'
 import spreadPopup from '@/components/spread-popup/index.vue'
+import MarketingActivityActions from '@/addon/home_service/components/marketing-activity-actions/index.vue'
 
 const router = useRouter()
 const route = useRoute()

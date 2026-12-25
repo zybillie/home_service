@@ -3,7 +3,10 @@
         <!-- 表单 -->
         <el-form class="page-form" :model="formData" @submit.prevent label-width="120px" ref="formRef" :rules="formRules" v-loading="loading">
             <el-form-item :label="t('selectCoupon')" prop="title">
-                <div>{{ couponTitle }}</div>
+                <div style="display:flex;align-items:center;gap:12px;width:100%;padding:4px 16px;border-radius:12px;background:linear-gradient(105deg,#fff1dc,transparent)">
+                    <img src="./voucher.svg" alt="" width="68" height="68">
+                    <strong style="overflow-wrap:anywhere">{{ couponTitle }}</strong>
+                </div>
             </el-form-item>
             <el-form-item :label="t('sendNum')" prop="send_num">
                 <div>

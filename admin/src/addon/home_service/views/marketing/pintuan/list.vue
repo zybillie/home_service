@@ -8,7 +8,8 @@
                         配置多人拼团优惠活动，支持多规格拼团价、虚拟成团、开团列表与拼团订单全链路管理。
                     </p>
                 </div>
-                <div class="flex gap-[10px]">
+                <div class="flex items-center gap-[10px]">
+                    <marketing-activity-actions ref="marketingActionsRef" activity="pintuan" />
                     <el-button @click="openOrdersDrawer(0)">全部拼团订单</el-button>
                     <el-button type="primary" @click="openFormDialog()">新建拼团活动</el-button>
                 </div>
@@ -89,9 +90,10 @@
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" fixed="right" width="260" align="right">
+                <el-table-column label="操作" fixed="right" width="310" align="right">
                     <template #default="{ row }">
                         <el-button type="primary" link @click="openFormDialog(row.pintuan_id)">编辑</el-button>
+                        <el-button type="primary" link @click="marketingActionsRef?.openPreview(row.pintuan_id)">预览</el-button>
                         <el-button type="primary" link @click="openGroupsDrawer(row)">开团记录</el-button>
                         <el-button type="primary" link @click="openOrdersDrawer(row.pintuan_id)">订单</el-button>
                         <el-button
@@ -288,6 +290,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { img } from '@/utils/common'
+import MarketingActivityActions from '@/addon/home_service/components/marketing-activity-actions/index.vue'
 import { getGoodsList } from '@/addon/home_service/api/goods'
 import {
     getPintuanList,
@@ -302,6 +305,7 @@ import {
 
 const route = useRoute()
 const pageName = computed(() => (route.meta?.title as string) || '拼团活动')
+const marketingActionsRef = ref<any>(null)
 
 const searchParam = reactive({
     pintuan_name: '',

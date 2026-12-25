@@ -95,7 +95,7 @@
 	const detailTableData = reactive({
 		page: 1,
 		limit: 10,
-		total: 100, // 假数据总数，实际需接口返回
+		total: 0,
 		loading: false,
 		data: [],
 		searchParam: {

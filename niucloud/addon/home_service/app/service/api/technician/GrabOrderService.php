@@ -13,6 +13,7 @@ use core\base\BaseApiService;
 use core\exception\CommonException;
 use think\facade\Db;
 use addon\home_service\app\service\core\order\SubStatusTrait;
+use addon\home_service\app\service\core\graborder\CoreGrabLockService;
 use addon\home_service\app\service\core\graborder\CoreGrabOrderService;
 use addon\home_service\app\dict\goods\GoodsDict;
 
@@ -62,6 +63,9 @@ class GrabOrderService extends BaseApiService
     public function getPage(array $where)
     {
         $where['category_ids'] = ($where['category_id'] === 'all') ? ($this->technician_info['category_id'] ?? '') : $where['category_id'] ?? '';
+        // fallback tech coords when client omits lat/lng
+        if (empty($where['lat']) && !empty($this->technician_info['lat'])) { $where['lat'] = $this->technician_info['lat']; }
+        if (empty($where['lng']) && !empty($this->technician_info['lng'])) { $where['lng'] = $this->technician_info['lng']; }
         $where['is_grab'] = GoodsDict::GRAB_MODE_BOTH . ',' . GoodsDict::GRAB_MODE_TECHNICIAN;
         $list = (new CoreGrabOrderService)->getPage($where, $this->site_id);
         foreach ($list['data'] as &$team) {
@@ -103,6 +107,8 @@ class GrabOrderService extends BaseApiService
      */
     public function grab($orderId)
     {
+        $lock = CoreGrabLockService::acquire('grab:order:' . (int)$orderId, 5, 'HOME_SERVICE_ORDER_GRAB_FAILED');
+        try {
         $order = $this->model
             ->where('order_id', $orderId) // 简化查询条件
             ->with(['item' => function ($query) {
@@ -153,6 +159,9 @@ class GrabOrderService extends BaseApiService
         } catch (\Exception $e) {
             Db::rollback(); // 显式回滚，确保事务安全
             throw new CommonException($e->getMessage() ?: 'HOME_SERVICE_ORDER_GRAB_ERROR');
+        }
+        } finally {
+            CoreGrabLockService::release($lock);
         }
     }
 

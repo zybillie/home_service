@@ -8,7 +8,8 @@
                         管理礼品卡/兑换卡批次，支持余额卡、优惠券卡、服务商品卡，提供批量生码、CSV 导出、作废及核销流水追踪。
                     </p>
                 </div>
-                <div class="flex gap-[10px]">
+                <div class="flex items-center gap-[10px]">
+                    <marketing-activity-actions activity="giftcard" />
                     <el-button @click="openRecordsDrawer(0)">全部核销流水</el-button>
                     <el-button type="primary" @click="openFormDialog()">新建卡密批次</el-button>
                 </div>
@@ -193,6 +194,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { getGoodsList } from '@/addon/home_service/api/goods'
+import MarketingActivityActions from '@/addon/home_service/components/marketing-activity-actions/index.vue'
 import { getCouponList } from '@/addon/home_service/api/marketing'
 import {
     getGiftcardList,

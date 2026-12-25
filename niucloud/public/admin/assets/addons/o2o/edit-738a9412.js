@@ -18,7 +18,7 @@ import "/admin/assets/shared/core-shared.js";
 import "/admin/assets/shared/core-shared.js";
 import "/admin/assets/shared/core-shared.js";
 import "/admin/assets/shared/core-shared.js";
-import "./goods_default-bd0cc1e2.js";
+import "./goods_default-68541be4.js";
 const X = (N) => (Ge("data-v-8b0aef87"), N = N(), Ie(), N), Ae = { class: "main-container" }, Me = { class: "ml-[10px]" }, ze = /* @__PURE__ */ X(() => /* @__PURE__ */ p("span", null, "元", -1)), He = /* @__PURE__ */ X(() => /* @__PURE__ */ p("span", null, "元", -1)), Je = { class: "fixed-footer-wrap" }, Ke = { class: "fixed-footer" }, Qe = /* @__PURE__ */ Te({
   __name: "edit",
   setup(N) {

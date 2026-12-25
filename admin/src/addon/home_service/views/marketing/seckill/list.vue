@@ -8,7 +8,8 @@
                         配置限时秒杀活动，支持按商品规格独立设置秒杀价、秒杀库存、每人限购及防超卖原子扣减。
                     </p>
                 </div>
-                <div class="flex gap-[10px]">
+                <div class="flex items-center gap-[10px]">
+                    <marketing-activity-actions ref="marketingActionsRef" activity="seckill" />
                     <el-button @click="openOrdersDrawer(0)">全部秒杀订单</el-button>
                     <el-button type="primary" @click="openFormDialog()">新建秒杀活动</el-button>
                 </div>
@@ -64,9 +65,10 @@
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" fixed="right" width="230" align="right">
+                <el-table-column label="操作" fixed="right" width="280" align="right">
                     <template #default="{ row }">
                         <el-button type="primary" link @click="openFormDialog(row.seckill_id)">编辑</el-button>
+                        <el-button type="primary" link @click="marketingActionsRef?.openPreview(row.seckill_id)">预览</el-button>
                         <el-button type="primary" link @click="openOrdersDrawer(row.seckill_id)">订单</el-button>
                         <el-button v-if="(row.real_status ?? row.status) === -1" type="success" link @click="toggleStatus(row, 1)">启用</el-button>
                         <el-button v-else type="warning" link @click="toggleStatus(row, -1)">关闭</el-button>
@@ -191,6 +193,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { getGoodsList } from '@/addon/home_service/api/goods'
+import MarketingActivityActions from '@/addon/home_service/components/marketing-activity-actions/index.vue'
 import {
     getSeckillList,
     getSeckillInfo,
@@ -203,6 +206,7 @@ import {
 
 const route = useRoute()
 const pageName = computed(() => (route.meta?.title as string) || '限时秒杀')
+const marketingActionsRef = ref<any>(null)
 
 const searchParam = reactive({ seckill_name: '', status: '' as number | '' })
 const tableData = reactive({ page: 1, limit: 10, total: 0, loading: false, data: [] as any[] })

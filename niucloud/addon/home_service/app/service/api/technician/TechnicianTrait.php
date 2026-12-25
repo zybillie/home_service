@@ -24,7 +24,7 @@ trait TechnicianTrait
             return;
         }
         $this->technician_info = (new Technician())
-            ->field('id,site_id,member_id,mobile,real_name,status,category_id,city_id,store_id')
+            ->field('id,site_id,member_id,mobile,real_name,status,category_id,city_id,store_id,lng,lat')
             ->where([
                 ['member_id', '=', $this->member_id],
                 ['site_id', '=', $this->site_id]

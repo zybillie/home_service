@@ -1,6 +1,6 @@
 import { ElTableColumn as E, ElImage as D, ElLoadingDirective as T } from "element-plus/es";
 import { defineComponent as k, computed as R, ref as y, reactive as I, withDirectives as G, openBlock as O, createBlock as N, unref as c, withCtx as i, createElementVNode as n, toDisplayString as u, createVNode as s, nextTick as $ } from "vue";
-import { _ as B } from "./category_default-ea8f7266.js";
+import { _ as B } from "./category_default-8b25c230.js";
 import { t as g } from "/admin/assets/shared/admin-lang.js";
 import { img as L } from "/admin/assets/shared/core-shared.js";
 import { ElTable as V, ElMessage as j } from "element-plus";

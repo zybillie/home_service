@@ -85,7 +85,8 @@
 										<div class="w-[60px] max-h-[60px]">
 											<div class="min-w-[60px] h-[60px] flex items-center justify-center">
 												<el-image v-if="row.image_mid" class="w-[60px] h-[60px]"
-													:src="img(row.image_mid)" fit="contain">
+													:src="img(firstImagePath(row.image_mid))" fit="contain"
+										:preview-src-list="imagePathList(row.image_mid).map((u) => img(u))" preview-teleported>
 													<template #error>
 														<div class="image-slot">
 															<img class="w-[60px] h-[60px]"
@@ -197,6 +198,45 @@
 	import selectOrderlabel from '@/addon/home_service/views/order/components/select-orderlabel.vue';
 	import selectTechnician from '@/addon/home_service/views/order/components/select-technician.vue';
 	import { AnyObject } from '@/types/global'
+
+	// image_mid 后端返回数组（也可能是逗号分隔字符串），统一归一化为字符串数组，避免 img() 内部 startsWith 报错
+	const imagePathList = (value: any): string[] => {
+		if (value === null || value === undefined) return []
+		let list: any[] = []
+		if (Array.isArray(value)) {
+			list = value
+		} else if (typeof value === 'string') {
+			const text = value.trim()
+			if (!text) return []
+			if (text.charAt(0) === '[') {
+				try {
+					const parsed = JSON.parse(text)
+					list = Array.isArray(parsed) ? parsed : [text]
+				} catch (e) {
+					list = text.split(',')
+				}
+			} else {
+				list = text.split(',')
+			}
+		} else {
+			return []
+		}
+		const result: string[] = []
+		list.forEach((item: any) => {
+			if (typeof item === 'string') {
+				const v = item.trim()
+				if (v) result.push(v)
+			} else if (item && typeof item === 'object' && !Array.isArray(item)) {
+				const v = item.url || item.path || item.image || ''
+				if (typeof v === 'string' && v.trim()) result.push(v.trim())
+			}
+		})
+		return result
+	}
+	const firstImagePath = (value: any): string => {
+		const list = imagePathList(value)
+		return list.length ? list[0] : ''
+	}
 	const tagDialogVisible = ref(false);
 	const currentTags = ref([]); // 当前标签列表
 	let tagSelectCallback : (id : number | string) => void; // 存储标签选择后的回调

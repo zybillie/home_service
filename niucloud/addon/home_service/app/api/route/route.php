@@ -715,6 +715,7 @@ Route::group('home_service', function () {
     Route::get('lottery/:id', 'addon\home_service\app\api\controller\lottery\Lottery@info');
     // 首页弹窗配置 + 可领优惠券
     Route::get('popup_coupons', 'addon\home_service\app\api\controller\marketing\PopupCoupon@lists');
+    Route::get('marketing/art_style', 'addon\home_service\app\api\controller\marketing\ArtStyle@getConfig');
 
     /***************************************************** 营销活动第二批：秒杀 / 保障（免登录） ****************************************************/
     // 秒杀活动列表（进行中/未开始）

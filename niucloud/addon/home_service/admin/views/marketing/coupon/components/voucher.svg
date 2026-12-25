@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="red" x2="0.3" y2="1"><stop stop-color="#ff9953"/><stop offset="1" stop-color="#ec2345"/></linearGradient>
+<linearGradient id="gold" x2="0.4" y2="1"><stop stop-color="#fffbb0"/><stop offset=".5" stop-color="#ffcc47"/><stop offset="1" stop-color="#ff8c17"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="104" rx="38" ry="5" fill="#df5520" opacity=".14"/>
+<g transform="rotate(-14 60 60)">
+<rect x="21" y="24" width="87" height="57" rx="10" fill="url(#gold)" transform="rotate(22 65 52)"/>
+<path d="M18 37h82q7 0 7 8v14a9 9 0 0 0 0 18v12q0 7-7 7H18q-8 0-8-7V77a9 9 0 0 0 0-18V45q0-8 8-8" fill="url(#red)" stroke="#fff1b7" stroke-width="3"/>
+<path stroke="#ffe0a2" stroke-width="3" stroke-dasharray="6 4" d="M80 43v49"/>
+<g fill="none" stroke="#fff9cd" stroke-width="6" stroke-linecap="round"><circle cx="40" cy="58" r="5"/><circle cx="60" cy="76" r="5"/><path d="M39 80l22-27"/></g></g>
+<path fill="#ffb629" d="M16 9q1 11 10 12-9 1-10 12Q15 22 6 21q9-1 10-12M104 79q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11"/>
+</svg>

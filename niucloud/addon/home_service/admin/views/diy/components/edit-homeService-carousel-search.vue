@@ -1,6 +1,42 @@
 <template>
     <!-- 内容 -->
     <div class="content-wrap" v-show="diyStore.editTab == 'content'">
+        <div class="edit-attr-item-wrap" v-if="isCustomHeaderMode">
+            <h3 class="mb-[10px]">品牌顶栏配置（1:1 原版可编辑）</h3>
+            <el-form label-width="100px" class="px-[10px]" @submit.prevent>
+                <el-form-item label="顶栏风格">
+                    <el-radio-group v-model="diyStore.editComponent.search.style">
+                        <el-radio label="wanshifu">万师傅顶栏</el-radio>
+                        <el-radio label="qingxi">轻喜到家顶栏</el-radio>
+                        <el-radio label="style-2">标准默认</el-radio>
+                    </el-radio-group>
+                </el-form-item>
+                <el-form-item label="品牌主标题">
+                    <el-input v-model.trim="diyStore.editComponent.brand.title" :placeholder="isQingxiHeader ? '如：轻喜到家' : '如：万师傅'" clearable maxlength="16" />
+                </el-form-item>
+                <el-form-item :label="isQingxiHeader ? '活动标签文案' : '品牌副标'">
+                    <el-input v-model.trim="diyStore.editComponent.brand.slogan" :placeholder="isQingxiHeader ? '如：家政年货节' : '如：价格透明·服务保障'" clearable maxlength="24" />
+                </el-form-item>
+                <el-form-item label="显示右侧角标">
+                    <el-switch v-model="diyStore.editComponent.brand.showBadge" />
+                </el-form-item>
+                <template v-if="diyStore.editComponent.brand.showBadge">
+                    <el-form-item :label="isQingxiHeader ? '圆形角标字' : '高亮角标前缀'">
+                        <el-input v-model.trim="diyStore.editComponent.brand.badgeHighlight" :placeholder="isQingxiHeader ? '如：省' : '如：AI'" clearable maxlength="6" />
+                    </el-form-item>
+                    <el-form-item v-if="!isQingxiHeader" label="角标后缀">
+                        <el-input v-model.trim="diyStore.editComponent.brand.badgeSuffix" placeholder="如：版" clearable maxlength="6" />
+                    </el-form-item>
+                </template>
+                <el-form-item v-if="!isQingxiHeader" label="搜索按钮文案">
+                    <el-input v-model.trim="diyStore.editComponent.search.btnText" placeholder="如：搜索" clearable maxlength="6" />
+                </el-form-item>
+                <el-form-item label="默认定位城市">
+                    <el-input v-model.trim="diyStore.editComponent.search.defaultCity" :placeholder="isQingxiHeader ? '如：南通市' : '如：崇川区'" clearable maxlength="12" />
+                </el-form-item>
+            </el-form>
+        </div>
+
         <div class="edit-attr-item-wrap">
             <h3 class="mb-[10px]">{{ t('carouselSearchShowPosition') }}</h3>
             <el-form label-width="100px" class="px-[10px]">
@@ -222,7 +258,7 @@
 import { t } from '@/lang'
 import { img } from '@/utils/common'
 import useDiyStore from '@/stores/modules/diy'
-import { ref, reactive, watch, onMounted, nextTick } from 'vue'
+import { computed,  ref, reactive, watch, onMounted, nextTick  } from 'vue'
 import { ElTable } from 'element-plus'
 import Sortable from 'sortablejs'
 import { range, cloneDeep } from 'lodash-es'
@@ -230,6 +266,30 @@ import { range, cloneDeep } from 'lodash-es'
 import { getDiyPageListByCarouselSearch } from '@/app/api/diy'
 
 const diyStore = useDiyStore()
+
+const isQingxiHeader = computed(() => {
+    const c = diyStore.editComponent
+    return c?.search?.style === 'qingxi' || String(c?.id || '').startsWith('qx_')
+})
+const isWanshifuHeader = computed(() => {
+    const c = diyStore.editComponent
+    return !isQingxiHeader.value && (c?.search?.style === 'wanshifu' || String(c?.id || '').startsWith('ws_'))
+})
+const isCustomHeaderMode = computed(() => isWanshifuHeader.value || isQingxiHeader.value)
+
+if (!diyStore.editComponent.brand || typeof diyStore.editComponent.brand !== 'object') {
+    diyStore.editComponent.brand = isQingxiHeader.value
+        ? { title: '轻喜到家', slogan: '家政年货节', badgeHighlight: '省', badgeSuffix: '', showBadge: true }
+        : { title: '万师傅', slogan: '价格透明·服务保障', badgeHighlight: 'AI', badgeSuffix: '版', showBadge: true }
+} else {
+    if (typeof diyStore.editComponent.brand.showBadge === 'undefined') diyStore.editComponent.brand.showBadge = true
+}
+if (isWanshifuHeader.value) {
+    if (!diyStore.editComponent.search.btnText) diyStore.editComponent.search.btnText = '搜索'
+    if (!diyStore.editComponent.search.defaultCity) diyStore.editComponent.search.defaultCity = '崇川区'
+} else if (isQingxiHeader.value) {
+    if (!diyStore.editComponent.search.defaultCity) diyStore.editComponent.search.defaultCity = '南通市'
+}
 diyStore.editComponent.ignore = ['componentBgColor', 'componentBgUrl', 'marginTop', 'marginBottom', 'topRounded', 'bottomRounded', 'pageBgColor', 'marginBoth'] // 忽略公共属性
 
 // 组件验证

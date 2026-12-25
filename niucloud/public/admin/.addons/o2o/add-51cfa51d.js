@@ -1,6 +1,6 @@
 import { ElPageHeader as te, ElCard as oe, ElInput as ae, ElFormItem as ie, ElRadio as re, ElRadioGroup as de, ElCascader as ue, ElImage as ne, ElTableColumn as se, ElButton as me, ElTable as _e, ElDatePicker as pe, ElForm as ve } from "element-plus/es";
 import { defineComponent as ce, ref as x, computed as fe, openBlock as f, createElementBlock as R, createVNode as o, withCtx as a, unref as r, createTextVNode as u, createBlock as y, createElementVNode as s, createCommentVNode as w, toDisplayString as _, withDirectives as V, vShow as b } from "vue";
-import { _ as L } from "./goods_default-bd0cc1e2.js";
+import { _ as L } from "./goods_default-68541be4.js";
 import { t as i } from "/admin/assets/shared/admin-lang.js";
 import { useRoute as ge, useRouter as ye } from "vue-router";
 import { g as Ve, a as be } from "./marketing-b08cdd07.js";

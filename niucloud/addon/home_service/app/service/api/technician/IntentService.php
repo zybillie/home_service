@@ -46,6 +46,9 @@ class IntentService extends BaseApiService
         $data['source'] = 'technician';
         $data['technician_id'] = $this->technician_id;
         $data['member_id'] = $this->member_id;
+        // fallback tech coords
+        if (empty($data['lat']) && !empty($this->technician_info['lat'])) { $data['lat'] = $this->technician_info['lat']; }
+        if (empty($data['lng']) && !empty($this->technician_info['lng'])) { $data['lng'] = $this->technician_info['lng']; }
         return $data;
     }
 

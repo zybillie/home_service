@@ -16,7 +16,11 @@ class PopupCoupon extends BaseApiController
         $data = $this->request->params([['coupon_ids', '']]);
         $site_id = (int)$this->request->siteId();
         $member_id = (int)$this->request->memberId();
-        return success((new CorePopupCouponService())->getPopupCoupons($site_id, $member_id, $data['coupon_ids']));
+        $__popRes = (new CorePopupCouponService())->getPopupCoupons($site_id, $member_id, $data['coupon_ids']);
+        if (is_array($__popRes)) {
+            $__popRes['art_config'] = (new \addon\home_service\app\service\core\marketing\CoreMarketingArtService())->getActivityArtConfig((int)$this->request->siteId(), 'coupon_popup');
+        }
+        return success($__popRes);
     }
 
     public function claim()

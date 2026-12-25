@@ -1,6 +1,6 @@
 import { ElButton as ne, ElInput as ie, ElFormItem as de, ElCascader as me, ElDatePicker as ce, ElForm as pe, ElCard as ue, ElTabPane as _e, ElTabs as ge, ElImage as fe, ElTag as he, ElTableColumn as be, ElTable as ye, ElPagination as Pe, ElLoadingDirective as ve } from "element-plus/es";
 import { defineComponent as xe, ref as v, reactive as I, openBlock as g, createElementBlock as w, createVNode as s, withCtx as n, createElementVNode as i, toDisplayString as m, unref as l, createTextVNode as u, withDirectives as x, vModelText as $, createBlock as k, createCommentVNode as C } from "vue";
-import { _ as j } from "./goods_default-68541be4.js";
+import { _ as j } from "./goods_default-bd0cc1e2.js";
 import { t as o } from "/admin/assets/shared/admin-lang.js";
 import { g as ke } from "./category-53567ab2.js";
 import { c as Ce, d as Te, f as Ee, h as Ve, i as we } from "./goods-561333b5.js";

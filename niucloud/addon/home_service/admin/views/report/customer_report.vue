@@ -207,15 +207,11 @@
 	const loadStoreIncomeTrend = async (params: Record<string, any>) => {
 		try {
 			const res = await getStoreIncomeTrend(params)
-			// 由于接口返回数据格式与预期不符，暂时使用模拟数据
-			const mockXAxis = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
-			const mockSeries = [0, 0, 0, 0, 0, 0, 0, 0, 3000, 0, 0, 0]
-			
-			if (storeIncomeChart) {
+			if (res.data && storeIncomeChart) {
 				storeIncomeChart.setOption({
 					xAxis: {
 						type: 'category',
-						data: mockXAxis
+						data: res.data.xAxis || []
 					},
 					yAxis: {
 						type: 'value',
@@ -224,7 +220,7 @@
 						}
 					},
 					series: [{
-						data: mockSeries,
+						data: res.data.series || [],
 						type: 'line',
 						smooth: true,
 						lineStyle: {

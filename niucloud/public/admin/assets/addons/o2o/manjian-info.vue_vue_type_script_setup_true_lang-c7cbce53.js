@@ -1,6 +1,6 @@
 import { ElImage as C, ElButton as E, ElDialog as F } from "element-plus/es";
 import { defineComponent as B, ref as g, openBlock as n, createBlock as m, withCtx as x, createElementVNode as t, createVNode as N, createTextVNode as D, createElementBlock as l, Fragment as _, renderList as u, toDisplayString as c, normalizeClass as y, unref as q, createCommentVNode as v } from "vue";
-import { _ as w } from "./goods_default-bd0cc1e2.js";
+import { _ as w } from "./goods_default-68541be4.js";
 import { img as z } from "/admin/assets/shared/core-shared.js";
 import { c as b } from "./cloneDeep-506ebb89.js";
 const L = { class: "min-h-[150px] max-h-[300px] overflow-auto" }, M = { class: "flex items-center" }, S = /* @__PURE__ */ t("div", { class: "nc-iconfont nc-icon-qianbaoyueV6xx !text-[14px] mr-[5px]" }, null, -1), T = { class: "text-[14px] font-500" }, U = { class: "mt-[10px]" }, A = {

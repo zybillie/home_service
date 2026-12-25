@@ -2,13 +2,17 @@
     <div class="main-container">
         <el-card class="box-card !border-none" shadow="never">
             <div class="flex justify-between items-center mb-[18px]">
-                <div>
+                <img src="./wheel.svg" alt="" width="78" height="78" style="margin-right:16px">
+                <div style="flex:1">
                     <span class="text-page-title">{{ pageName }}</span>
                     <p class="text-[12px] text-[#909399] mt-[4px]">
                         配置幸运抽奖转盘活动，支持谢谢参与、积分、余额、优惠券多类型奖品及权重概率、库存与中奖记录管理。
                     </p>
                 </div>
-                <el-button type="primary" @click="openFormDialog()">新建抽奖活动</el-button>
+                <div class="flex items-center gap-[10px]">
+                    <marketing-activity-actions ref="marketingActionsRef" activity="lottery" />
+                    <el-button type="primary" @click="openFormDialog()">新建抽奖活动</el-button>
+                </div>
             </div>
 
             <!-- 筛选栏 -->
@@ -82,9 +86,10 @@
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" fixed="right" width="240" align="right">
+                <el-table-column label="操作" fixed="right" width="290" align="right">
                     <template #default="{ row }">
                         <el-button type="primary" link @click="openFormDialog(row.lottery_id)">编辑</el-button>
+                        <el-button type="primary" link @click="marketingActionsRef?.openPreview(row.lottery_id)">预览</el-button>
                         <el-button type="primary" link @click="openRecordsDrawer(row)">中奖记录</el-button>
                         <el-button
                             v-if="(row.real_status ?? row.status) === -1"
@@ -272,6 +277,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { img } from '@/utils/common'
+import MarketingActivityActions from '@/addon/home_service/components/marketing-activity-actions/index.vue'
 import { getCouponList } from '@/addon/home_service/api/marketing'
 import {
     getLotteryList,
@@ -285,6 +291,7 @@ import {
 
 const route = useRoute()
 const pageName = computed(() => (route.meta?.title as string) || '幸运抽奖')
+const marketingActionsRef = ref<any>(null)
 
 const searchParam = reactive({
     lottery_name: '',

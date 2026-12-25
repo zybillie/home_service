@@ -159,7 +159,7 @@
 	const withdrawalTableData = reactive({
 		page: 1,
 		limit: 10,
-		total: 3, // 假数据总数，实际由接口返回
+		total: 0,
 		loading: false,
 		data: [],
 		searchParam: {

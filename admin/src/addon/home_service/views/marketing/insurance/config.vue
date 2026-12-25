@@ -8,7 +8,10 @@
                         配置中国人保 PICC 家政服务保障团单参数与保司 API 扩展口，支持支付后自动承保与手工补投/退保。
                     </p>
                 </div>
-                <el-button type="primary" :loading="saving" @click="saveConfig">保存配置</el-button>
+                <div class="flex items-center gap-[10px]">
+                    <marketing-activity-actions activity="insurance" />
+                    <el-button type="primary" :loading="saving" @click="saveConfig">保存配置</el-button>
+                </div>
             </div>
 
             <el-form :model="form" label-width="135px" class="max-w-[820px]">
@@ -108,6 +111,7 @@
 </template>
 
 <script lang="ts" setup>
+import MarketingActivityActions from '@/addon/home_service/components/marketing-activity-actions/index.vue'
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessageBox } from 'element-plus'

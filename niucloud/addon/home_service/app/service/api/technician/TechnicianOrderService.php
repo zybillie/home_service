@@ -143,7 +143,7 @@ class TechnicianOrderService extends BaseApiService
             ->with(['item' => function ($query) {
                 $query->field('order_id, item_id, item_name, item_image, pay_time,price, num, item_money, site_id, item_images,is_force_clock_in,is_force_departure,is_finish_photograph');
             }])
-            ->nearby($where['lat'] ?? 0, $where['lng'] ?? 0, $where['distance'])
+            ->nearby(!empty($where['lat']) ? $where['lat'] : ($this->technician_info['lat'] ?? 0), !empty($where['lng']) ? $where['lng'] : ($this->technician_info['lng'] ?? 0), !empty($where['distance']) ? $where['distance'] : 'all') // fallback tech coords
             ->order($order)
             ->append(['order_status_info', 'time_reminder', 'grab_type_name']);
         $list = $this->pageQuery($search_model);

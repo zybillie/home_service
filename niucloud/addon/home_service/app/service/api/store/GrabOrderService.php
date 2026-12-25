@@ -15,6 +15,7 @@ use addon\home_service\app\dict\order\OrderDict;
 use addon\home_service\app\dict\order\OrderLogDict;
 use addon\home_service\app\dict\order\StoreOrderDict;
 use addon\home_service\app\model\order\Order;
+use addon\home_service\app\service\core\graborder\CoreGrabLockService;
 use addon\home_service\app\service\core\graborder\CoreGrabOrderService;
 use addon\home_service\app\service\core\order\CoreOrderConfigService;
 use addon\home_service\app\service\core\order\CoreOrderLogService;
@@ -104,6 +105,8 @@ class GrabOrderService extends BaseApiService
      */
     public function grab($orderId)
     {
+        $lock = CoreGrabLockService::acquire('grab:order:' . (int)$orderId, 5, 'HOME_SERVICE_ORDER_GRAB_FAILED');
+        try {
         $order = $this->model
             ->where('order_id', $orderId) // 简化查询条件
             ->findOrEmpty();
@@ -124,7 +127,8 @@ class GrabOrderService extends BaseApiService
             $updateResult = $this->model
                 ->where('order_id', $orderId)
                 ->where('order_status', StoreOrderDict::WAIT_DISPATCH) // 确保状态未变
-                ->where('store_id', 0) // 确保未被其他技师抢单
+                ->where('technician_id', 0) // 确保未被技师抢单
+                ->where('store_id', 0) // 确保未被其他门店抢单
                 ->update([
                     'store_id' => $this->store_id,
                     'dispatch_timeout_time' => $dispatch_timeout_time,
@@ -140,6 +144,9 @@ class GrabOrderService extends BaseApiService
             Db::rollback(); // 显式回滚，确保事务安全
             throw new CommonException($e->getMessage() ?: 'HOME_SERVICE_ORDER_GRAB_ERROR');
         }
+        } finally {
+            CoreGrabLockService::release($lock);
+        }
     }
 
     /**
@@ -149,7 +156,7 @@ class GrabOrderService extends BaseApiService
     {
         $invalid =
             $order->order_status != OrderDict::WAIT_DISPATCH ||
-            !empty($order->store_id) ||
+            !empty($order->technician_id) ||
             !empty($order->store_id);
         if ($invalid) {
             throw new CommonException('HOME_SERVICE_ORDER_IS_NOT_GRAB');
