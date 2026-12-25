@@ -3,7 +3,11 @@
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" isBack />
 		<!-- #endif -->
-		<template v-if="!loading">
+		<view v-if="missingId" class="flex flex-col items-center justify-center pt-[200rpx]">
+			<text class="nc-iconfont nc-icon-wodeV6xx1 text-[90rpx] text-[#c8c9cc]"></text>
+			<text class="text-[28rpx] text-[#999] mt-[24rpx]">提现详情不存在</text>
+		</view>
+		<template v-else-if="!loading">
 			<view class="sidebar-margin card-template mt-[20rpx] !pt-[60rpx] !pb-[40rpx]">
 				<!-- <view class="flex flex-col justify-center items-center mb-[44rpx]" v-if="cashOutInfo.status == 4 && cashOutInfo.transfer_type == 'wechatpay'">
                   <image class="h-[70rpx] w-[70rpx] mb-[24rpx]" :src="img('static/resource/images/member/apply_withdrawal/transfer.png')" mode="widthFix" />
@@ -147,7 +151,7 @@
 	import { reactive, ref } from 'vue'
 	import { onLoad, onUnload } from '@dcloudio/uni-app'
 	import { t } from '@/locale'
-	import { redirect, img, goback, isWeixinBrowser } from '@/utils/common';
+	import { redirect, img, isWeixinBrowser } from '@/utils/common';
 	import { getCashOutDetail, getCashOutTransfer, memberCancel } from '@/addon/home_service/technician/api/member';
 	import wechat from '@/utils/wechat'
 	import useConfigStore from "@/stores/config";
@@ -165,17 +169,16 @@
 	const operateLoading = ref(false)
 	let timer : any = null
 	let openId = uni.getStorageSync('openid') || ''
+	const missingId = ref<boolean>(false);
 	onLoad((option : any) => {
-		let id = option.id || "";
-		if (id) {
+		let id = (option && option.id) ? String(option.id).trim() : "";
+		if (id && id !== 'undefined' && id !== 'null') {
 			getCashOutAccountListFn(id)
 		} else {
-			let parameter = {
-				url: '/app/pages/member/cash_out',
-				title: '提现详情不存在',
-				mode: 'reLaunch'
-			};
-			goback(parameter);
+			// 缺少 id 直接访问：不请求详情接口，展示空状态
+			missingId.value = true;
+			loading.value = false;
+			return;
 		}
 	})
 
@@ -299,7 +302,8 @@
 	onUnload(() => {
 		// #ifdef  H5 || APP
 		try {
-			uni.closePreviewImage()
+			const previewTask : any = uni.closePreviewImage({ fail: () => {} } as any)
+			if (previewTask && typeof previewTask.catch === 'function') previewTask.catch(() => {})
 		} catch (e) {
 
 		}

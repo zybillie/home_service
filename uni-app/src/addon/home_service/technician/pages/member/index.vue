@@ -252,12 +252,19 @@
 		})
 	}
 	const isShowFareInfo = ref({})
-	const getFareConfigShowFn = () =>[
+	const getFareConfigShowFn = () => {
 		getFareConfigShow().then((res)=>{
-			isShowFareInfo.value = res.data
+			isShowFareInfo.value = (res && res.data) || {}
+		}).catch(() => {
+			isShowFareInfo.value = {}
 		})
-	]
+	}
 	onShow(()=>{
+		// 未登录时不请求需要登录的接口，避免 401 产生未处理的 Promise 拒绝
+		if (!getToken()) {
+			loading.value = false
+			return
+		}
 		uni.removeStorageSync('manually_select_location_from_map')
 		uni.removeStorageSync('location_address')
 		getFareConfigShowFn()
