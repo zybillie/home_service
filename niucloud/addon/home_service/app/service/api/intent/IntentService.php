@@ -183,6 +183,77 @@ class IntentService extends BaseApiService
     }
 
     /**
+     * 规范一级/二级分类：
+     * 前端选择二级分类时可能把二级分类 id 放在 category_id 且 sub_category_id 为空，
+     * 这里统一把二级分类写入 sub_category_id，category_id 回填为其父级分类。
+     * @param array $data
+     * @return array
+     */
+    private function normalizeCategory(array $data): array
+    {
+        $categoryId = (int)($data['category_id'] ?? 0);
+        $subCategoryId = (int)($data['sub_category_id'] ?? 0);
+        $categoryModel = new GoodsCategory();
+        if ($subCategoryId > 0) {
+            $subPid = (int)$categoryModel->where([['site_id', '=', $this->site_id], ['category_id', '=', $subCategoryId]])->value('pid');
+            if ($subPid > 0 && ($categoryId <= 0 || $categoryId === $subCategoryId)) {
+                $categoryId = $subPid;
+            }
+        } elseif ($categoryId > 0) {
+            $pid = (int)$categoryModel->where([['site_id', '=', $this->site_id], ['category_id', '=', $categoryId]])->value('pid');
+            if ($pid > 0) {
+                $subCategoryId = $categoryId;
+                $categoryId = $pid;
+            }
+        }
+        $data['category_id'] = $categoryId;
+        $data['sub_category_id'] = $subCategoryId;
+        return $data;
+    }
+
+    /**
+     * 回填上门地址省市区：
+     * 前端地址对象字段为 province_id/city_id/district_id，提交的 taker_province 等可能为空，
+     * 为空时依次尝试 province_id 等别名、address_id 对应的会员地址、按完整地址/详细地址匹配的会员地址。
+     * @param array $data
+     * @return array
+     */
+    private function normalizeTakerRegion(array $data): array
+    {
+        $province = (int)($data['taker_province'] ?? 0);
+        $city = (int)($data['taker_city'] ?? 0);
+        $district = (int)($data['taker_district'] ?? 0);
+        if ($province <= 0 && !empty($data['province_id'])) $province = (int)$data['province_id'];
+        if ($city <= 0 && !empty($data['city_id'])) $city = (int)$data['city_id'];
+        if ($district <= 0 && !empty($data['district_id'])) $district = (int)$data['district_id'];
+
+        if ($province <= 0 || $city <= 0 || $district <= 0) {
+            $base = [['site_id', '=', $this->site_id], ['member_id', '=', $this->member_id]];
+            $address = null;
+            if (!empty($data['address_id'])) {
+                $address = Db::name('member_address')->where($base)->where('id', '=', (int)$data['address_id'])->find();
+            }
+            if (empty($address) && !empty($data['taker_full_address'])) {
+                $address = Db::name('member_address')->where($base)->where('full_address', '=', (string)$data['taker_full_address'])->order('id desc')->find();
+            }
+            if (empty($address) && !empty($data['taker_address'])) {
+                $address = Db::name('member_address')->where($base)->where('address', '=', (string)$data['taker_address'])->order('id desc')->find();
+            }
+            if (!empty($address)) {
+                if ($province <= 0) $province = (int)$address['province_id'];
+                if ($city <= 0) $city = (int)$address['city_id'];
+                if ($district <= 0) $district = (int)$address['district_id'];
+            }
+        }
+        $data['taker_province'] = $province;
+        $data['taker_city'] = $city;
+        $data['taker_district'] = $district;
+        unset($data['address_id'], $data['province_id'], $data['city_id'], $data['district_id']);
+        return $data;
+    }
+
+
+    /**
      * 添加意向单
      * @param array $data
      * @return mixed
@@ -207,10 +278,8 @@ class IntentService extends BaseApiService
                 break;
         }
 
-        $category_pid =  (new GoodsCategory())->where([['site_id', '=', $this->site_id], ['category_id', '=', $data['category_id']]])->value('pid');
-        if (!empty($category_pid)){
-            $data['category_id'] = $category_pid;
-        }
+        $data = $this->normalizeCategory($data);
+        $data = $this->normalizeTakerRegion($data);
         $data['reserve_service_time_stamp'] = strtotime($data['reserve_service_time']);
 
         $auto_close_length = (new CoreIntentConfigService())->getIntentConfig($this->site_id)['intent_close']['auto_close_length'] ?? 1;
@@ -258,10 +327,8 @@ class IntentService extends BaseApiService
 
         if(count($intent_info['item']) > 0) throw new ApiException('ALREADY_QUOTATION_NOT_MODIFIED');
 
-        $category_pid =  (new GoodsCategory())->where([['site_id', '=', $this->site_id], ['category_id', '=', $data['category_id']]])->value('pid');
-        if (!empty($category_pid)){
-            $data['category_id'] = $category_pid;
-        }
+        $data = $this->normalizeCategory($data);
+        $data = $this->normalizeTakerRegion($data);
 
         $data['reserve_service_time_stamp'] = strtotime($data['reserve_service_time']);
 
