@@ -75,6 +75,15 @@ class PayCreateListener
 
         if (in_array($trade_type, [IntentDict::TYPE_BID])) {
             $intent_bid_info = (new CoreIntentService())->intentBidInfo($params['site_id'], $params['trade_id']);
+            if (empty($intent_bid_info) || empty($intent_bid_info['intent'])) {
+                throw new CommonException('INTENT_ERROR');
+            }
+            if ($intent_bid_info['intent']['status'] != IntentDict::BIDDING || !empty($intent_bid_info['intent']['order_id'])) {
+                throw new CommonException('HOME_SERVICE_INTENT_IS_PAY');
+            }
+            if ($intent_bid_info['status'] != IntentDict::BIDDING) {
+                throw new CommonException('HOME_SERVICE_INTENT_IS_PAY');
+            }
             //添加订单支付表
             return [
                 'main_type' => PayDict::MEMBER,

@@ -484,6 +484,23 @@ class CoreIntentService extends BaseApiService
 
     private function handleBidPay($pay_info, $info)
     {
+        // 行锁防并发重复签约/重复支付建单
+        $locked_intent = (new Intent())->where([['site_id', '=', $info['site_id']], ['id', '=', $info['intent_id']]])->lock(true)->findOrEmpty();
+        if ($locked_intent->isEmpty()) {
+            throw new CommonException('INTENT_ERROR');
+        }
+        if ($locked_intent['status'] == IntentDict::SIGNED || !empty($locked_intent['order_id'])) {
+            return (int)$locked_intent['order_id'];
+        }
+        if ($locked_intent['status'] != IntentDict::BIDDING) {
+            throw new CommonException('HOME_SERVICE_INTENT_IS_PAY');
+        }
+        $locked_item = (new IntentOrderItem())->where([['site_id', '=', $info['site_id']], ['item_id', '=', $info['item_id']]])->lock(true)->findOrEmpty();
+        if ($locked_item->isEmpty() || $locked_item['status'] != IntentDict::BIDDING) {
+            throw new CommonException('HOME_SERVICE_INTENT_IS_PAY');
+        }
+        $intent_member_id = (int)($locked_intent['member_id'] ?: ($info['intent']['member_id'] ?? 0));
+
         $order_data = [
             //订单整体
             'site_id' => $info['site_id'],
@@ -492,7 +509,7 @@ class CoreIntentService extends BaseApiService
             'out_trade_no' => $pay_info['out_trade_no'],
             'order_type' => OrderDict::ORDER_TYPE_ORDER,
             'order_name' => $info['intent']['service_content'],
-            'member_id' => $this->member_id,
+            'member_id' => $intent_member_id,
             'ip' => request()->ip(),
             'goods_money' => $info['quotation'],
             'order_money' => $info['quotation'],
@@ -533,7 +550,7 @@ class CoreIntentService extends BaseApiService
 
         $order_goods_data[] = [
             'site_id' => $info['site_id'],
-            'member_id' => $info['intent']['site_id'],
+            'member_id' => $intent_member_id,
             'out_trade_no' => $pay_info['out_trade_no'],
             'item_type' => 'buy',
             'goods_id' => 0,
@@ -586,12 +603,14 @@ class CoreIntentService extends BaseApiService
 
         // 更新支付单的 trade_id
         $pay_model = (new Pay());
-        $pay_info = $pay_model->field('id,site_id,main_id,from_main_id,out_trade_no,trade_no,body,money,voucher,status,json,create_time,pay_time,cancel_time,type,mch_id,main_type,channel,fail_reason')->where([['out_trade_no', '=', $pay_info['out_trade_no']]])->findOrEmpty()->toArray();
-        $pay_model->where([['id', '=', $pay_info['id']]])->update(['out_trade_no' => create_no()]);
-        $pay_info['trade_type'] = OrderDict::ORDER_TYPE_ORDER;
-        $pay_info['trade_id'] = $order['order_id'];
-        unset($pay_info['create_time'],$pay_info['id']);
-        (new Pay())->create($pay_info);
+        $pay_record = $pay_model->field('id,site_id,main_id,from_main_id,out_trade_no,trade_no,body,money,voucher,status,json,create_time,pay_time,cancel_time,type,mch_id,main_type,channel,fail_reason')->where([['out_trade_no', '=', $pay_info['out_trade_no']]])->findOrEmpty()->toArray();
+        if (!empty($pay_record['id'])) {
+            $pay_model->where([['id', '=', $pay_record['id']]])->update(['out_trade_no' => create_no()]);
+            $pay_record['trade_type'] = OrderDict::ORDER_TYPE_ORDER;
+            $pay_record['trade_id'] = $order['order_id'];
+            unset($pay_record['create_time'], $pay_record['id']);
+            (new Pay())->create($pay_record);
+        }
 
         event('ComputeOrderCommission', [
             'order_id'   => $order['order_id'],
@@ -608,7 +627,7 @@ class CoreIntentService extends BaseApiService
             OrderDict::getStatus($order_data['order_status'])
         );
 
-        (new CoreIntentLogService())->addLog($this->site_id, $info['intent_id'], IntentLogDict::SIGN_SUCCESS, 'member', $info['intent']['member_id'], [
+        (new CoreIntentLogService())->addLog($info['site_id'], $info['intent_id'], IntentLogDict::SIGN_SUCCESS, 'member', $intent_member_id, [
             'order_no' => $info['intent']['order_no'],
         ],$info['item_id']);
 
