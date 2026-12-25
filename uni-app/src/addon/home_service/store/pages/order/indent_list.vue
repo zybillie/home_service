@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[#f6f6f6]">
+	<view class="bg-[#f6f6f6]" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN -->
 		<u-navbar title="一键下单" bgColor="#111" :placeholder="true" :titleStyle="{ color:'#fff'}"  leftIconColor="#fff" @leftClick="leftCilick">
 		</u-navbar>

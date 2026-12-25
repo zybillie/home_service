@@ -2,7 +2,7 @@
 	<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 	<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="false" />
 	<!-- #endif -->
-	<view class=" bg-[#f6f6f6] bg-gradient-to-b from-[#ffffff] to-[#f6f6f6]" v-if="!loading">
+	<view class=" bg-[#f6f6f6] bg-gradient-to-b from-[#ffffff] to-[#f6f6f6]" v-if="!loading" :style="themeColor()">
 		<view class="py-[20rpx]  px-[30rpx]">
 			<view class="flex items-center justify-between">
 				<view class="mr-[24rpx]">
@@ -483,7 +483,8 @@
 <style lang="scss">
 	/* 顶部资产卡：深蓝渐变底，保证白色余额与工作台数字清晰可读 */
 	.store-asset-card {
-		background: linear-gradient(135deg, #0B1F3A 0%, #14365F 55%, #1D4E89 100%);
+		background-color: var(--primary-color);
+		background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.10) 50%, rgba(0, 0, 0, 0.30) 100%);
 	}
 	.store-asset-card .text-\[\#fff\] {
 		color: #ffffff !important;

@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden" v-if="!loading && helpDetail">
+	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden" v-if="!loading && helpDetail" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
@@ -30,7 +30,7 @@
 			</view>
 		</view>
 	</view>
-	<view v-if="!loading && !helpDetail" class="min-h-screen flex flex-col items-center justify-center px-[40rpx] bg-[var(--page-bg-color)]">
+	<view v-if="!loading && !helpDetail" class="min-h-screen flex flex-col items-center justify-center px-[40rpx] bg-[var(--page-bg-color)]" :style="themeColor()">
 		<view class="text-[30rpx] text-[#333]">{{ emptyTip }}</view>
 	</view>
 	<loading-page :loading="loading"></loading-page>

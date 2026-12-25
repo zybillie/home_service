@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[#ffffff] min-h-screen flex flex-col items-center justify-center px-[40rpx]">
+	<view class="bg-[#ffffff] min-h-screen flex flex-col items-center justify-center px-[40rpx]" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" :customBack="()=>{ redirect({ url: '/addon/home_service/store/pages/member/index'}) }"/>
 		<!-- #endif -->

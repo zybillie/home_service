@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden component-class">
+	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden component-class" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->

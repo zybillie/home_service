@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden component-class" v-if="!loading">
+	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden component-class" v-if="!loading" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
@@ -101,7 +101,7 @@
 			@confirm="handleEndTimeConfirm" @cancel="handleEndTimeCancel" />
 	</view>
 
-	<view class="w-full footer bg-[#fff]">
+	<view class="w-full footer bg-[#fff]" :style="themeColor()">
 		<view
 			class="bg-[#fff] py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full fixed bottom-0 left-0 right-0 box-border flex items-center">
 			<button v-if="hasRestRecord"

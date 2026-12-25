@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden" v-if="!loading">
+	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden" v-if="!loading" :style="themeColor()">
 		<!-- 门店列表 -->
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />

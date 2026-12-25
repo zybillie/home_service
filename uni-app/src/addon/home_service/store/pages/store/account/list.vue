@@ -311,10 +311,11 @@
 <style lang="scss">
 	/* 账户余额卡：深蓝渐变底，白色余额清晰可读 */
 	.store-asset-card {
-		background: linear-gradient(135deg, #0B1F3A 0%, #14365F 55%, #1D4E89 100%);
+		background-color: var(--primary-color);
+		background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.10) 50%, rgba(0, 0, 0, 0.30) 100%);
 		color: #ffffff;
 	}
 	.store-asset-card__btn {
-		color: #14365F;
+		color: var(--primary-color);
 	}
 </style>

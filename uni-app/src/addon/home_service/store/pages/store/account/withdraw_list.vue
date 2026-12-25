@@ -1,5 +1,5 @@
 <template>
-	<view class="withdraw-list-page">
+	<view class="withdraw-list-page" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->

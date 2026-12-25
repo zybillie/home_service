@@ -2,9 +2,9 @@
 	<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 	<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 	<!-- #endif -->
-	<view class="fixed w-full bg-[#f6f6f6] z-index-99" :style={top:topStyle}>
+	<view class="fixed w-full bg-[#f6f6f6] z-index-99" :style="[{top:topStyle}, themeColor()]">
 		<u-tabs :list="categoryList" :current="currentValue" keyName="category_name" @change="changeTabs"
-			lineColor="#FBD700"></u-tabs>
+			:lineColor="themePrimaryColor"></u-tabs>
 	</view>
 	<u-picker :show="statusShow" :columns="statusList" keyName="label" @confirm="statusConfrim"
 		@cancel="statusShow = false"></u-picker>
@@ -13,11 +13,11 @@
 			<view class="mt-2 mx-[25rpx] " v-if="technicianList.length">
 				<!-- 师傅项 -->
 				<view class="  mb-[25rpx] " v-for="(technician, index) in technicianList" :key="index"
-					@click.stop="goDetail(technician.id)">
+					@click.stop="changeChoose(index)">
 					<view class="flex w-[100%]">
 						<view class="flex items-center mr-[25rpx] w-[28rpx]" @click.stop="changeChoose(index)">
 							<u-icon name="checkmark-circle-fill" v-if="technician.chooseStatus"
-								color="#FBD700"></u-icon>
+								:color="themePrimaryColor"></u-icon>
 							<view class="w-[23rpx] h-[23rpx] border-style rounded-[50%]" v-else></view>
 						</view>
 						<view class="flex bg-white p-[24rpx] rounded-lg flex-1 box-border">
@@ -91,7 +91,7 @@
 		class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] fixed bottom-0 left-0 right-0 box-border flex">
 		<button hover-class="none"
 			class="!bg-[var(--store-bg-one)] !text-[#fff] w-full mr-[25rpx] !bg-[#f6f6f6] h-[80rpx] !text-[#111] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
-			@click="distpachConfirm" :class="{'opacity-50': btnDisabled}">取消
+			@click="cancelDispatch" :class="{'opacity-50': btnDisabled}">取消
 		</button>
 		<button hover-class="none"
 			class="!bg-[var(--store-bg-one)] !text-[#fff] w-full !bg-[#00CB7A] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
@@ -115,6 +115,7 @@
 	import { getTechnicianOrderList, transferOrder } from '@/addon/home_service/store/api/order'
 	import { getTechnicianStatus, getCategoryList } from '@/addon/home_service/store/api/technician'
 	import { topTabar } from '@/utils/topTabbar';
+	const themePrimaryColor = 'var(--primary-color)'
 	const topTabarObj = topTabar()
 	let topTabbarData = topTabarObj.setTopTabbarParam({ title: '师傅派单', topStatusBar: { textColor: '#333' } })
 	// 获取系统状态栏的高度
@@ -197,6 +198,15 @@
 	        () => distpachConfirm(), // 刷新列表的回调
 	    );
 	};
+	// 底部「取消」：返回上一页；无历史栈时回到门店派单列表
+	const cancelDispatch = () => {
+		const pages = getCurrentPages()
+		if (pages && pages.length > 1) {
+			uni.navigateBack()
+		} else {
+			redirect({ url: '/addon/home_service/store/pages/order/dispatchOrder', param: orderId ? { order_id: orderId } : {} })
+		}
+	}
 	const distpachConfirm = () => {
 		redirect({ url: '/addon/home_service/store/pages/index' })
 	}

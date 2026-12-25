@@ -4,7 +4,7 @@
 	<!-- #endif -->
 	<image :src="img('/addon/home_service/store/member/index-bg.png')" class="block w-[100vw] block fixed top-0"
 		mode="widthFix"></image>
-	<view class="relative z-index-99" v-if="!loading">
+	<view class="relative z-index-99" v-if="!loading" :style="themeColor()">
 		<view class="py-[20rpx]  px-[30rpx] pb-[40rpx]">
 			<view class="flex items-center justify-between">
 				<view class="mr-[24rpx]">

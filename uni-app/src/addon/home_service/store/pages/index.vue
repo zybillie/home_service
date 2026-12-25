@@ -1,17 +1,17 @@
 <template>
-	<view class="bg-[#f6f6f6]">
+	<view class="bg-[#f6f6f6] store-grab-page" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN -->
-		 	<u-navbar title="抢单大厅" :autoBack="false" bgColor="#111" :placeholder="true" :left-arrow="false" left-icon="">
+		 	<u-navbar title="抢单大厅" :autoBack="false" bgColor="var(--primary-color)" :placeholder="true" :left-arrow="false" left-icon="">
 			</u-navbar>
 		<!-- #endif -->
-		<view class="bg-[#111] px-[20rpx]  items-center fixed w-full z-index-106 box-border">
+		<view class="store-grab-topbar px-[20rpx]  items-center fixed w-full z-index-106 box-border">
 			<!-- 新任务标题 -->
 			<view class="flex justify-between store-top-tabs" v-if="orderStatusList.length">
 				<view class="store-top-tabs__scroll">
 					<u-tabs :list="orderStatusList" @change="changeOrderStatus" :current="orderCurrentIndex" keyName="label" :lineWidth="30" :inactiveStyle="{color:'#efefef'}"
 						:activeStyle="{color:'#fff',fontWeight:'bold'}"></u-tabs>
 				</view>
-				<view class="flex items-center store-top-tabs__actions">
+				<view class="flex items-center store-top-tabs__actions store-grab-topbar">
 					<!-- 筛选按钮 -->
 					<view class="flex items-center mr-[20rpx]" @click="open()">
 						<image :src="img('/addon/home_service/store/shaixuan.png')" class="block w-[34rpx] h-[34rpx]"
@@ -44,7 +44,7 @@
 			<!-- #endif -->
 				
 					<view class="flex items-center mt-[20rpx]">
-						<view class="p-[25rpx] rounded-[46rpx] mr-[30rpx] bg-[#fff] flex items-center leading-1 border-1 border-[#fff] border-solid border-box" @click="changeServiceActive(serviceIndex)" :style="{borderColor:serviceActiveIndex == serviceIndex ? '#111' : ''}" v-for="(serviceItem,serviceIndex) in serviceStatus" :key="serviceIndex">
+						<view class="p-[25rpx] rounded-[46rpx] mr-[30rpx] bg-[#fff] flex items-center leading-1 border-1 border-[#fff] border-solid border-box" @click="changeServiceActive(serviceIndex)" :style="{borderColor:serviceActiveIndex == serviceIndex ? 'var(--primary-color)' : ''}" v-for="(serviceItem,serviceIndex) in serviceStatus" :key="serviceIndex">
 							{{serviceItem.name}}
 						</view>
 					</view>
@@ -93,9 +93,9 @@
 							class="flex flex-col items-center justify-between bg-[#F6F6F6] px-[5rpx] py-[30rpx] rounded-[50rpx]">
 							<view class="text-[24rpx]">
 								<view class="text-center mb-[5rpx]">
-									{{item.distance}}
+									{{ hasDistance(item.distance) ? item.distance : '--' }}
 								</view>
-								<view class="text-center">
+								<view class="text-center" v-if="hasDistance(item.distance)">
 									km
 								</view>
 							</view>
@@ -145,7 +145,7 @@
 					</view>
 					<view class="mt-[20rpx] mb-[10rpx]" v-if="!orderCurrent">
 						<button @click.stop="grabOrderFn(item)"
-							class="text-[26rpx] h-[80rpx] !font-bold leading-[80rpx] flex items-center justify-center rounded-[20rpx] flex-1 mx-[10rpx] bg-[#FBD700]">
+							class="store-grab-btn text-[26rpx] h-[80rpx] !font-bold leading-[80rpx] flex items-center justify-center rounded-[20rpx] flex-1 mx-[10rpx]">
 							立即抢单
 						</button>
 					</view>
@@ -160,10 +160,10 @@
 			:option="{ icon: img('static/resource/images/empty.png'), tip: t('nothingMore') }"></mescroll-empty> -->
 		<loading-page :loading="loading"></loading-page>
 		
-		<view @click="redirect({url:'/addon/home_service/store/pages/order/indent'})" class="fixed bottom-[300rpx] right-[30rpx]  z-index-9999">
-			<image :src="img('/addon/home_service/intent/my_intent.png')"
-				class="block w-[80rpx] " mode="widthFix"></image>
-			</view>
+		<view @click="redirect({url:'/addon/home_service/store/pages/order/indent'})" class="store-grab-float fixed bottom-[300rpx] right-[30rpx] z-index-9999">
+			<image :src="floatIcon"
+				class="block w-[80rpx]" mode="widthFix"></image>
+		</view>
 		<!-- 筛选弹窗 -->
 		<!-- #ifndef MP -->
 		<u-popup :show="showPopup" @close="close" @open="open" mode="top"
@@ -226,7 +226,7 @@
 
 <script setup lang="ts">
 	import { img, redirect, getToken } from '@/utils/common'
-	import { ref, computed, onMounted } from 'vue'
+	import { ref, computed, onMounted, nextTick } from 'vue'
 	import storeHeader from '@/addon/home_service/store/components/store-header/store-header.vue'
 	import { getStoreInfo } from '@/addon/home_service/store/api/store'
 	import tabbar from '@/addon/home_service/store/components/tabbar/tabbar.vue'
@@ -239,7 +239,23 @@
 	import { t } from '@/locale'
 	const { mescrollInit, downCallback, getMescroll } = useMescroll(onPageScroll, onReachBottom)
 	import { onLoad, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
+	import { tintStoreThemeIcon, getStoreThemeColor } from '@/addon/home_service/store/utils/themeIcon'
 	const systemStore = useSystemStore()
+	// 右下角悬浮按钮原图为黄色圆底，按站点主题色重新着色
+	const floatIcon = ref(img('/addon/home_service/intent/my_intent.png'))
+	const applyFloatTheme = () => {
+		const src = img('/addon/home_service/intent/my_intent.png')
+		tintStoreThemeIcon(src, getStoreThemeColor()).then((url) => { floatIcon.value = url }).catch(() => {})
+	}
+	onMounted(() => { nextTick(() => applyFloatTheme()); setTimeout(() => applyFloatTheme(), 800) })
+	// 距离：仅有效数值才展示 km，否则显示 --，避免左侧孤零零一个 km
+	const hasDistance = (d: any) => {
+		if (d === null || d === undefined) return false
+		const s = String(d).trim()
+		if (!s || s === '?' || s === '--') return false
+		const n = Number(s.replace(/km$/i, '').trim())
+		return Number.isFinite(n) && n >= 0
+	}
 	// 控制弹窗显示/隐藏
 	const orderCurrentIndex = ref(0)
 	const showPopup = ref(false)
@@ -615,7 +631,31 @@ const getOrderStatusFn = (data:any, serviceActiveIndexParam?: number) =>{
 		white-space: nowrap;
 		position: relative;
 		z-index: 2;
-		background: #111;
+		background: var(--primary-color);
 		padding-left: 8rpx;
+	}
+</style>
+
+<style lang="scss">
+	/* 门店抢单大厅：顶栏 / 立即抢单 / 右下角悬浮按钮跟随站点主题色，主色底配白字 */
+	.store-grab-topbar {
+		background-color: var(--primary-color) !important;
+	}
+	.store-grab-btn {
+		background-color: var(--primary-color) !important;
+		color: #ffffff !important;
+		border: none !important;
+	}
+	.store-grab-btn::after {
+		border: none !important;
+	}
+	.store-grab-page .activeStyle {
+		background: var(--primary-color) !important;
+		color: #fff !important;
+	}
+	.store-grab-float {
+		width: 80rpx;
+		border-radius: 50%;
+		box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.18);
 	}
 </style>

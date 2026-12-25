@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[#f5f5f5] min-h-screen" v-if="!loading">
+	<view class="bg-[#f5f5f5] min-h-screen" v-if="!loading" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
@@ -125,7 +125,7 @@
 			</view>
 		</view>
 	</view>
-	<view class="footer"></view>
+	<view class="footer" :style="themeColor()"></view>
 	<loading-page :loading="loading"></loading-page>
 </template>
 

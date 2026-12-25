@@ -377,135 +377,6 @@
 						</u-scroll-list>
 					</view>
 				</view>
-				<view class="my-[24rpx] py-[30rpx] px-[25rpx] bg-[#fff] rounded-lg">
-					<view class="text-[30rpx] text-[#111] pb-[25rpx] border-bottom-style mb-[25rpx] flex items-center justify-between">
-						<text>{{ detail.goods.buy_type == 'reservation' ? '预约服务流程' : '一口价服务流程' }}</text>
-						<text class="text-[22rpx] text-[#999] font-normal">{{ detail.goods.buy_type == 'reservation' ? '先预约 · 师傅报价 · 确认后服务' : '明码标价 · 下单即约 · 按约上门' }}</text>
-					</view>
-					<view class="flex justify-between  mb-[40rpx]">
-						<view class="flex flex-col justify-center items-center">
-							<view class="position-style" :style="{backgroundImage:'url(' + img('addon/home_service/user/card/step-bg-green.png') + ')'}">
-								<image class="w-[42rpx] h-[42rpx] p-[24rpx] "
-									:src="img('addon/home_service/user/card/detail-step-1.png')" />
-							</view>
-							<view class="text-[var(--primary-color)] text-[26rpx] mb-[15rpx] mt-[5rpx]">
-								01
-							</view>
-							<view class="text-[26rpx]">
-								{{ detail.goods.buy_type == 'reservation' ? '提交预约' : '提交订单' }}
-							</view>
-						</view>
-						<view class="h-[90rpx] flex items-center justify-center">
-							<image class="w-[35rpx] h-[35rpx] "
-								:src="img('addon/home_service/user/card/detail-step-right-icon.png')" />
-						</view>
-						<view class="flex flex-col justify-center items-center">
-							<view class="position-style" :style="{backgroundImage:'url(' + img('addon/home_service/user/card/step-bg-green.png') + ')'}">
-								<image class="w-[42rpx] h-[42rpx] p-[24rpx]"
-									:src="img('addon/home_service/user/card/detail-step-2.png')" />
-							</view>
-							<view class="text-[var(--primary-color)] text-[26rpx] mb-[15rpx] mt-[5rpx]">
-								02
-							</view>
-							<view class="text-[26rpx]">
-								{{ detail.goods.buy_type == 'reservation' ? '师傅上门报价' : '选择上门时间' }}
-							</view>
-						</view>
-						<view class="h-[90rpx] flex items-center justify-center">
-							<image class="w-[35rpx] h-[35rpx] "
-								:src="img('addon/home_service/user/card/detail-step-right-icon.png')" />
-						</view>
-						<view class="flex flex-col justify-center items-center">
-							<view class="position-style" :style="{backgroundImage:'url(' + img('addon/home_service/user/card/step-bg-green.png') + ')'}">
-								<image class="w-[42rpx] h-[42rpx] p-[24rpx]"
-									:src="img('addon/home_service/user/card/detail-step-3.png')" />
-							</view>
-							<view class="text-[var(--primary-color)] text-[26rpx] mb-[15rpx] mt-[5rpx]">
-								03
-							</view>
-							<view class="text-[26rpx]">
-								{{ detail.goods.buy_type == 'reservation' ? '确认报价并支付' : '支付订单' }}
-							</view>
-						</view>
-						<view class="h-[90rpx] flex items-center justify-center">
-							<image class="w-[35rpx] h-[35rpx] "
-								:src="img('addon/home_service/user/card/detail-step-right-icon.png')" />
-						</view>
-						<view class="flex flex-col justify-center items-center">
-							<view class="position-style" :style="{backgroundImage:'url(' + img('addon/home_service/user/card/step-bg-blue.png') + ')'}">
-								<image class="w-[42rpx] h-[42rpx] p-[24rpx]"
-									:src="img('addon/home_service/user/card/detail-step-4.png')" />
-							</view>
-							<view class="text-[var(--primary-color)] text-[26rpx] mb-[15rpx] mt-[5rpx]">
-								04
-							</view>
-							<view class="text-[26rpx]">
-								{{ detail.goods.buy_type == 'reservation' ? '开始服务' : '师傅上门服务' }}
-							</view>
-						</view>
-					</view>
-					<view class="flex  justify-between">
-						<view class="flex flex-col justify-center items-center">
-							<view class="position-style" :style="{backgroundImage:'url(' + img('addon/home_service/user/card/step-bg-blue.png') + ')'}">
-								<image class="w-[42rpx] h-[42rpx] p-[24rpx]"
-									:src="img('addon/home_service/user/card/detail-step-8.png')" />
-							</view>
-							<view class="text-[var(--primary-color)] text-[26rpx] mb-[15rpx] mt-[5rpx]">
-								05
-							</view>
-							<view class="text-[26rpx]">
-								完成评价
-							</view>
-						</view>
-						<view class="h-[90rpx] flex items-center justify-center">
-							<image class="w-[35rpx] h-[35rpx] "
-								:src="img('addon/home_service/user/card/detail-step-right-icon.png')" />
-						</view>
-						<view class="flex flex-col justify-center items-center">
-							<view class="position-style" :style="{backgroundImage:'url(' + img('addon/home_service/user/card/step-bg-blue.png') + ')'}">
-								<image class="w-[42rpx] h-[42rpx] p-[24rpx]"
-									:src="img('addon/home_service/user/card/detail-step-7.png')" />
-							</view>
-							<view class="text-[var(--primary-color)] text-[26rpx] mb-[15rpx] mt-[5rpx]">
-								06
-							</view>
-							<view class="text-[26rpx]">
-								客户验收
-							</view>
-						</view>
-						<view class="h-[90rpx] flex items-center justify-center">
-							<image class="w-[35rpx] h-[35rpx] "
-								:src="img('addon/home_service/user/card/detail-step-right-icon.png')" />
-						</view>
-						<view class="flex flex-col justify-center items-center">
-							<view class="position-style" :style="{backgroundImage:'url(' + img('addon/home_service/user/card/step-bg-green.png') + ')'}">
-								<image class="w-[42rpx] h-[42rpx] p-[24rpx]"
-									:src="img('addon/home_service/user/card/detail-step-6.png')" />
-							</view>
-							<view class="text-[var(--primary-color)] text-[26rpx] mb-[15rpx] mt-[5rpx]">
-								07
-							</view>
-							<view class="text-[26rpx]">
-								结束服务
-							</view>
-						</view>
-						<view class="h-[90rpx] flex items-center justify-center">
-							<image class="w-[35rpx] h-[35rpx] "
-								:src="img('addon/home_service/user/card/detail-step-right-icon.png')" />
-						</view>
-						<view class="flex flex-col justify-center items-center">
-							<view class="position-style" :style="{backgroundImage:'url(' + img('addon/home_service/user/card/step-bg-green.png') + ')'}">
-								<image class="w-[42rpx] h-[42rpx] p-[24rpx]"
-									:src="img('addon/home_service/user/card/detail-step-5.png')" />
-							</view><view class="text-[var(--primary-color)] text-[26rpx] mb-[15rpx] mt-[5rpx]">
-								08
-							</view>
-							<view class="text-[26rpx]">
-								{{ finalStepLabel }}
-							</view>
-						</view>
-					</view>
-				</view>
 				<view v-if="serviceProcess.length" class="my-[24rpx] py-[30rpx] px-[25rpx] bg-[#fff] rounded-lg">
 					<view class="text-[30rpx] text-[#111] pb-[25rpx] border-bottom-style mb-[20rpx] flex items-center justify-between">
 						<text>流程说明</text>
@@ -1356,15 +1227,6 @@
 		return arr.filter((x : any) => x && (x.name || x.title))
 	})
 
-	// 一口价保洁类（保洁/清洗/保姆/月嫂/做饭/收纳/除螨等）第 8 步不使用安装口径「附加费用」
-	const finalStepLabel = computed(() => {
-		const g : any = detail.value?.goods || {}
-		if (g.buy_type == 'reservation') return '附加费用'
-		const text = [g.category_name, g.goods_name, g.goods_subtitle, detail.value?.order_form_template?.industry_tag, g.order_form_template?.industry_tag].filter(Boolean).join(' ')
-		if (/安装|维修|拆装|搬运/.test(text) && !/保洁|清洗/.test(text)) return '附加费用'
-		return '服务完成'
-	})
-
 	// 服务流程说明（后端 service_process：[{step,title,desc}]）
 	const serviceProcess = computed(() => {
 		const d : any = detail.value || {}
@@ -1565,10 +1427,6 @@
 	.body-bottom {
 		padding-bottom: calc( 20rpx + env(safe-area-inset-bottom, 0));
 		padding-bottom: calc(20rpx + constant(safe-area-inset-bottom, 0));
-	}
-	.position-style{
-		background-size: 100%;
-		background-repeat: no-repeat;
 	}
 	.footer {
 		padding-bottom: calc( constant(safe-area-inset-bottom)) !important;
