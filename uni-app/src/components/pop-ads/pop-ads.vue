@@ -14,7 +14,8 @@
                 </view>
 
                 <!-- 模式 B：未配置海报图时的默认券列表兜底样式 -->
-                <view v-else class="coupon-pop-card">
+                <view v-else class="coupon-pop-card" :class="artClasses" :style="artVars">
+                    <image v-if="artHeaderSrc" class="mart-header-image" :src="artHeaderSrc" mode="widthFix" />
                     <view class="coupon-pop-header">
                         <view class="coupon-pop-tag">限时福利</view>
                         <view class="coupon-pop-title">{{ displayTitle }}</view>
@@ -79,6 +80,7 @@ import { redirect, img, getToken } from '@/utils/common';
 import useDiyStore from '@/app/stores/diy';
 import { useLogin } from '@/hooks/useLogin';
 import { getPopupCoupons, claimPopupCoupons } from '@/addon/home_service/user/api/marketing';
+import { useMarketingArt } from '@/addon/home_service/user/utils/marketingArt';
 
 const diyStore = useDiyStore();
 
@@ -99,9 +101,11 @@ const claiming = ref(false);
 const popupInfo = ref<any>(null);
 const couponList = ref<any[]>([]);
 const allReceived = ref(false);
+// 首页优惠券弹窗「选美术」：优先 popup_coupons 内嵌 art_config，缺失时回退 marketing/art_style
+const { artTheme, artClasses, artVars, artThemed, artHeaderSrc, applyEmbeddedOrFetch } = useMarketingArt('coupon_popup');
 
 const posterImageUrl = computed(() => {
-    return (
+    const configured = (
         data.value?.bgImage ||
         data.value?.imageUrl ||
         data.value?.bg_img ||
@@ -110,6 +114,12 @@ const posterImageUrl = computed(() => {
         popupInfo.value?.bg_img ||
         ''
     );
+    const assets = artTheme.value;
+    // 自定义素材：商家上传的弹窗底图优先
+    if (assets.artStyle === 'custom' && assets.popupBgImage) return assets.popupBgImage;
+    // 红金（默认）保持原海报/券面视觉；切换到其他预设时改用主题券面卡片，保证预览可见切换效果
+    if (artThemed.value) return assets.popupBgImage || '';
+    return configured;
 });
 
 const displayTitle = computed(() => popupInfo.value?.title || data.value?.title || '新人专享礼券包');
@@ -132,6 +142,7 @@ const loadPopupCouponsAndShow = async () => {
         const res: any = await getPopupCoupons(ids ? { coupon_ids: ids } : {});
         const info = res?.data || {};
         popupInfo.value = info;
+        await applyEmbeddedOrFetch(info?.art_config);
         couponList.value = Array.isArray(info.coupons) ? info.coupons : [];
         const canClaimCount = couponList.value.filter(c => Number(c.can_receive) === 1).length;
         const everyReceived = couponList.value.length > 0 && couponList.value.every(c => Number(c.is_received) === 1 || Number(c.can_receive) === 0);
@@ -431,5 +442,40 @@ const handleCouponAction = async () => {
 .coupon-claim-btn.is-done {
     background: #ffffff;
     color: #e52d27;
+}
+</style>
+
+<style scoped lang="scss">
+/* 首页优惠券弹窗「选美术」：red_gold 保持原红金券面；其余预设按 art_config 的 preset 颜色渲染 */
+.mart-header-image {
+    display: block;
+    width: 100%;
+    border-radius: 16rpx;
+    margin-bottom: 18rpx;
+}
+.coupon-pop-card.mart-themed {
+    background: var(--mart-gradient);
+    box-shadow: 0 24rpx 56rpx rgba(0, 0, 0, 0.28);
+}
+.coupon-pop-card.mart-has-bg {
+    background-image: var(--mart-bg-image), var(--mart-gradient);
+    background-size: cover;
+    background-position: center;
+}
+.coupon-pop-card.mart-themed .coupon-pop-tag {
+    background: var(--mart-badge, rgba(255, 255, 255, 0.22));
+    border-color: var(--mart-badge, rgba(255, 255, 255, 0.55));
+    color: var(--mart-primary);
+}
+.coupon-pop-card.mart-themed .coupon-price-row {
+    color: var(--mart-primary);
+}
+.coupon-pop-card.mart-themed .coupon-claim-btn {
+    background: var(--mart-badge, #ffffff);
+    color: var(--mart-primary);
+}
+.coupon-pop-card.mart-themed .coupon-claim-btn.is-done {
+    background: #ffffff;
+    color: var(--mart-primary);
 }
 </style>

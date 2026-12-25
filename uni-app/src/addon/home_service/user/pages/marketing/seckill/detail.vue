@@ -1,5 +1,5 @@
 <template>
-    <view class="seckill-detail-page min-h-screen bg-[#f5f6f8] pb-[150rpx]" :style="themeColor()">
+    <view class="seckill-detail-page min-h-screen bg-[#f5f6f8] pb-[150rpx]" :class="artClasses" :style="[themeColor(), artVars]">
         <view v-if="loading" class="sk-empty">加载中...</view>
         <view v-else-if="!detail" class="sk-empty">秒杀活动不存在或已结束</view>
         <template v-else>
@@ -10,7 +10,8 @@
                     :src="img(activeGoods?.goods_cover || '')"
                     mode="aspectFill"
                 />
-                <view class="sk-price-bar">
+                <image v-if="artHeaderSrc" class="mart-header-image" :src="artHeaderSrc" mode="widthFix" />
+            <view class="sk-price-bar">
                     <view class="sk-bar-left">
                         <view class="sk-bar-tag">限时秒杀</view>
                         <view class="sk-bar-price">
@@ -133,6 +134,9 @@ import { ref, computed, onUnmounted } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import { img, redirect, getToken } from '@/utils/common';
 import { getSeckillDetail, calculateSeckillOrder, createSeckillOrder } from '@/addon/home_service/user/api/marketing';
+import { useMarketingArt } from '@/addon/home_service/user/utils/marketingArt'
+// 营销「选美术」：读取 GET home_service/marketing/art_style 中本活动的 art_config
+const { artClasses, artVars, artHeaderSrc, loadArt } = useMarketingArt('seckill')
 
 const loading = ref(true);
 const detail = ref<any>(null);
@@ -304,6 +308,7 @@ const goMySeckill = () => {
 };
 
 onLoad((options: any) => {
+    loadArt();
     targetGoodsId = Number(options?.seckill_goods_id || 0);
     const id = Number(options?.id || options?.seckill_id || 0);
     if (id > 0) {
@@ -607,5 +612,32 @@ onUnmounted(() => {
     padding: 160rpx 40rpx;
     color: #86909c;
     font-size: 26rpx;
+}
+</style>
+
+<style scoped lang="scss">
+/* 营销「选美术」主题：default 保持原视觉；其余预设按 art_config 的 preset 颜色渲染 */
+.mart-header-image {
+    display: block;
+    width: 100%;
+    border-radius: 16rpx;
+    margin-bottom: 18rpx;
+}
+.seckill-detail-page.mart-themed .sk-price-bar {
+    background: var(--mart-gradient);
+}
+.seckill-detail-page.mart-has-bg .sk-price-bar {
+    background-image: var(--mart-bg-image), var(--mart-gradient);
+    background-size: cover;
+    background-position: center;
+}
+.seckill-detail-page.mart-themed .sk-footer-btn:not(.disabled) {
+    background: var(--mart-primary);
+}
+.seckill-detail-page.mart-themed .sk-sheet-submit:not(.disabled) {
+    background: var(--mart-primary);
+}
+.seckill-detail-page.mart-themed .sk-sku-price {
+    color: var(--mart-primary);
 }
 </style>

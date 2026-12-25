@@ -1,6 +1,7 @@
 <template>
-    <view class="giftcard-redeem-page min-h-screen bg-[#f5f6f8] pb-[40rpx]" :style="themeColor()">
+    <view class="giftcard-redeem-page min-h-screen bg-[#f5f6f8] pb-[40rpx]" :class="artClasses" :style="[themeColor(), artVars]">
         <view class="gc-hero">
+            <image v-if="artHeaderSrc" class="mart-header-image" :src="artHeaderSrc" mode="widthFix" />
             <view class="gc-hero-top">
                 <view>
                     <view class="gc-hero-title">卡密兑换中心</view>
@@ -66,8 +67,17 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { onShow } from '@dcloudio/uni-app';
 import { redirect, getToken } from '@/utils/common';
 import { redeemGiftcard } from '@/addon/home_service/user/api/marketing';
+import { useMarketingArt } from '@/addon/home_service/user/utils/marketingArt'
+
+// 营销「选美术」：读取 GET home_service/marketing/art_style 中本活动的 art_config
+const { artClasses, artVars, artHeaderSrc, loadArt } = useMarketingArt('giftcard')
+
+onShow(() => {
+    loadArt();
+});
 
 const form = ref({
     card_secret: '',
@@ -248,5 +258,32 @@ const goRecords = () => {
     font-size: 24rpx;
     color: #666;
     line-height: 1.75;
+}
+</style>
+
+<style scoped lang="scss">
+/* 营销「选美术」主题：default 保持原视觉；其余预设按 art_config 的 preset 颜色渲染 */
+.mart-header-image {
+    display: block;
+    width: 100%;
+    border-radius: 16rpx;
+    margin-bottom: 18rpx;
+}
+.giftcard-redeem-page.mart-themed .gc-hero {
+    background: var(--mart-gradient);
+}
+.giftcard-redeem-page.mart-has-bg .gc-hero {
+    background-image: var(--mart-bg-image), var(--mart-gradient);
+    background-size: cover;
+    background-position: center;
+}
+.giftcard-redeem-page.mart-themed .gc-submit-btn {
+    background: var(--mart-primary);
+}
+.giftcard-redeem-page.mart-themed .gc-res-voucher {
+    color: var(--mart-primary);
+}
+.giftcard-redeem-page.mart-themed .gc-res-link {
+    color: var(--mart-primary);
 }
 </style>

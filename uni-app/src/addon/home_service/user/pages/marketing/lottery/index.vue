@@ -1,5 +1,5 @@
 <template>
-    <view class="lot-page" :style="themeColor()">
+    <view class="lot-page" :class="artClasses" :style="[themeColor(), artVars]">
         <view v-if="loading && !info" class="lot-loading">正在加载幸运抽奖...</view>
         <view v-else-if="!info" class="lot-loading">当前暂无进行中的抽奖活动</view>
 
@@ -14,6 +14,7 @@
 
                 <!-- 顶部标题与活动切换 -->
                 <view class="lot-hero">
+                    <image v-if="artHeaderSrc" class="mart-header-image" :src="artHeaderSrc" mode="widthFix" />
                     <view v-if="lotteryList.length > 1" class="lot-switcher">
                         <view
                             v-for="item in lotteryList"
@@ -71,15 +72,7 @@
                                     </view>
                                 </template>
                                 <template v-else>
-                                    <image
-                                        v-if="slot.award?.award_img"
-                                        class="lot-award-img"
-                                        :src="img(slot.award.award_img)"
-                                        mode="aspectFit"
-                                    />
-                                    <view v-else class="lot-award-badge" :class="'tp-' + (slot.award?.award_type ?? 0)">
-                                        {{ awardTypeShort(slot.award?.award_type) }}
-                                    </view>
+                                    <image class="lot-award-img" :src="awardImage(slot.award)" mode="aspectFit" />
                                     <view class="lot-award-name">{{ slot.award?.award_name || '谢谢参与' }}</view>
                                 </template>
                             </view>
@@ -109,15 +102,7 @@
                     </view>
                     <view v-else-if="myPrizes.length > 0" class="lot-prize-list">
                         <view v-for="rec in myPrizes" :key="rec.record_id || rec.id" class="lot-prize-row">
-                            <image
-                                v-if="rec.award_img"
-                                class="lot-prize-thumb"
-                                :src="img(rec.award_img)"
-                                mode="aspectFit"
-                            />
-                            <view v-else class="lot-prize-thumb-badge" :class="'tp-' + (rec.award_type ?? 0)">
-                                {{ awardTypeShort(rec.award_type) }}
-                            </view>
+                            <image class="lot-prize-thumb" :src="awardImage(rec)" mode="aspectFit" />
                             <view class="lot-prize-info">
                                 <view class="lot-prize-name">{{ rec.award_name || '幸运奖品' }}</view>
                                 <view class="lot-prize-time">{{ rec.create_time || '' }}</view>
@@ -176,6 +161,7 @@ import {
     drawLottery,
     getLotteryRecords
 } from '@/addon/home_service/user/api/marketing'
+import { useMarketingArt } from '@/addon/home_service/user/utils/marketingArt'
 
 // 干净的浅蓝色立体空礼盒矢量插画（零 emoji、零外链依赖）
 const EMPTY_BOX_SVG =
@@ -196,6 +182,8 @@ const EMPTY_BOX_SVG =
     )
 
 const lotteryId = ref(0)
+// 营销「选美术」：优先详情接口内嵌 art_config，缺失时回退 marketing/art_style
+const { artClasses, artVars, artHeaderSrc, applyEmbeddedOrFetch } = useMarketingArt('lottery')
 const lotteryList = ref<any[]>([])
 const info = ref<any>(null)
 const loading = ref(false)
@@ -231,13 +219,55 @@ const gridSlots = computed(() => {
     })
 })
 
-const awardTypeShort = (t: any) => {
-    const n = Number(t || 0)
-    if (n === 1) return '积分'
-    if (n === 2) return '余额'
-    if (n === 3) return '礼券'
-    return '惠'
-}
+// 默认奖品插画按类型排列：参与、积分、余额、优惠券
+const awardIcons = [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="red" x2="0.3" y2="1"><stop stop-color="#ff9953"/><stop offset="1" stop-color="#ec2345"/></linearGradient>
+<linearGradient id="gold" x2="0.4" y2="1"><stop stop-color="#fffbb0"/><stop offset=".5" stop-color="#ffcc47"/><stop offset="1" stop-color="#ff8c17"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="104" rx="38" ry="5" fill="#df5520" opacity=".14"/>
+<circle cx="60" cy="60" r="42" fill="url(#gold)"/><path d="M36 55q6-12 12 0m24 0q6-12 12 0M47 70q13 17 26 0" fill="none" stroke="#953d20" stroke-width="6" stroke-linecap="round"/><path d="M29 65h9m44 0h9" stroke="#ff8051" stroke-width="7" stroke-linecap="round"/>
+<path fill="#ffb629" d="M16 9q1 11 10 12-9 1-10 12Q15 22 6 21q9-1 10-12M104 79q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11"/>
+</svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="red" x2="0.3" y2="1"><stop stop-color="#ff9953"/><stop offset="1" stop-color="#ec2345"/></linearGradient>
+<linearGradient id="gold" x2="0.4" y2="1"><stop stop-color="#fffbb0"/><stop offset=".5" stop-color="#ffcc47"/><stop offset="1" stop-color="#ff8c17"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="104" rx="38" ry="5" fill="#df5520" opacity=".14"/>
+<circle cx="60" cy="62" r="44" fill="#e97916"/><circle cx="60" cy="56" r="44" fill="url(#gold)"/>
+<circle cx="60" cy="56" r="34" fill="#ffa31b" stroke="#fff497" stroke-width="3"/>
+<path fill="#fff9bb" d="M60 29l8 17 19 3-14 14 4 18-17-9-17 9 4-18-14-14 19-3z"/>
+<path fill="#ffb629" d="M16 9q1 11 10 12-9 1-10 12Q15 22 6 21q9-1 10-12M104 79q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11"/>
+</svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="red" x2="0.3" y2="1"><stop stop-color="#ff9953"/><stop offset="1" stop-color="#ec2345"/></linearGradient>
+<linearGradient id="gold" x2="0.4" y2="1"><stop stop-color="#fffbb0"/><stop offset=".5" stop-color="#ffcc47"/><stop offset="1" stop-color="#ff8c17"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="104" rx="38" ry="5" fill="#df5520" opacity=".14"/>
+<rect x="16" y="28" width="84" height="68" rx="13" fill="#c62b32"/><rect x="29" y="20" width="64" height="46" rx="6" fill="url(#gold)" transform="rotate(-15 61 43)"/>
+<rect x="14" y="39" width="89" height="61" rx="12" fill="url(#red)"/><rect x="71" y="56" width="39" height="26" rx="10" fill="#ffec96"/><circle cx="84" cy="69" r="5" fill="#f36427"/>
+<path d="M34 55l12 14 12-14M46 69v17m-11-16h22m-22 8h22" stroke="#fff6ca" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path fill="#ffb629" d="M16 9q1 11 10 12-9 1-10 12Q15 22 6 21q9-1 10-12M104 79q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11"/>
+</svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="red" x2="0.3" y2="1"><stop stop-color="#ff9953"/><stop offset="1" stop-color="#ec2345"/></linearGradient>
+<linearGradient id="gold" x2="0.4" y2="1"><stop stop-color="#fffbb0"/><stop offset=".5" stop-color="#ffcc47"/><stop offset="1" stop-color="#ff8c17"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="104" rx="38" ry="5" fill="#df5520" opacity=".14"/>
+<g transform="rotate(-14 60 60)">
+<rect x="21" y="24" width="87" height="57" rx="10" fill="url(#gold)" transform="rotate(22 65 52)"/>
+<path d="M18 37h82q7 0 7 8v14a9 9 0 0 0 0 18v12q0 7-7 7H18q-8 0-8-7V77a9 9 0 0 0 0-18V45q0-8 8-8" fill="url(#red)" stroke="#fff1b7" stroke-width="3"/>
+<path stroke="#ffe0a2" stroke-width="3" stroke-dasharray="6 4" d="M80 43v49"/>
+<g fill="none" stroke="#fff9cd" stroke-width="6" stroke-linecap="round"><circle cx="40" cy="58" r="5"/><circle cx="60" cy="76" r="5"/><path d="M39 80l22-27"/></g></g>
+<path fill="#ffb629" d="M16 9q1 11 10 12-9 1-10 12Q15 22 6 21q9-1 10-12M104 79q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11"/>
+</svg>`
+].map(svg => 'data:image/svg+xml;utf8,' + encodeURIComponent(svg))
+const awardImage = (award?: { award_img?: string, award_type?: number | string }) =>
+    award?.award_img ? img(award.award_img) : awardIcons[Number(award?.award_type)] || awardIcons[0]
 
 const maskName = (name: string) => {
     if (!name) return '热心用户'
@@ -284,6 +314,7 @@ const loadDetail = async (id: number) => {
     try {
         const res: any = await getLotteryDetail(id)
         info.value = res?.data && res.data.lottery_id ? res.data : null
+        await applyEmbeddedOrFetch(res?.data?.art_config)
         if (info.value) {
             lotteryId.value = Number(info.value.lottery_id)
             loadMyPrizes(lotteryId.value)
@@ -307,6 +338,7 @@ const initPage = async () => {
         } else {
             info.value = null
             loading.value = false
+            await applyEmbeddedOrFetch(null)
         }
     } catch (e: any) {
         loading.value = false
@@ -627,33 +659,6 @@ onUnmounted(() => {
     height: 82rpx;
     margin-bottom: 10rpx;
 }
-.lot-award-badge {
-    width: 76rpx;
-    height: 76rpx;
-    border-radius: 20rpx;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26rpx;
-    font-weight: 700;
-    margin-bottom: 10rpx;
-}
-.lot-award-badge.tp-0 {
-    background: #f4f5f7;
-    color: #888;
-}
-.lot-award-badge.tp-1 {
-    background: #fff2d6;
-    color: #d97706;
-}
-.lot-award-badge.tp-2 {
-    background: #ffe8e5;
-    color: #e52d27;
-}
-.lot-award-badge.tp-3 {
-    background: #ffeef4;
-    color: #e11d63;
-}
 .lot-award-name {
     font-size: 23rpx;
     color: #3a2618;
@@ -784,22 +789,6 @@ onUnmounted(() => {
     margin-right: 18rpx;
     flex-shrink: 0;
 }
-.lot-prize-thumb-badge {
-    width: 76rpx;
-    height: 76rpx;
-    border-radius: 16rpx;
-    margin-right: 18rpx;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24rpx;
-    font-weight: 700;
-}
-.lot-prize-thumb-badge.tp-0 { background: #f4f5f7; color: #888; }
-.lot-prize-thumb-badge.tp-1 { background: #fff2d6; color: #d97706; }
-.lot-prize-thumb-badge.tp-2 { background: #ffe8e5; color: #e52d27; }
-.lot-prize-thumb-badge.tp-3 { background: #ffeef4; color: #e11d63; }
 .lot-prize-info {
     flex: 1;
     min-width: 0;
@@ -910,5 +899,60 @@ onUnmounted(() => {
 .lot-res-btn.primary {
     background: linear-gradient(90deg, #ff6432 0%, #e62e2d 100%);
     color: #fff;
+}
+</style>
+
+<style scoped lang="scss">
+/* 营销「选美术」主题：red_gold 保持老板红金原视觉；其余预设按 art_config 的 preset 颜色渲染 */
+.mart-header-image {
+    display: block;
+    width: 100%;
+    border-radius: 20rpx;
+    margin-bottom: 18rpx;
+}
+.lot-page.mart-themed {
+    background: var(--mart-secondary, #f5f6f8);
+}
+.lot-page.mart-themed .lot-top-section,
+.lot-page.mart-themed .lot-loading {
+    background: var(--mart-gradient);
+}
+.lot-page.mart-has-bg .lot-top-section {
+    background-image: var(--mart-bg-image), var(--mart-gradient);
+    background-size: cover;
+    background-position: center;
+}
+.lot-page.mart-themed .lot-bottom-section {
+    background: var(--mart-secondary, #f5f6f8);
+}
+.lot-page.mart-themed .lot-board-gold {
+    background: var(--mart-secondary, #f5f6f8);
+    border: 4rpx solid var(--mart-primary);
+}
+.lot-page.mart-themed .lot-cell.is-center {
+    background: var(--mart-primary);
+    box-shadow: 0 6rpx 0 rgba(0, 0, 0, 0.18);
+    border-color: var(--mart-badge, #ffffff);
+}
+.lot-page.mart-themed .lot-cell.is-active {
+    border-color: var(--mart-primary);
+    background: var(--mart-badge, #ffffff);
+    box-shadow: 0 0 0 4rpx rgba(255, 255, 255, 0.75);
+}
+.lot-page.mart-themed .lot-cta-btn {
+    background: var(--mart-primary);
+    border-color: var(--mart-badge, #ffffff);
+    box-shadow: 0 12rpx 26rpx rgba(0, 0, 0, 0.18);
+}
+.lot-page.mart-themed .lot-switch-pill.active {
+    color: var(--mart-primary);
+}
+.lot-page.mart-themed .lot-ticker-tag {
+    background: var(--mart-badge, #ffffff);
+    color: var(--mart-primary);
+}
+.lot-page.mart-themed .lot-rule-modal-btn,
+.lot-page.mart-themed .lot-res-btn.primary {
+    background: var(--mart-primary);
 }
 </style>

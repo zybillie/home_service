@@ -1,11 +1,12 @@
 <template>
-    <view class="insurance-info-page min-h-screen bg-[#f5f6f8] pb-[40rpx]" :style="themeColor()">
+    <view class="insurance-info-page min-h-screen bg-[#f5f6f8] pb-[40rpx]" :class="artClasses" :style="[themeColor(), artVars]">
         <view v-if="loading" class="ins-empty">正在加载保障信息...</view>
         <view v-else-if="!info || Number(info.is_open) !== 1" class="ins-empty">
             <view class="ins-empty-title">当前站点暂未开启服务保障团单</view>
         </view>
         <template v-else>
             <view class="ins-hero">
+                <image v-if="artHeaderSrc" class="mart-header-image" :src="artHeaderSrc" mode="widthFix" />
                 <view class="ins-badge">{{ info.badge_text || 'PICC承保' }}</view>
                 <view class="ins-hero-title">{{ info.provider_name || '中国人保 PICC' }}</view>
                 <view class="ins-hero-plan">{{ info.plan_name || '家政服务责任险（团单）' }}</view>
@@ -52,8 +53,11 @@
 import { ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import { getInsuranceInfo } from '@/addon/home_service/user/api/marketing';
+import { useMarketingArt } from '@/addon/home_service/user/utils/marketingArt'
 
 const loading = ref(true);
+// 营销「选美术」：读取 GET home_service/marketing/art_style 中本活动的 art_config
+const { artClasses, artVars, artHeaderSrc, loadArt } = useMarketingArt('insurance')
 const info = ref<any>(null);
 
 const loadInfo = async () => {
@@ -73,7 +77,7 @@ const callClaim = () => {
     uni.makePhoneCall({ phoneNumber: String(phone) });
 };
 
-onLoad(() => { loadInfo(); });
+onLoad(() => { loadInfo(); loadArt(); });
 </script>
 
 <style lang="scss" scoped>
@@ -162,5 +166,29 @@ onLoad(() => { loadInfo(); });
     font-size: 30rpx;
     color: #4e5969;
     font-weight: 600;
+}
+</style>
+
+<style scoped lang="scss">
+/* 营销「选美术」主题：default 保持原视觉；其余预设按 art_config 的 preset 颜色渲染 */
+.mart-header-image {
+    display: block;
+    width: 100%;
+    border-radius: 16rpx;
+    margin-bottom: 18rpx;
+}
+.insurance-info-page.mart-themed .ins-hero {
+    background: var(--mart-gradient);
+}
+.insurance-info-page.mart-has-bg .ins-hero {
+    background-image: var(--mart-bg-image), var(--mart-gradient);
+    background-size: cover;
+    background-position: center;
+}
+.insurance-info-page.mart-themed .ins-highlight {
+    color: var(--mart-primary);
+}
+.insurance-info-page.mart-themed .ins-phone {
+    color: var(--mart-primary);
 }
 </style>

@@ -1,7 +1,8 @@
 <template>
-    <view class="pt-page" :style="themeColor()">
+    <view class="pt-page" :class="artClasses" :style="[themeColor(), artVars]">
         <!-- 顶部横幅 -->
         <view class="pt-banner">
+            <image v-if="artHeaderSrc" class="mart-header-image" :src="artHeaderSrc" mode="widthFix" />
             <view class="pt-banner-top">
                 <view>
                     <view class="pt-banner-title">超值拼团</view>
@@ -74,8 +75,11 @@ import { ref, onUnmounted } from 'vue'
 import { onLoad, onShow, onPullDownRefresh } from '@dcloudio/uni-app'
 import { img, redirect } from '@/utils/common'
 import { getPintuanList } from '@/addon/home_service/user/api/marketing'
+import { useMarketingArt } from '@/addon/home_service/user/utils/marketingArt'
 
 const list = ref<any[]>([])
+// 营销「选美术」：读取 GET home_service/marketing/art_style 中本活动的 art_config
+const { artClasses, artVars, artHeaderSrc, loadArt } = useMarketingArt('pintuan')
 const loading = ref(false)
 const page = ref(1)
 const limit = 10
@@ -144,6 +148,7 @@ onLoad(() => {
 
 onShow(() => {
     fetchList(true)
+    loadArt()
 })
 
 onPullDownRefresh(() => {
@@ -331,5 +336,32 @@ onUnmounted(() => {
     font-size: 24rpx;
     color: #666;
     padding: 20rpx 0;
+}
+</style>
+
+<style scoped lang="scss">
+/* 营销「选美术」主题：default 保持原视觉；其余预设按 art_config 的 preset 颜色渲染 */
+.mart-header-image {
+    display: block;
+    width: 100%;
+    border-radius: 16rpx;
+    margin-bottom: 18rpx;
+}
+.pt-page.mart-themed .pt-banner {
+    background: var(--mart-gradient);
+}
+.pt-page.mart-has-bg .pt-banner {
+    background-image: var(--mart-bg-image), var(--mart-gradient);
+    background-size: cover;
+    background-position: center;
+}
+.pt-page.mart-themed .pt-go-btn {
+    background: var(--mart-primary);
+}
+.pt-page.mart-themed .pt-price-wrap {
+    color: var(--mart-primary);
+}
+.pt-page.mart-themed .pt-meta-chip {
+    color: var(--mart-primary);
 }
 </style>

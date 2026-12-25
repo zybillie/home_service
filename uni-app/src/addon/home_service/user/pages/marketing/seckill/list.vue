@@ -1,7 +1,8 @@
 <template>
-    <view class="seckill-list-page min-h-screen bg-[#f5f6f8] pb-[40rpx]" :style="themeColor()">
+    <view class="seckill-list-page min-h-screen bg-[#f5f6f8] pb-[40rpx]" :class="artClasses" :style="[themeColor(), artVars]">
         <!-- 顶部氛围头图 -->
         <view class="sk-hero">
+            <image v-if="artHeaderSrc" class="mart-header-image" :src="artHeaderSrc" mode="widthFix" />
             <view class="sk-hero-top">
                 <view>
                     <view class="sk-hero-title">限时秒杀专场</view>
@@ -71,6 +72,9 @@ import { ref, onUnmounted } from 'vue';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { img, redirect } from '@/utils/common';
 import { getSeckillList } from '@/addon/home_service/user/api/marketing';
+import { useMarketingArt } from '@/addon/home_service/user/utils/marketingArt'
+// 营销「选美术」：读取 GET home_service/marketing/art_style 中本活动的 art_config
+const { artClasses, artVars, artHeaderSrc, loadArt } = useMarketingArt('seckill')
 
 const loading = ref(true);
 const list = ref<any[]>([]);
@@ -138,6 +142,7 @@ onLoad(() => {
 
 onShow(() => {
     if (!loading.value) loadList();
+    loadArt();
 });
 
 onUnmounted(() => {
@@ -338,5 +343,35 @@ onUnmounted(() => {
     margin-top: 10rpx;
     font-size: 24rpx;
     color: #86909c;
+}
+</style>
+
+<style scoped lang="scss">
+/* 营销「选美术」主题：default 保持原视觉；其余预设按 art_config 的 preset 颜色渲染 */
+.mart-header-image {
+    display: block;
+    width: 100%;
+    border-radius: 16rpx;
+    margin-bottom: 18rpx;
+}
+.seckill-list-page.mart-themed .sk-hero {
+    background: var(--mart-gradient);
+}
+.seckill-list-page.mart-has-bg .sk-hero {
+    background-image: var(--mart-bg-image), var(--mart-gradient);
+    background-size: cover;
+    background-position: center;
+}
+.seckill-list-page.mart-themed .sk-buy-btn:not(.disabled) {
+    background: var(--mart-primary);
+}
+.seckill-list-page.mart-themed .sk-progress-fill {
+    background: var(--mart-primary);
+}
+.seckill-list-page.mart-themed .sk-price-left {
+    color: var(--mart-primary);
+}
+.seckill-list-page.mart-themed .sk-cd-time {
+    color: var(--mart-primary);
 }
 </style>

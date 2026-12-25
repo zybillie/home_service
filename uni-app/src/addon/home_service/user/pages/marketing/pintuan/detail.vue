@@ -1,5 +1,5 @@
 <template>
-    <view class="ptd-page" :style="themeColor()">
+    <view class="ptd-page" :class="artClasses" :style="[themeColor(), artVars]">
         <view v-if="loading && !info" class="ptd-loading">正在加载拼团详情...</view>
 
         <template v-else-if="info">
@@ -7,6 +7,7 @@
             <image class="ptd-cover" :src="img(info.goods_cover)" mode="aspectFill" />
 
             <!-- 价格与倒计时栏 -->
+            <image v-if="artHeaderSrc" class="mart-header-image" :src="artHeaderSrc" mode="widthFix" />
             <view class="ptd-price-bar">
                 <view class="ptd-price-left">
                     <view class="ptd-price-main">
@@ -156,6 +157,9 @@ import { ref, computed, onUnmounted } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { img, redirect, getToken } from '@/utils/common'
 import { useLogin } from '@/hooks/useLogin'
+import { useMarketingArt } from '@/addon/home_service/user/utils/marketingArt'
+// 营销「选美术」：读取 GET home_service/marketing/art_style 中本活动的 art_config
+const { artClasses, artVars, artHeaderSrc, loadArt } = useMarketingArt('pintuan')
 import {
     getPintuanDetail,
     calculatePintuanOrder,
@@ -313,6 +317,7 @@ onLoad((options: any) => {
 
 onShow(() => {
     fetchDetail()
+    loadArt()
 })
 
 onUnmounted(() => {
@@ -653,5 +658,35 @@ onUnmounted(() => {
 }
 .ptd-submit-btn::after {
     border: none;
+}
+</style>
+
+<style scoped lang="scss">
+/* 营销「选美术」主题：default 保持原视觉；其余预设按 art_config 的 preset 颜色渲染 */
+.mart-header-image {
+    display: block;
+    width: 100%;
+    border-radius: 16rpx;
+    margin-bottom: 18rpx;
+}
+.ptd-page.mart-themed .ptd-price-bar {
+    background: var(--mart-gradient);
+}
+.ptd-page.mart-has-bg .ptd-price-bar {
+    background-image: var(--mart-bg-image), var(--mart-gradient);
+    background-size: cover;
+    background-position: center;
+}
+.ptd-page.mart-themed .ptd-footer-btn {
+    background: var(--mart-primary);
+}
+.ptd-page.mart-themed .ptd-submit-btn {
+    background: var(--mart-primary);
+}
+.ptd-page.mart-themed .ptd-join-btn:not(.disabled) {
+    background: var(--mart-primary);
+}
+.ptd-page.mart-themed .ptd-red {
+    color: var(--mart-primary);
 }
 </style>
