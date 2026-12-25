@@ -339,7 +339,7 @@ onUnmounted(() => {
     align-items: center;
     justify-content: space-between;
     padding: 20rpx 28rpx;
-    background: linear-gradient(90deg, #e53935 0%, #ff7043 100%);
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     color: #fff;
 }
 .sk-bar-left {
@@ -413,8 +413,8 @@ onUnmounted(() => {
 }
 .sk-meta-chip {
     font-size: 22rpx;
-    color: #cf1322;
-    background: #fff1f0;
+    color: var(--primary-color);
+    background: var(--primary-color-light);
     padding: 6rpx 16rpx;
     border-radius: 999rpx;
 }
@@ -439,8 +439,8 @@ onUnmounted(() => {
     background: #fafafa;
 }
 .sk-sku-item.active {
-    border-color: #e53935;
-    background: #fff5f5;
+    border-color: var(--primary-color);
+    background: var(--primary-color-light);
 }
 .sk-sku-item.disabled {
     opacity: 0.5;
@@ -463,7 +463,7 @@ onUnmounted(() => {
 .sk-sku-price {
     font-size: 30rpx;
     font-weight: 700;
-    color: #e53935;
+    color: var(--primary-color);
     flex-shrink: 0;
 }
 .sk-qty-row {
@@ -535,7 +535,7 @@ onUnmounted(() => {
     line-height: 84rpx;
     text-align: center;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #ff5722, #e53935);
+    background: linear-gradient(90deg, var(--primary-help-color2), var(--primary-color));
     color: #fff;
     font-size: 30rpx;
     font-weight: 700;
@@ -562,7 +562,7 @@ onUnmounted(() => {
 .sk-sheet-goods {
     padding: 18rpx 20rpx;
     border-radius: 14rpx;
-    background: #fff5f5;
+    background: var(--primary-color-light);
     margin-bottom: 20rpx;
 }
 .sk-sheet-gname {
@@ -574,7 +574,7 @@ onUnmounted(() => {
     margin-top: 6rpx;
     font-size: 26rpx;
     font-weight: 700;
-    color: #e53935;
+    color: var(--primary-color);
 }
 .sk-form-item {
     display: flex;
@@ -599,7 +599,7 @@ onUnmounted(() => {
     line-height: 86rpx;
     text-align: center;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #ff5722, #e53935);
+    background: linear-gradient(90deg, var(--primary-help-color2), var(--primary-color));
     color: #fff;
     font-size: 30rpx;
     font-weight: 700;
@@ -638,6 +638,20 @@ onUnmounted(() => {
     background: var(--mart-primary);
 }
 .seckill-detail-page.mart-themed .sk-sku-price {
+    color: var(--mart-primary);
+}
+
+/* 选素材切换到非默认素材主题时，其余强调标签/价格/描边同样跟随所选素材主色与徽标底色 */
+.seckill-detail-page.mart-themed .sk-meta-chip {
+    color: var(--mart-primary); background: var(--mart-badge, var(--primary-color-light));
+}
+.seckill-detail-page.mart-themed .sk-sku-item.active {
+    border-color: var(--mart-primary); background: var(--mart-badge, var(--primary-color-light));
+}
+.seckill-detail-page.mart-themed .sk-sheet-goods {
+    background: var(--mart-badge, var(--primary-color-light));
+}
+.seckill-detail-page.mart-themed .sk-sheet-gprice {
     color: var(--mart-primary);
 }
 </style>

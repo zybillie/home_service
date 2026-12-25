@@ -152,7 +152,7 @@ onUnmounted(() => {
 
 <style lang="scss" scoped>
 .sk-hero {
-    background: linear-gradient(135deg, #e53935 0%, #ff7043 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     padding: 36rpx 28rpx 44rpx;
     color: #fff;
 }
@@ -210,7 +210,7 @@ onUnmounted(() => {
 .sk-countdown-pill {
     display: flex;
     align-items: center;
-    background: #fff1f0;
+    background: var(--primary-color-light);
     border-radius: 999rpx;
     padding: 6rpx 16rpx;
     gap: 8rpx;
@@ -218,12 +218,12 @@ onUnmounted(() => {
 }
 .sk-cd-label {
     font-size: 22rpx;
-    color: #cf1322;
+    color: var(--primary-color);
 }
 .sk-cd-time {
     font-size: 22rpx;
     font-weight: 700;
-    color: #cf1322;
+    color: var(--primary-color);
     font-variant-numeric: tabular-nums;
 }
 .sk-goods-list {
@@ -275,17 +275,17 @@ onUnmounted(() => {
     flex: 1;
     height: 12rpx;
     border-radius: 999rpx;
-    background: #ffece8;
+    background: var(--primary-color-light);
     overflow: hidden;
 }
 .sk-progress-fill {
     height: 100%;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #ff5722, #e53935);
+    background: linear-gradient(90deg, var(--primary-help-color2), var(--primary-color));
 }
 .sk-stock-txt {
     font-size: 22rpx;
-    color: #e53935;
+    color: var(--primary-color);
     flex-shrink: 0;
 }
 .sk-price-row {
@@ -302,12 +302,12 @@ onUnmounted(() => {
 .sk-price-sym {
     font-size: 24rpx;
     font-weight: 700;
-    color: #e53935;
+    color: var(--primary-color);
 }
 .sk-price-val {
     font-size: 36rpx;
     font-weight: 800;
-    color: #e53935;
+    color: var(--primary-color);
     line-height: 1;
 }
 .sk-origin-price {
@@ -319,7 +319,7 @@ onUnmounted(() => {
 .sk-buy-btn {
     padding: 12rpx 26rpx;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #ff5722, #e53935);
+    background: linear-gradient(90deg, var(--primary-help-color2), var(--primary-color));
     color: #fff;
     font-size: 24rpx;
     font-weight: 700;
@@ -372,6 +372,26 @@ onUnmounted(() => {
     color: var(--mart-primary);
 }
 .seckill-list-page.mart-themed .sk-cd-time {
+    color: var(--mart-primary);
+}
+
+/* 选素材切换到非默认素材主题时，其余强调标签/价格/描边同样跟随所选素材主色与徽标底色 */
+.seckill-list-page.mart-themed .sk-countdown-pill {
+    background: var(--mart-badge, var(--primary-color-light));
+}
+.seckill-list-page.mart-themed .sk-cd-label {
+    color: var(--mart-primary);
+}
+.seckill-list-page.mart-themed .sk-progress-bar {
+    background: var(--mart-badge, var(--primary-color-light));
+}
+.seckill-list-page.mart-themed .sk-stock-txt {
+    color: var(--mart-primary);
+}
+.seckill-list-page.mart-themed .sk-price-sym {
+    color: var(--mart-primary);
+}
+.seckill-list-page.mart-themed .sk-price-val {
     color: var(--mart-primary);
 }
 </style>

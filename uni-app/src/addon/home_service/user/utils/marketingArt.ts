@@ -96,12 +96,12 @@ export function artThemeBinding(theme: MarketingArtTheme) {
         if (primary) vars['--mart-primary'] = primary
         if (theme.secondary) vars['--mart-secondary'] = theme.secondary
         if (theme.badge) vars['--mart-badge'] = theme.badge
-        // default / custom 预设本身不带颜色：给出可读的中性深色渐变，保证切换后白字仍清晰且与原视觉可区分
+        // custom 预设本身不带颜色：给出可读的中性深色渐变；default 预设不带颜色时跟随站点主题色（--primary-color）
         const gradient = theme.gradient
             || (primary ? 'linear-gradient(180deg, ' + primary + ' 0%, ' + primary + ' 100%)' : '')
-            || (theme.artStyle === 'custom' ? 'linear-gradient(180deg, #5B6470 0%, #3D4450 100%)' : 'linear-gradient(180deg, #4B6B88 0%, #2F4A63 100%)')
+            || (theme.artStyle === 'custom' ? 'linear-gradient(180deg, #5B6470 0%, #3D4450 100%)' : 'linear-gradient(135deg, var(--primary-color) 0%, var(--primary-help-color2) 100%)')
         vars['--mart-gradient'] = gradient
-        if (!primary) vars['--mart-primary'] = theme.artStyle === 'custom' ? '#4B5563' : '#3B5B7A'
+        if (!primary) vars['--mart-primary'] = theme.artStyle === 'custom' ? '#4B5563' : 'var(--primary-color)'
         if (theme.bgImage) vars['--mart-bg-image'] = cssUrl(theme.bgImage)
         if (theme.cardBgImage) vars['--mart-card-image'] = cssUrl(theme.cardBgImage)
         if (theme.buttonImage) vars['--mart-button-image'] = cssUrl(theme.buttonImage)

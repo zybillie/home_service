@@ -98,7 +98,7 @@ onShow(() => { if (!loading.value) loadData(); });
 .sk-my-status {
     font-size: 24rpx;
     font-weight: 600;
-    color: #e53935;
+    color: var(--primary-color);
 }
 .sk-my-body {
     padding: 18rpx 0;
@@ -119,7 +119,7 @@ onShow(() => { if (!loading.value) loadData(); });
 .sk-my-price {
     font-size: 28rpx;
     font-weight: 700;
-    color: #e53935;
+    color: var(--primary-color);
 }
 .sk-my-time {
     margin-top: 8rpx;
@@ -135,8 +135,8 @@ onShow(() => { if (!loading.value) loadData(); });
 .sk-my-detail-btn {
     padding: 12rpx 26rpx;
     border-radius: 999rpx;
-    border: 1rpx solid #e53935;
-    color: #e53935;
+    border: 1rpx solid var(--primary-color);
+    color: var(--primary-color);
     font-size: 24rpx;
     font-weight: 600;
 }
@@ -156,7 +156,7 @@ onShow(() => { if (!loading.value) loadData(); });
     margin-top: 28rpx;
     padding: 16rpx 44rpx;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #ff5722, #e53935);
+    background: linear-gradient(90deg, var(--primary-help-color2), var(--primary-color));
     color: #fff;
     font-size: 26rpx;
     font-weight: 600;

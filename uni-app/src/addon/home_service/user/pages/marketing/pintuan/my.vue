@@ -128,7 +128,7 @@ onShow(() => {
     position: relative;
 }
 .ptm-tab.active {
-    color: #e62e2d;
+    color: var(--primary-color);
     font-weight: 700;
 }
 .ptm-tab.active::after {
@@ -139,7 +139,7 @@ onShow(() => {
     bottom: 0;
     height: 6rpx;
     border-radius: 999rpx;
-    background: #e62e2d;
+    background: var(--primary-color);
 }
 .ptm-list {
     padding: 24rpx;
@@ -155,7 +155,7 @@ onShow(() => {
     margin-top: 24rpx;
     padding: 14rpx 36rpx;
     border-radius: 999rpx;
-    background: #e62e2d;
+    background: var(--primary-color);
     color: #fff;
     font-size: 26rpx;
 }
@@ -181,8 +181,8 @@ onShow(() => {
 .ptm-head-tag {
     padding: 2rpx 12rpx;
     border-radius: 6rpx;
-    background: #ffece8;
-    color: #e62e2d;
+    background: var(--primary-color-light);
+    color: var(--primary-color);
     font-size: 20rpx;
     font-weight: 600;
 }
@@ -191,7 +191,7 @@ onShow(() => {
 }
 .ptm-status {
     font-weight: 600;
-    color: #e62e2d;
+    color: var(--primary-color);
 }
 .ptm-status.st-3 {
     color: #1f8a4c;
@@ -230,7 +230,7 @@ onShow(() => {
 .ptm-price {
     font-size: 28rpx;
     font-weight: 700;
-    color: #e62e2d;
+    color: var(--primary-color);
 }
 .ptm-actions {
     display: flex;
@@ -249,7 +249,7 @@ onShow(() => {
 .ptm-btn-primary {
     padding: 10rpx 24rpx;
     border-radius: 999rpx;
-    background: #e62e2d;
+    background: var(--primary-color);
     font-size: 24rpx;
     color: #fff;
 }

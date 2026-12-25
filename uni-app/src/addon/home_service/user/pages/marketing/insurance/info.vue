@@ -82,7 +82,7 @@ onLoad(() => { loadInfo(); loadArt(); });
 
 <style lang="scss" scoped>
 .ins-hero {
-    background: linear-gradient(135deg, #0b5ed7 0%, #1d8cf8 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     padding: 40rpx 28rpx 52rpx;
     color: #fff;
 }
@@ -144,11 +144,11 @@ onLoad(() => { loadInfo(); loadArt(); });
     font-family: monospace;
 }
 .ins-highlight {
-    color: #0b5ed7;
+    color: var(--primary-color);
     font-weight: 700;
 }
 .ins-phone {
-    color: #1677ff;
+    color: var(--primary-color);
     font-weight: 600;
 }
 .ins-desc {

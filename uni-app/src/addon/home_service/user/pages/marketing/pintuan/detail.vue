@@ -347,7 +347,7 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(90deg, #ff5f38 0%, #e62e2d 100%);
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     color: #fff;
     padding: 22rpx 28rpx;
 }
@@ -415,8 +415,8 @@ onUnmounted(() => {
     margin-top: 18rpx;
     padding: 14rpx 18rpx;
     border-radius: 12rpx;
-    background: #fff7f4;
-    color: #b54528;
+    background: var(--primary-color-light);
+    color: var(--primary-color);
     font-size: 22rpx;
 }
 .ptd-sec-header {
@@ -450,8 +450,8 @@ onUnmounted(() => {
     background: #fafafa;
 }
 .ptd-sku-item.active {
-    border-color: #e62e2d;
-    background: #fff3f1;
+    border-color: var(--primary-color);
+    background: var(--primary-color-light);
 }
 .ptd-sku-name {
     font-size: 26rpx;
@@ -461,7 +461,7 @@ onUnmounted(() => {
 .ptd-sku-price {
     margin-top: 4rpx;
     font-size: 22rpx;
-    color: #e62e2d;
+    color: var(--primary-color);
 }
 .ptd-group-empty {
     font-size: 24rpx;
@@ -488,7 +488,7 @@ onUnmounted(() => {
     width: 68rpx;
     height: 68rpx;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ff7a45, #e62e2d);
+    background: linear-gradient(135deg, var(--primary-help-color2), var(--primary-color));
     color: #fff;
     font-size: 28rpx;
     font-weight: 700;
@@ -512,14 +512,14 @@ onUnmounted(() => {
     color: #777;
 }
 .ptd-red {
-    color: #e62e2d;
+    color: var(--primary-color);
     font-weight: 700;
 }
 .ptd-join-btn {
     flex-shrink: 0;
     padding: 12rpx 28rpx;
     border-radius: 999rpx;
-    background: #e62e2d;
+    background: var(--primary-color);
     color: #fff;
     font-size: 24rpx;
     font-weight: 600;
@@ -548,8 +548,8 @@ onUnmounted(() => {
 .ptd-footer-link {
     padding: 20rpx 28rpx;
     border-radius: 999rpx;
-    border: 2rpx solid #e62e2d;
-    color: #e62e2d;
+    border: 2rpx solid var(--primary-color);
+    color: var(--primary-color);
     font-size: 26rpx;
     font-weight: 600;
 }
@@ -559,7 +559,7 @@ onUnmounted(() => {
     line-height: 82rpx;
     text-align: center;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #ff6432 0%, #e62e2d 100%);
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     color: #fff;
     font-size: 30rpx;
     font-weight: 700;
@@ -604,7 +604,7 @@ onUnmounted(() => {
     font-weight: 600;
 }
 .ptd-pop-money {
-    color: #e62e2d;
+    color: var(--primary-color);
     font-weight: 700;
 }
 .ptd-stepper {
@@ -650,7 +650,7 @@ onUnmounted(() => {
     height: 84rpx;
     line-height: 84rpx;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #ff6432 0%, #e62e2d 100%);
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     color: #fff;
     font-size: 30rpx;
     font-weight: 700;
@@ -687,6 +687,26 @@ onUnmounted(() => {
     background: var(--mart-primary);
 }
 .ptd-page.mart-themed .ptd-red {
+    color: var(--mart-primary);
+}
+
+/* 选素材切换到非默认素材主题时，其余强调标签/价格/描边同样跟随所选素材主色与徽标底色 */
+.ptd-page.mart-themed .ptd-rule-line {
+    background: var(--mart-badge, var(--primary-color-light)); color: var(--mart-primary);
+}
+.ptd-page.mart-themed .ptd-sku-item.active {
+    border-color: var(--mart-primary); background: var(--mart-badge, var(--primary-color-light));
+}
+.ptd-page.mart-themed .ptd-sku-price {
+    color: var(--mart-primary);
+}
+.ptd-page.mart-themed .ptd-avatar {
+    background: var(--mart-primary);
+}
+.ptd-page.mart-themed .ptd-footer-link {
+    border-color: var(--mart-primary); color: var(--mart-primary);
+}
+.ptd-page.mart-themed .ptd-pop-money {
     color: var(--mart-primary);
 }
 </style>

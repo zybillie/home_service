@@ -128,7 +128,7 @@ const goRecords = () => {
 
 <style lang="scss" scoped>
 .gc-hero {
-    background: linear-gradient(135deg, #1677ff 0%, #3b9eff 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     padding: 36rpx 28rpx 52rpx;
     color: #fff;
 }
@@ -190,7 +190,7 @@ const goRecords = () => {
     line-height: 88rpx;
     text-align: center;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #1677ff, #2f88ff);
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     color: #fff;
     font-size: 30rpx;
     font-weight: 700;
@@ -232,7 +232,7 @@ const goRecords = () => {
     background: #fff;
     font-size: 26rpx;
     font-weight: 700;
-    color: #1677ff;
+    color: var(--primary-color);
 }
 .gc-res-actions {
     margin-top: 18rpx;
@@ -240,7 +240,7 @@ const goRecords = () => {
 .gc-res-link {
     font-size: 24rpx;
     font-weight: 600;
-    color: #1677ff;
+    color: var(--primary-color);
 }
 .gc-rule-card {
     margin: 24rpx 24rpx 0;

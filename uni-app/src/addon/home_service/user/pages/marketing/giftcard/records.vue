@@ -84,8 +84,8 @@ onShow(() => { if (!loading.value) loadRecords(); });
 }
 .gc-rec-tag {
     font-size: 22rpx;
-    color: #1677ff;
-    background: #e6f4ff;
+    color: var(--primary-color);
+    background: var(--primary-color-light);
     padding: 4rpx 14rpx;
     border-radius: 999rpx;
 }
@@ -115,7 +115,7 @@ onShow(() => { if (!loading.value) loadRecords(); });
     margin-top: 28rpx;
     padding: 16rpx 44rpx;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #1677ff, #2f88ff);
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     color: #fff;
     font-size: 26rpx;
     font-weight: 600;

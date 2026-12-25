@@ -167,7 +167,7 @@ onUnmounted(() => {
     padding-bottom: 40rpx;
 }
 .pt-banner {
-    background: linear-gradient(135deg, #ff5f38 0%, #e62e2d 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     padding: 32rpx 28rpx 36rpx;
     color: #fff;
 }
@@ -260,8 +260,8 @@ onUnmounted(() => {
     font-size: 20rpx;
     padding: 2rpx 12rpx;
     border-radius: 8rpx;
-    background: #ffece8;
-    color: #e62e2d;
+    background: var(--primary-color-light);
+    color: var(--primary-color);
     font-weight: 600;
 }
 .pt-title {
@@ -288,7 +288,7 @@ onUnmounted(() => {
     font-size: 22rpx;
 }
 .pt-meta-chip {
-    color: #ff5f38;
+    color: var(--primary-color);
 }
 .pt-meta-time {
     color: #666;
@@ -302,7 +302,7 @@ onUnmounted(() => {
 .pt-price-wrap {
     display: flex;
     align-items: baseline;
-    color: #e62e2d;
+    color: var(--primary-color);
 }
 .pt-price-label {
     font-size: 20rpx;
@@ -326,7 +326,7 @@ onUnmounted(() => {
 .pt-go-btn {
     padding: 12rpx 28rpx;
     border-radius: 999rpx;
-    background: linear-gradient(90deg, #ff6432 0%, #e62e2d 100%);
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-help-color2) 100%);
     color: #fff;
     font-size: 24rpx;
     font-weight: 600;
@@ -363,5 +363,10 @@ onUnmounted(() => {
 }
 .pt-page.mart-themed .pt-meta-chip {
     color: var(--mart-primary);
+}
+
+/* 选素材切换到非默认素材主题时，其余强调标签/价格/描边同样跟随所选素材主色与徽标底色 */
+.pt-page.mart-themed .pt-num-tag {
+    background: var(--mart-badge, var(--primary-color-light)); color: var(--mart-primary);
 }
 </style>
