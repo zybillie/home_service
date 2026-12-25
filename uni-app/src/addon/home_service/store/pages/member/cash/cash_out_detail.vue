@@ -3,7 +3,13 @@
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
-		<template v-if="!loading">
+		<view v-if="missingId" class="flex flex-col items-center justify-center pt-[200rpx] px-[40rpx]">
+			<view class="text-[30rpx] text-[#333] font-500">提现记录不存在</view>
+			<view class="text-[26rpx] text-[#999] mt-[16rpx] text-center">缺少提现记录参数，请从提现记录列表进入查看详情</view>
+			<view class="mt-[40rpx] px-[48rpx] h-[68rpx] leading-[68rpx] rounded-[34rpx] bg-[#14365F] text-[#fff] text-[26rpx]"
+				@click="redirect({ url: '/addon/home_service/store/pages/store/account/withdraw_list', mode: 'redirectTo' })">查看提现记录</view>
+		</view>
+		<template v-else-if="!loading">
 			<view class="sidebar-margin card-template mt-[20rpx] !pt-[60rpx] !pb-[40rpx]">
 				<!-- <view class="flex flex-col justify-center items-center mb-[44rpx]" v-if="cashOutInfo.status == 4 && cashOutInfo.transfer_type == 'wechatpay'">
                   <image class="h-[70rpx] w-[70rpx] mb-[24rpx]" :src="img('static/resource/images/member/apply_withdrawal/transfer.png')" mode="widthFix" />
@@ -159,6 +165,7 @@
 	if (isWeixinBrowser()) wechat.init();
 	// #endif
 
+	const missingId = ref<boolean>(false);
 	const cashOutInfo = ref<any>({});
 	const current = ref(0);
 	const loading = ref<boolean>(true);
@@ -166,16 +173,14 @@
 	let timer : any = null
 	let openId = uni.getStorageSync('openid') || ''
 	onLoad((option : any) => {
-		let id = option.id || "";
-		if (id) {
+		let id = option?.id || option?.cash_out_id || "";
+		if (id && String(id) !== 'undefined' && String(id) !== 'null') {
+			missingId.value = false
 			getCashOutAccountListFn(id)
 		} else {
-			let parameter = {
-				url: '/app/pages/member/cash_out',
-				title: '提现详情不存在',
-				mode: 'reLaunch'
-			};
-			goback(parameter);
+			// 缺少 id：不发无效请求，直接展示友好空态
+			missingId.value = true
+			loading.value = false
 		}
 	})
 

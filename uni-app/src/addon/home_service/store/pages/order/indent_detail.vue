@@ -7,7 +7,7 @@
 			<view v-if="detail" class="bg-[#f7f7f7] min-h-screen overflow-hidden">
 
 				<view class="bg-[#fff] px-[30rpx] py-[30rpx] m-[24rpx] rounded-[20rpx]">
-					<block v-if="detail.status_info.status == 'signed'">
+					<block v-if="detail.status_info?.status == 'signed'">
 						<view class="text-[40rpx] font-bold text-center">
 							签约完成
 						</view>
@@ -15,7 +15,7 @@
 							您与客户确定并签约完成
 						</view>
 					</block>
-					<block v-if="detail.status_info.status == 'bidding'">
+					<block v-if="detail.status_info?.status == 'bidding'">
 						<view class="text-[40rpx] font-bold text-center mb-[25rpx]">
 							竞价中
 						</view>
@@ -32,7 +32,7 @@
 							</u-count-down>
 						</view>
 					</block>
-					<block v-if="detail.status_info.status == 'grabbing'">
+					<block v-if="detail.status_info?.status == 'grabbing'">
 						<view class="text-[40rpx] font-bold text-center mb-[25rpx]">
 							抢单中
 						</view>
@@ -50,7 +50,7 @@
 						</view>
 					</block>
 					
-					<block v-if="detail.status_info.status == 'cancel'">
+					<block v-if="detail.status_info?.status == 'cancel'">
 						<view class="text-[40rpx] font-bold text-center">
 							已取消
 						</view>
@@ -58,7 +58,7 @@
 							您与客户未确定，已取消
 						</view>
 					</block>
-					<block v-if="detail.status_info.status == 'close'">
+					<block v-if="detail.status_info?.status == 'close'">
 						<view class="text-[40rpx] font-bold text-center">
 							已关闭
 						</view>
@@ -81,7 +81,7 @@
 						</button>
 					</view>
 					<view class="w-[100%] h-[2rpx] bg-[#f8f8f8] mb-[24rpx]"></view>
-					<view class="flex items-center" v-if="detail.status_info.status == 'signed'">
+					<view class="flex items-center" v-if="detail.status_info?.status == 'signed'">
 						<view class="flex-1">
 							<view class="flex items-end">
 								<text class="text-[30rpx]">
@@ -89,12 +89,12 @@
 								</text>
 								<text class="text-[26rpx] text-[#999] ml-[15rpx]">
 									<text class="iconfont iconshijian text-[26rpx]"></text>
-									{{timeStampTurnTime(detail.intent.accept_time)}}
+									{{timeStampTurnTime(detail.intent?.accept_time)}}
 								</text>
 							</view>
 							<view class="flex items-end mt-[25rpx]">
 								<text class="text-[26rpx] text-[#999] leading-[1.3]">
-									{{detail.intent.remark || '暂无说明'}}
+									{{detail.intent?.remark || '暂无说明'}}
 								</text>
 							</view>
 						</view>
@@ -102,11 +102,11 @@
 							<view class="text-[var(--price-text-color)] text-[28rpx] font-bold flex items-center">
 								<text class="text-[28rpx] price-font !leading-[1]">￥</text>
 								<text
-									class="price-font text-[40rpx] leading-[1]">{{ detail.intent.transaction_price }}</text>
+									class="price-font text-[40rpx] leading-[1]">{{ detail.intent?.transaction_price }}</text>
 							</view>
 						</view>
 					</view>
-					<view class="flex items-center" v-if="detail.status_info.status == 'bidding'">
+					<view class="flex items-center" v-if="detail.status_info?.status == 'bidding'">
 						<view class="flex-1">
 							<view class="flex items-end">
 								<text class="text-[30rpx]">
@@ -114,7 +114,7 @@
 								</text>
 								<text class="text-[26rpx] text-[#999] ml-[15rpx]">
 									<text class="iconfont iconshijian text-[26rpx]"></text>
-									{{detail.intent.create_time}}
+									{{detail.intent?.create_time}}
 								</text>
 							</view>
 							<view class="flex items-end mt-[25rpx]">
@@ -134,7 +134,7 @@
 							</view>
 						</view>
 					</view>
-					<view class="flex items-center" v-if="detail.status_info.status == 'grabbing'">
+					<view class="flex items-center" v-if="detail.status_info?.status == 'grabbing'">
 						<view class="flex-1">
 							<view class="flex items-end">
 								<text class="text-[30rpx]">
@@ -142,7 +142,7 @@
 								</text>
 								<text class="text-[26rpx] text-[#999] ml-[15rpx]">
 									<text class="iconfont iconshijian text-[26rpx]"></text>
-									{{detail.intent.create_time}}
+									{{detail.intent?.create_time}}
 								</text>
 							</view>
 							<view class="flex items-end mt-[25rpx]">
@@ -152,14 +152,14 @@
 							</view>
 						</view>
 						<view class="ml-[30rpx]">
-							<view class="text-[var(--price-text-color)] text-[28rpx] font-bold flex items-center" v-if="Number(detail.intent.transaction_price) > 0">
+							<view class="text-[var(--price-text-color)] text-[28rpx] font-bold flex items-center" v-if="Number(detail.intent?.transaction_price) > 0">
 								<text class="text-[28rpx] price-font !leading-[1]">￥</text>
 								<text
-									class="price-font text-[40rpx] leading-[1]">{{detail.intent.transaction_price}}</text>
+									class="price-font text-[40rpx] leading-[1]">{{detail.intent?.transaction_price}}</text>
 							</view>
 						</view>
 					</view>
-					<view class="flex items-center" v-if="detail.status_info.status == 'cancel'">
+					<view class="flex items-center" v-if="detail.status_info?.status == 'cancel'">
 						<view class="flex-1">
 							<view class="flex items-end">
 								<text class="text-[30rpx]">
@@ -177,7 +177,7 @@
 							</view>
 						</view>
 					</view>
-					<view class="flex items-center" v-if="detail.status_info.status == 'close'">
+					<view class="flex items-center" v-if="detail.status_info?.status == 'close'">
 						<view class="flex-1">
 							<view class="flex items-end">
 								<text class="text-[30rpx]">
@@ -491,7 +491,7 @@
 			loading.value = false
 			getStatus()
 		}).catch((err) => {
-			console.error('获取订单详情失败:', err)
+			/* 订单详情获取失败：展示空态 */
 			loading.value = false
 			controlTimer(false)
 		})
@@ -687,7 +687,11 @@
 
 	// 页面加载时获取订单ID并加载详情
 	onLoad((option : any) => {
-		orderId = option.order_id || 0
+		orderId = option?.order_id || option?.id || 0
+		if (!orderId || orderId === 'undefined' || orderId === 'null') {
+			loading.value = false
+			return
+		}
 		getOrderDetailFu()
 	})
 	// onShow(()=>{
@@ -714,11 +718,21 @@
 	 */
 	function timeStrToTimestamp(timeStr, isSecond = false) {
 		// 生成 Date 对象（解析 "YYYY-MM-DD HH:mm:ss" 格式）
-		const targetDate = new Date(timeStr);
+		if (timeStr === undefined || timeStr === null || timeStr === '' || timeStr === 0) {
+			return null;
+		}
+		let normalized: any = timeStr;
+		if (typeof normalized === 'string') {
+			normalized = normalized.trim();
+			if (!normalized) return null;
+			if (/^\d{4}-\d{2}-\d{2}[ T]/.test(normalized)) normalized = normalized.replace(/-/g, '/');
+		} else if (typeof normalized === 'number' && normalized < 1e12) {
+			normalized = normalized * 1000;
+		}
+		const targetDate = new Date(normalized);
 
 		// 校验日期是否有效（避免 Invalid Date 情况）
 		if (isNaN(targetDate.getTime())) {
-			console.error("时间格式错误，请使用 'YYYY-MM-DD HH:mm:ss' 格式");
 			return null;
 		}
 
@@ -737,7 +751,7 @@
 		const nowTimestamp = new Date().getTime();
 
 		// 校验时间戳是否有效
-		if (targetTimestamp === null) return "时间解析失败";
+		if (targetTimestamp === null) return "";
 
 		// 2. 计算时间差（毫秒）
 		const timeDiff = nowTimestamp - targetTimestamp;

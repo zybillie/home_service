@@ -47,7 +47,7 @@
 			</view>
 		</view>
 		<view class="bg-[#fff] mx-[30rpx] rounded-[25rpx]">
-			<view class="bg-[var(--store-bg-one)] flex justify-around py-[40rpx] rounded-[30rpx]">
+			<view class="store-asset-card flex justify-around py-[40rpx] rounded-[30rpx]">
 				<view class="flex flex-col items-center justify-center">
 					<view class="text-[#fff] text-[26rpx]">
 						{{t('todayMoney')}}
@@ -478,4 +478,14 @@
 
 <style lang="scss">
 @import '@/addon/home_service/store/style/index.scss';
+</style>
+
+<style lang="scss">
+	/* 顶部资产卡：深蓝渐变底，保证白色余额与工作台数字清晰可读 */
+	.store-asset-card {
+		background: linear-gradient(135deg, #0B1F3A 0%, #14365F 55%, #1D4E89 100%);
+	}
+	.store-asset-card .text-\[\#fff\] {
+		color: #ffffff !important;
+	}
 </style>

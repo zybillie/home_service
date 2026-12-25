@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden" v-if="!loading">
+	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden" v-if="!loading && helpDetail">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
@@ -30,6 +30,9 @@
 			</view>
 		</view>
 	</view>
+	<view v-if="!loading && !helpDetail" class="min-h-screen flex flex-col items-center justify-center px-[40rpx] bg-[var(--page-bg-color)]">
+		<view class="text-[30rpx] text-[#333]">{{ emptyTip }}</view>
+	</view>
 	<loading-page :loading="loading"></loading-page>
 </template>
 
@@ -42,6 +45,7 @@
 	const topTabarObj = topTabar()
 	let topTabbarData = topTabarObj.setTopTabbarParam({ title: '帮助详情', topStatusBar: { textColor: '#333' } })
 	const helpDetail = ref<any>(null)
+	const emptyTip = ref<string>('帮助内容不存在或已下架')
 	const loading = ref<boolean>(false)
 
 	// onLoad接参方式 - 符合项目规范
@@ -53,11 +57,9 @@
 		if (helpId) {
 			fetchHelpDetail(parseInt(helpId))
 		} else {
-			// 处理没有ID的情况
-			uni.showToast({
-				title: t('missingId'),
-				icon: 'none'
-			})
+			// 缺少参数：不发无效请求，展示友好空态
+			emptyTip.value = '缺少帮助内容参数，请从帮助中心列表进入'
+			loading.value = false
 		}
 	})
 

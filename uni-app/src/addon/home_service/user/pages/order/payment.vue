@@ -128,6 +128,9 @@
 					</view>
 				</view>
 			</view>
+			<!-- 动态下单表单（商品 order_form_template） -->
+			<order-form v-if="orderFormTemplate && orderFormTemplate.fields && orderFormTemplate.fields.length" ref="orderFormRef"
+				:template="orderFormTemplate" v-model="orderFormData" @change="onOrderFormChange" />
 			<view class="bg-[#fff] px-3 mt-[-10rpx] pt-[10rpx] rounded-bl-22rpx rounded-br-22rpx"
 				v-if="!createData.card_data?.member_card_item_id">
 				<!-- 备注 -->
@@ -167,6 +170,13 @@
 						<text class="text-[28rpx] text-gray-subtitle" v-else>请选择优惠券</text>
 						<text
 							class="nc-iconfont nc-icon-youV6xx -mb-[2rpx] text-[26rpx] text-[var(--text-color-light9)] ml-[5rpx]"></text>
+					</view>
+				</view>
+				<view class="flex  py-[10rpx] items-center" v-if="Number(orderData.form_extra_money || orderData.basic?.form_extra_money || 0) > 0">
+					<view class="text-[28rpx]">选项加价</view>
+					<view class="flex-1 w-0 text-right price-font">
+						<text class="text-[28rpx]">￥</text>
+						<text>{{ moneyFormat(orderData.form_extra_money || orderData.basic?.form_extra_money) }}</text>
 					</view>
 				</view>
 				<view class="flex  py-[10rpx] items-center" v-if="orderData.basic.fare_money" @click="redirect({ url: '/addon/home_service/user/pages/map/delivery_fee',param:{id:createData.technician_id,lat:orderData.delivery?.take_address?.lat,lng:orderData.delivery?.take_address?.lng,city_id:orderData.delivery?.take_address?.city_id} })">
@@ -219,6 +229,66 @@
 	import { img, redirect, urlDeconstruction, moneyFormat, mobileHide, isWeixinBrowser } from '@/utils/common'
 	import { getTechnicianGoods } from '@/addon/home_service/user/api/technician'
 	import { orderCalculate, orderCreate } from '@/addon/home_service/user/api/order'
+	import { getGoodsDetail } from '@/addon/home_service/user/api/goods'
+	import orderForm from '@/addon/home_service/user/components/order-form/order-form.vue'
+
+	// 动态下单表单
+	const orderFormTemplate = ref<any>(null)
+	const orderFormData = ref<Record<string, any>>({})
+	const orderFormRef = ref<any>(null)
+	let orderFormTimer: any = null
+	let orderFormLoadedFor = ''
+	const loadOrderFormTemplate = (goods_id: any) => {
+		if (!goods_id || orderFormLoadedFor === String(goods_id)) return
+		orderFormLoadedFor = String(goods_id)
+		getGoodsDetail({ goods_id }).then((res: any) => {
+			const d: any = res?.data || {}
+			const tpl = d.order_form_template || d.goods?.order_form_template || null
+			orderFormTemplate.value = tpl && Array.isArray(tpl.fields) && tpl.fields.length ? tpl : null
+			// 模板加载完成后带默认值重算一次，保证金额与表单默认选项一致
+			if (orderFormTemplate.value) setTimeout(() => calculate(), 50)
+		}).catch(() => { orderFormTemplate.value = null })
+	}
+	const onOrderFormChange = (e: any) => {
+		if (orderFormTimer) clearTimeout(orderFormTimer)
+		orderFormTimer = setTimeout(() => calculate(), e?.immediate ? 150 : 500)
+	}
+	const appendOrderFormData = (data: any, forCalculate = false) => {
+		if (orderFormTemplate.value && orderFormRef.value) {
+			data.order_form_data = forCalculate && orderFormRef.value.getCalculateData ? orderFormRef.value.getCalculateData() : orderFormRef.value.getSubmitData()
+		} else if (orderFormTemplate.value) {
+			data.order_form_data = orderFormData.value || {}
+		}
+		return data
+	}
+	// 与动态表单组件一致的默认值（组件尚未渲染时用于首次算价）
+	const buildDefaultFormData = (tpl: any) => {
+		const out: Record<string, any> = {}
+		const fields: any[] = tpl && Array.isArray(tpl.fields) ? tpl.fields : []
+		fields.forEach((f: any) => {
+			if (!f || !f.key) return
+			const opts = Array.isArray(f.options) ? f.options : []
+			if (f.type === 'checkbox') out[f.key] = (f.required && opts.length) ? [opts[0].value] : []
+			else if (f.type === 'image') out[f.key] = f.required ? ['pending'] : []
+			else if (f.type === 'stepper') out[f.key] = (f.min !== null && f.min !== undefined) ? Number(f.min) : 0
+			else if ((f.type === 'radio' || f.type === 'select') && f.required && opts.length) out[f.key] = opts[0].value
+			else if ((f.type === 'text' || f.type === 'textarea') && f.required) out[f.key] = '待填写'
+			else out[f.key] = ''
+		})
+		return out
+	}
+	const ensureOrderFormTemplate = async () => {
+		const gid = goodsId.value
+		if (!gid || orderFormLoadedFor === String(gid)) return
+		orderFormLoadedFor = String(gid)
+		try {
+			const res: any = await getGoodsDetail({ goods_id: gid })
+			const d: any = res?.data || {}
+			const tpl = d.order_form_template || d.goods?.order_form_template || null
+			orderFormTemplate.value = tpl && Array.isArray(tpl.fields) && tpl.fields.length ? tpl : null
+			if (orderFormTemplate.value) orderFormData.value = buildDefaultFormData(orderFormTemplate.value)
+		} catch (e) { orderFormTemplate.value = null }
+	}
 	import { getReserveConfig } from '@/addon/home_service/user/api/goods'
 	import { t } from '@/locale'
 	import useMemberStore from '@/stores/member'
@@ -299,7 +369,7 @@ if (option.technician_id) {
 	}
 }
 getReserveConfigFn()
-	calculate()
+	ensureOrderFormTemplate().then(() => calculate())
 
 })
 	/**
@@ -384,6 +454,8 @@ const technicianVerify = () => {
 	const calculate = () => {
 		let data = cloneDeep(createData.value)
 		data.sku = JSON.stringify(data.sku)
+		if (orderFormTemplate.value && !orderFormRef.value) data.order_form_data = orderFormData.value || {}
+		else appendOrderFormData(data, true)
 		orderCalculate(data).then((res) => {
 			orderData.value = res.data
 			createData.value.order_key = res.data.order_key
@@ -407,8 +479,16 @@ const technicianVerify = () => {
 	 */
 	const create = () => {
 	if (!createVerify()|| !technicianVerify()  || !timeVerify()  ||  createLoading.value) return
+		if (orderFormTemplate.value && orderFormRef.value) {
+			const formErr = orderFormRef.value.validate()
+			if (formErr) {
+				uni.showToast({ title: formErr, icon: 'none' })
+				return
+			}
+		}
 	createLoading.value = true
 		let data = cloneDeep(createData.value)
+		appendOrderFormData(data)
 		orderCreate(data).then(({ data }) => {
 			orderId = data.order_id
 			if (!createData.value.card_data?.member_card_item_id) {

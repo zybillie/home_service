@@ -106,6 +106,7 @@
 							</view>
 						</view>
 					</view>
+					<order-form-tags :item="item" />
 					<view class="flex mt-[20rpx] w-[100%] box-border">
 						<view
 							class="flex flex-col items-center justify-between bg-[#F6F6F6] px-[10rpx] py-[30rpx] rounded-[50rpx]">
@@ -289,6 +290,7 @@
 	import notTechnician from '@/addon/home_service/technician/components/not-technician/not-technician.vue'
 	import { useTechnicianGate } from '@/addon/home_service/technician/hooks/useTechnicianGate'
 	import { useFixedHeaderOffset } from '@/addon/home_service/technician/hooks/useFixedHeaderOffset'
+	import orderFormTags from '@/addon/home_service/components/order-form-tags/order-form-tags.vue'
 
 	// 1. 小程序菜单按钮（胶囊）信息：用于计算适配距离
 	const menuButtonInfo = ref({});

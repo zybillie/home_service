@@ -50,7 +50,7 @@
 								{{detail?.reserve_service_time}}
 							</view>
 						</view>
-						<text class="text-[28rpx] font-bold">{{detail?.order_status_info.name}}</text>
+						<text class="text-[28rpx] font-bold">{{detail?.order_status_info?.name}}</text>
 					</view>
 					<view
 						v-if="(detail?.timeout_count || detail?.about_to_timeout_count) && orderStatusList[orderStatusIndex].key == 'wait_service'"
@@ -395,7 +395,7 @@
             loading.value = false
             getStatus()
         }).catch((err) => {
-            console.error('获取订单详情失败:', err)
+            /* 订单详情获取失败：展示空态 */
             loading.value = false
             controlTimer(false)
         })
@@ -607,7 +607,11 @@
 	// 页面加载时获取订单ID并加载详情
 	const orderKey = ref('')
 	onLoad((option : any) => {
-		orderId = option.order_id || 0
+		orderId = option?.order_id || option?.id || 0
+		if (!orderId || orderId === 'undefined' || orderId === 'null') {
+			loading.value = false
+			return
+		}
 		orderKey.value = option.key
 		getOrderDetailFu()
 	})

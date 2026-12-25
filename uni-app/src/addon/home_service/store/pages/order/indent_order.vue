@@ -146,7 +146,7 @@
 						特殊要求
 					</view>
 					<view  class="flex flex-wrap" >
-						<view class="flex flex-wrap" v-if="detail.special_require " v-for="(item,index) in detail.special_require.split(',')">
+						<view class="flex flex-wrap" v-if="detail.special_require " v-for="(item,index) in String(detail.special_require || '').split(',')">
 							<view class="boder-style text-[var(--technician-bg-one)] bg-[#EEF2FD] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
 								{{item}}
 							</view>
@@ -180,7 +180,7 @@
 			</view>
 
 			<!-- 提交按钮 -->
-			<view class="w-full footer  bg-[#fff]">
+			<view class="w-full footer  bg-[#fff]" v-if="detail">
 				<view
 					class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] z-index-999 fixed bottom-0 left-0 right-0 box-border">
 					<button hover-class="none" v-if="detail.type == 'bid'"
@@ -226,7 +226,7 @@
 	};
 	const submitOrder = (detail : any) => {
 	// 判断是抢单还是报价
-	const isQuote = detail.type === 'bid'
+	const isQuote = detail?.type === 'bid'
 
 	// 如果是报价，需要验证报价金额
 	if (isQuote) {
@@ -681,7 +681,11 @@ const btnDisabled = ref(false)
 	const isEdit = ref(false)
 	// 页面加载时获取订单ID并加载详情
 	onLoad((option : any) => {
-		orderId = option.order_id || 0
+		orderId = option?.order_id || option?.id || 0
+		if (!orderId || orderId === 'undefined' || orderId === 'null') {
+			loading.value = false
+			return
+		}
 		isEdit.value = option.is_edit ? true : false
 		getOrderDetailFu()
 	})

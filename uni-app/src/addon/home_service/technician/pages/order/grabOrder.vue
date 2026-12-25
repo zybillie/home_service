@@ -142,6 +142,8 @@
 							<view class=" price-font"><text
 									class="!text-[24rpx]">￥</text>{{ detail?.item?.[0]?.item_money || detail?.pay_money || '0.00' }}</view>
 						</view>
+						<!-- 动态表单：用户填写的服务需求与选项加价 -->
+						<order-form-snapshot :detail="detail" class="!mx-0 !mt-0 mb-[24rpx] !p-[24rpx] bg-[#FAFAFA]" />
 						<view class="bg-[#F6F6F6] p-[30rpx] text-[24rpx] text-[#999999] my-[24rpx] rounded-[10rpx]">
 							{{ t('remarkPrefix') }}{{detail.member_message || '暂无信息'}}
 						</view>
@@ -249,6 +251,7 @@
 	import orderPopup from '@/addon/home_service/technician/components/orderPopup/orderPopup.vue';
 	import { popupState, closePopup, confirmPopup } from '@/addon/home_service/technician/pages/order/js/popupStatus'
 	import { topTabar } from '@/utils/topTabbar';
+	import orderFormSnapshot from '@/addon/home_service/components/order-form-snapshot/order-form-snapshot.vue'
     import useSystemStore from "@/stores/system";
     import envConfig from '@/utils/config'
 

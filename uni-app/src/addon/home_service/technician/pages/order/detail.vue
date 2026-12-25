@@ -165,6 +165,8 @@
 							<view class="price-font"><text
 									class="!text-[24rpx]">￥</text>{{ detail?.item[0].item_money }}</view>
 						</view>
+						<!-- 动态表单：用户填写的服务需求与选项加价 -->
+						<order-form-snapshot :detail="detail" class="!mx-0 !mt-0 mb-[24rpx] !p-[24rpx] bg-[#FAFAFA]" />
 						<view class="bg-[#F6F6F6] p-[30rpx] text-[24rpx] my-[24rpx] rounded-[10rpx]">
 							{{ t('remarkPrefix') }}{{detail.member_message ||'暂无备注'}}
 						</view>
@@ -317,6 +319,7 @@
 	const topTabarObj = topTabar()
 	let topTabbarData = topTabarObj.setTopTabbarParam({ title: '订单详情', topStatusBar: { textColor: '#333' } })
 	import { popupState, closePopup, confirmPopup } from '@/addon/home_service/technician/pages/order/js/popupStatus'
+	import orderFormSnapshot from '@/addon/home_service/components/order-form-snapshot/order-form-snapshot.vue'
 	const showImage = ref(false)
 	const showCheckImage = ref(false)
 	// 处理订单按钮点击

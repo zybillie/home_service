@@ -118,6 +118,7 @@
 							发布时间：{{item.create_time}}
 						</view>
 					</view>
+					<order-form-tags :item="item" />
 					<view class="flex mt-[20rpx]">
 						<view class="flex flex-col items-center bg-[#F6F6F6] px-[5rpx] py-[30rpx] rounded-[50rpx]">
 							<view class="text-[24rpx]">
@@ -272,6 +273,7 @@
 	import notTechnician from '@/addon/home_service/technician/components/not-technician/not-technician.vue'
 	import { useTechnicianGate } from '@/addon/home_service/technician/hooks/useTechnicianGate'
 	import { useFixedHeaderOffset } from '@/addon/home_service/technician/hooks/useFixedHeaderOffset'
+	import orderFormTags from '@/addon/home_service/components/order-form-tags/order-form-tags.vue'
 	const systemStore = useSystemStore()
 	const { techGate, checkTechnician } = useTechnicianGate()
 	// 控制弹窗显示/隐藏

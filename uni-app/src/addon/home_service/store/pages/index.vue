@@ -6,12 +6,12 @@
 		<!-- #endif -->
 		<view class="bg-[#111] px-[20rpx]  items-center fixed w-full z-index-106 box-border">
 			<!-- 新任务标题 -->
-			<view class="flex justify-between" v-if="orderStatusList.length">
-				<view class="w-[450rpx]">
+			<view class="flex justify-between store-top-tabs" v-if="orderStatusList.length">
+				<view class="store-top-tabs__scroll">
 					<u-tabs :list="orderStatusList" @change="changeOrderStatus" :current="orderCurrentIndex" keyName="label" :lineWidth="30" :inactiveStyle="{color:'#efefef'}"
 						:activeStyle="{color:'#fff',fontWeight:'bold'}"></u-tabs>
 				</view>
-				<view class="flex items-center">
+				<view class="flex items-center store-top-tabs__actions">
 					<!-- 筛选按钮 -->
 					<view class="flex items-center mr-[20rpx]" @click="open()">
 						<image :src="img('/addon/home_service/store/shaixuan.png')" class="block w-[34rpx] h-[34rpx]"
@@ -569,4 +569,53 @@ const getOrderStatusFn = (data:any, serviceActiveIndexParam?: number) =>{
 
 <style lang="scss">
 @import '@/addon/home_service/store/style/index.scss';
+</style>
+
+<style lang="scss">
+	/* 390px 视口下左侧 4 个 Tab 可横向滚动，右侧「筛选 | 刷新」固定不被遮挡 */
+	.store-top-tabs {
+		align-items: center;
+	}
+	.store-top-tabs__scroll {
+		flex: 1 1 0;
+		min-width: 0;
+		width: 0;
+		white-space: nowrap;
+		margin-right: 20rpx;
+		overflow-x: auto;
+		overflow-y: hidden;
+		position: relative;
+		-webkit-overflow-scrolling: touch;
+		clip-path: inset(0);
+		contain: paint;
+	}
+	.store-top-tabs__scroll::-webkit-scrollbar {
+		display: none;
+	}
+	.store-top-tabs__scroll .u-tabs,
+	.store-top-tabs__scroll .u-tabs__wrapper,
+	.store-top-tabs__scroll .u-tabs__wrapper__scroll-view-wrapper,
+	.store-top-tabs__scroll .u-tabs__wrapper__scroll-view {
+		width: max-content;
+		min-width: 100%;
+	}
+	.store-top-tabs__scroll .u-tabs__wrapper__nav {
+		flex-wrap: nowrap;
+	}
+	/* u-tabs 内部自带滚动容器会向外绘制，这里直接压缩 Tab 间距，保证 390px 下 4 个 Tab 完整显示在左侧区域内 */
+	.store-top-tabs__scroll .u-tabs__wrapper__nav__item {
+		padding: 0 6rpx !important;
+	}
+	.store-top-tabs__scroll .u-tabs__wrapper__nav__item__text {
+		font-size: 26rpx !important;
+		white-space: nowrap;
+	}
+	.store-top-tabs__actions {
+		flex-shrink: 0;
+		white-space: nowrap;
+		position: relative;
+		z-index: 2;
+		background: #111;
+		padding-left: 8rpx;
+	}
 </style>

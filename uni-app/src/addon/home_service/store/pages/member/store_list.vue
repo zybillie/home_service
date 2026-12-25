@@ -58,7 +58,7 @@
 								<text>{{ store.business_hours || t('businessHoursPlaceholder') }}</text>
 							</view>
 							<view class="flex items-center text-gray-500 text-sm">
-								<text>{{ store.distance || '?' }}m</text>
+								<text>{{ formatStoreDistance(store.distance) }}</text>
 							</view>
 						</view>
 					</view>
@@ -261,6 +261,17 @@
 				uni.showToast({ title: t('storeSwitchFailed'), icon: 'none' })
 			})
 		}
+	}
+
+	// 距离展示：无距离 / null / undefined / NaN / '?' 等无效值统一显示 --，绝不渲染 "?m"
+	const formatStoreDistance = (distance : any) => {
+		if (distance === null || distance === undefined) return '--'
+		const raw = String(distance).trim()
+		if (!raw || raw === '?' || raw === 'null' || raw === 'undefined' || raw === 'NaN') return '--'
+		const num = Number(raw.replace(/[^0-9.\-]/g, ''))
+		if (!isFinite(num) || num < 0) return '--'
+		if (/km$/i.test(raw)) return raw
+		return raw.replace(/m$/i, '') + 'm'
 	}
 </script>
 

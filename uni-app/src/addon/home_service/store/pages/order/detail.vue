@@ -62,7 +62,7 @@
 							{{maskPhone(detail.technician?.mobile)}}
 						</view>
 					</view>
-					<view @click="callPhone(detail?.technician?.mobile)" v-if="detail.order_status_info.status != 'finish'">
+					<view @click="callPhone(detail?.technician?.mobile)" v-if="detail.order_status_info?.status != 'finish'">
 						<image :src="img('/addon/home_service/technician/call-phone.png')" class="w-[25rpx]"
 							mode="widthFix"></image>
 					</view>
@@ -108,7 +108,7 @@
 								{{detail?.reserve_service_time}}
 							</view>
 						</view>
-						<text class="text-[26rpx] font-bold">{{detail?.order_status_info.name}}</text>
+						<text class="text-[26rpx] font-bold">{{detail?.order_status_info?.name}}</text>
 					</view>
 					<view
 						v-if="(detail?.timeout_count || detail?.about_to_timeout_count) && orderStatusList[orderStatusIndex].key == 'wait_service'"
@@ -266,7 +266,7 @@
 
 				<view v-if="detail.order_status_info?.action && detail.order_status_info?.action?.length"
 					class="flex z-2 justify-end items-center bg-[#fff] fixed left-0 right-0 bottom-0 min-h-[100rpx] px-1 flex-wrap pb-ios py-[15rpx]">
-					<button v-for="(btnItem,btnIndex) in detail.order_status_info.action" :key="btnIndex"
+					<button v-for="(btnItem,btnIndex) in detail.order_status_info?.action" :key="btnIndex"
 						@click.stop="handleOrderAction(detail, btnItem.key)"
 						:style="{
 						color: btnItem.key === 'action_save_check' ? 'white' : (btnItem.key === 'action_dispatch' ? '#fff' : '#111'),
@@ -476,7 +476,7 @@
 			loading.value = false
 			getStatus()
 		}).catch((err) => {
-			console.error('获取订单详情失败:', err)
+			/* 订单详情获取失败：展示空态 */
 			loading.value = false
 			controlTimer(false)
 		})
@@ -673,7 +673,11 @@ const deleteFn = (data : any) => {
 
 	// 页面加载时获取订单ID并加载详情
 	onLoad((option : any) => {
-		orderId = option.order_id || 0
+		orderId = option?.order_id || option?.id || 0
+		if (!orderId || orderId === 'undefined' || orderId === 'null') {
+			loading.value = false
+			return
+		}
 		getOrderDetailFu()
 	})
 	// onShow(()=>{

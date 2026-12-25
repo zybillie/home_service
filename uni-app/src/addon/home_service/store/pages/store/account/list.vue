@@ -5,7 +5,7 @@
 		<!-- #endif -->
 		<!-- 账户余额卡片 -->
 		<view
-			class="balance-card bg-[var(--store-bg-one)] mx-[24rpx] mt-[20rpx] rounded-lg p-[36rpx] text-white justify-between items-end flex ">
+			class="balance-card store-asset-card mx-[24rpx] mt-[20rpx] rounded-lg p-[36rpx] text-white justify-between items-end flex ">
 			<view>
 				<view class="text-[28rpx] opacity-90 mb-[20rpx]">{{ t('accountBalance') }}</view>
 				<view class="flex items-baseline">
@@ -14,7 +14,7 @@
 					<text class="text-[32rpx] ml-[10rpx]">{{ t('yuan') }}</text>
 				</view>
 			</view>
-			<view class="bg-[#fff] text-[var(--store-bg-one)] rounded-lg px-[30rpx]  text-[24rpx] leading-[1.8]" @click="handleCashOut">
+			<view class="bg-[#fff] store-asset-card__btn rounded-lg px-[30rpx]  text-[24rpx] leading-[1.8]" @click="handleCashOut">
 				{{ t('withdraw') }}
 			</view>
 		</view>
@@ -305,5 +305,16 @@
 
 	.bill-list-wrapper {
 		overflow: hidden;
+	}
+</style>
+
+<style lang="scss">
+	/* 账户余额卡：深蓝渐变底，白色余额清晰可读 */
+	.store-asset-card {
+		background: linear-gradient(135deg, #0B1F3A 0%, #14365F 55%, #1D4E89 100%);
+		color: #ffffff;
+	}
+	.store-asset-card__btn {
+		color: #14365F;
 	}
 </style>

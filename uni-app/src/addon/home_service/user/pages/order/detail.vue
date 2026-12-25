@@ -259,6 +259,8 @@
 						</view>
 					</view> -->
 				</view>
+				<!-- 动态表单：服务需求快照与选项加价 -->
+				<order-form-snapshot :detail="detail" />
 				<view class="mt-[30rpx]" v-if="detail.add_item_list && detail.add_item_list?.length">
 					<view class="bg-[#fff] mx-[30rpx] p-[30rpx] mt-[30rpx] rounded-lg">
 						<view class="flex justify-between">
@@ -626,6 +628,7 @@
 		}
 	};
 	import useConfigStore from '@/stores/config'
+	import orderFormSnapshot from '@/addon/home_service/components/order-form-snapshot/order-form-snapshot.vue'
 	const list = ref([])
 	// let orderId = 0
 	const detail = ref<AnyObject | null>({

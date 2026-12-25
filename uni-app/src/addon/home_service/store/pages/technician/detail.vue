@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[var(--page-bg-color)]  overflow-hidden position-size" v-if="!loading"
+	<view class="bg-[var(--page-bg-color)]  overflow-hidden position-size" v-if="!loading && !missingId && technician && technician.technician_id"
 		:style="{backgroundImage:'url(' + img('addon/home_service/store/technician/detail-bg.png') + ')'}">
 		<view :style="themeColor()">
 			<!-- #ifdef MP-WEIXIN || APP-PLUS -->
@@ -44,7 +44,7 @@
 							<text v-for="(skill, idx) in technician?.category_name"
 								class="text-[24rpx] bg-[#ffffff] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx]"
 								v-show="idx < 2">{{ skill.category_name }}</text>
-							<text v-if="technician.category_name.length >= 3 && !showMoreTag"
+							<text v-if="(technician.category_name || []).length >= 3 && !showMoreTag"
 								@click="showMoreTag = true"
 								class="text-[24rpx] bg-[#ffffff] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx] pb-[10rpx] rounded-[6rpx] mr-[15rpx]">...</text>
 							<text v-for="(skill, idx) in technician.category_name"
@@ -172,6 +172,9 @@
 			</view>
 		</view>
 	</view>
+	<view v-if="!loading && (missingId || !technician || !technician.technician_id)" class="min-h-screen flex flex-col items-center justify-center px-[40rpx]">
+		<view class="text-[30rpx] text-[#333]">{{ missingId ? '缺少师傅参数，请从师傅列表进入' : '师傅信息不存在或已下架' }}</view>
+	</view>
 	<loading-page :loading="loading"></loading-page>
 </template>
 
@@ -202,8 +205,15 @@
 			loading.value = false
 		})
 	}
+	const missingId = ref<boolean>(false)
 	onLoad((data) => {
-		technician_id.value = data.technician_id || ''
+		technician_id.value = data?.technician_id || data?.id || ''
+		if (!technician_id.value || technician_id.value === 'undefined' || technician_id.value === 'null') {
+			// 无有效 id：拦截不发无效请求，展示友好空态
+			missingId.value = true
+			loading.value = false
+			return
+		}
 		getTechnicianDetailFn()
 	})
 	const showMoreTag = ref(false)

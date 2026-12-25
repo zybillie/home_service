@@ -315,6 +315,7 @@
 
 	// 加载状态
 	const loading = ref(false)
+	const missingId = ref(false)
 
 	// 时间相关变量（组件级作用域，确保计时连续）
 	const elapsedMs = ref<number>(0) // 已过毫秒数
@@ -416,8 +417,7 @@
             passedTime.value = calcPassedTime(targetTime);
             loading.value = false
             getStatus()
-        }).catch((err) => {
-            console.error('获取订单详情失败:', err)
+        }).catch(() => {
             loading.value = false
             controlTimer(false)
         })
@@ -629,7 +629,12 @@
 
 	// 页面加载时获取订单ID并加载详情
 	onLoad((option : any) => {
-		orderId = option.order_id || 0
+		orderId = option?.order_id || option?.id || 0
+		if (!orderId || orderId === 'undefined' || orderId === 'null') {
+			missingId.value = true
+			loading.value = false
+			return
+		}
 		getOrderDetailFu()
 	})
 	// onShow(()=>{
@@ -656,11 +661,23 @@
 	 */
 	function timeStrToTimestamp(timeStr, isSecond = false) {
 	  // 生成 Date 对象（解析 "YYYY-MM-DD HH:mm:ss" 格式）
-	  const targetDate = new Date(timeStr);
+	  // 缺参/空时间：静默返回 null，不输出 console.error
+	  if (timeStr === undefined || timeStr === null || timeStr === '' || timeStr === 0) {
+	    return null;
+	  }
+	  let normalized: any = timeStr;
+	  if (typeof normalized === 'string') {
+	    normalized = normalized.trim();
+	    if (!normalized) return null;
+	    // iOS/Safari 不识别 "YYYY-MM-DD HH:mm:ss"，统一替换为 "/"
+	    if (/^\d{4}-\d{2}-\d{2}[ T]/.test(normalized)) normalized = normalized.replace(/-/g, '/');
+	  } else if (typeof normalized === 'number' && normalized < 1e12) {
+	    normalized = normalized * 1000;
+	  }
+	  const targetDate = new Date(normalized);
 
 	  // 校验日期是否有效（避免 Invalid Date 情况）
 	  if (isNaN(targetDate.getTime())) {
-	    console.error("时间格式错误，请使用 'YYYY-MM-DD HH:mm:ss' 格式");
 	    return null;
 	  }
 
@@ -679,7 +696,7 @@
 	  const nowTimestamp = new Date().getTime();
 
 	  // 校验时间戳是否有效
-	  if (targetTimestamp === null) return "时间解析失败";
+	  if (targetTimestamp === null) return "";
 
 	  // 2. 计算时间差（毫秒）
 	  const timeDiff = nowTimestamp - targetTimestamp;

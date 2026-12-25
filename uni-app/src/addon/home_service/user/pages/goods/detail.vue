@@ -501,7 +501,7 @@
 								08
 							</view>
 							<view class="text-[26rpx]">
-								附加费用
+								{{ finalStepLabel }}
 							</view>
 						</view>
 					</view>
@@ -526,6 +526,41 @@
 						<view class="flex-1">
 							<view class="text-[26rpx] text-[#333] font-500">{{ st.title }}</view>
 							<view class="text-[24rpx] text-[#888] leading-[36rpx] mt-[4rpx]">{{ st.desc }}</view>
+						</view>
+					</view>
+				</view>
+				<!-- 附加费用 / 增项说明（接口 additional_manage_list，为空不显示） -->
+				<view v-if="additionalManageList.length" class="my-[24rpx] py-[30rpx] px-[25rpx] bg-[#fff] rounded-lg">
+					<view class="text-[30rpx] text-[#111] pb-[25rpx] border-bottom-style mb-[10rpx] flex items-center justify-between">
+						<text>附加费用 / 增项说明</text>
+						<text class="text-[22rpx] text-[#999] font-normal">以师傅现场确认并经您同意为准</text>
+					</view>
+					<view v-for="(ad, ai) in additionalManageList" :key="ai" class="flex items-center justify-between py-[18rpx]"
+						:class="{ 'border-bottom-style': ai < additionalManageList.length - 1 }">
+						<view class="flex items-center flex-1 min-w-0">
+							<image v-if="ad.img" :src="img(ad.img)" class="w-[64rpx] h-[64rpx] rounded-[10rpx] mr-[18rpx] flex-shrink-0" mode="aspectFill" />
+							<view class="text-[26rpx] text-[#333] truncate">{{ ad.name || ad.title }}</view>
+						</view>
+						<view class="text-[26rpx] text-[var(--price-text-color)] font-500 ml-[20rpx] flex-shrink-0">
+							<text v-if="ad.price !== undefined && ad.price !== null && ad.price !== ''">￥{{ ad.price }}</text>
+							<text v-else class="text-[#999]">面议</text>
+						</view>
+					</view>
+				</view>
+				<!-- 常见问题（接口 faq，手风琴折叠，为空不显示） -->
+				<view v-if="faqList.length" class="my-[24rpx] py-[30rpx] px-[25rpx] bg-[#fff] rounded-lg">
+					<view class="text-[30rpx] text-[#111] pb-[25rpx] border-bottom-style mb-[6rpx]">常见问题</view>
+					<view v-for="(fq, fi) in faqList" :key="fi" class="hs-faq-item" @click="toggleFaq(fi)">
+						<view class="flex items-start justify-between py-[22rpx]">
+							<view class="flex items-start flex-1 min-w-0">
+								<view class="hs-faq-q mr-[14rpx]">Q</view>
+								<view class="text-[27rpx] text-[#222] font-500 leading-[40rpx] flex-1">{{ fq.question }}</view>
+							</view>
+							<text class="nc-iconfont nc-icon-xiaV6xx text-[24rpx] text-[#999] ml-[16rpx] hs-faq-arrow" :class="{ 'hs-faq-arrow--open': faqOpenIndex === fi }"></text>
+						</view>
+						<view v-if="faqOpenIndex === fi" class="flex items-start pb-[22rpx]">
+							<view class="hs-faq-a mr-[14rpx]">A</view>
+							<view class="text-[25rpx] text-[#666] leading-[40rpx] flex-1">{{ fq.answer }}</view>
 						</view>
 					</view>
 				</view>
@@ -1300,6 +1335,36 @@
 		specSelectFn(item.sku_id)
 	}
 
+	// 常见问题（接口顶层 faq：[{question, answer}]，商品自身优先、模板内容包兜底由后端处理）
+	const faqList = computed(() => {
+		const d : any = detail.value || {}
+		let arr : any = d.faq ?? d.goods?.faq ?? d.detail_json?.faq ?? d.goods?.detail_json?.faq
+		if (typeof arr === 'string') { try { arr = JSON.parse(arr) } catch (e) { arr = [] } }
+		if (!Array.isArray(arr)) return []
+		return arr.map((x : any) => typeof x === 'string' ? { question: x, answer: '' } : { question: x?.question ?? x?.q ?? x?.title ?? '', answer: x?.answer ?? x?.a ?? x?.content ?? '' })
+			.filter((x : any) => x.question || x.answer)
+	})
+	const faqOpenIndex = ref<number>(0)
+	const toggleFaq = (i : number) => { faqOpenIndex.value = faqOpenIndex.value === i ? -1 : i }
+
+	// 附加费用 / 增项说明（接口 additional_manage_list：[{name, price, img}]）
+	const additionalManageList = computed(() => {
+		const d : any = detail.value || {}
+		let arr : any = d.additional_manage_list ?? d.goods?.additional_manage_list ?? d.goods?.additional_manage
+		if (typeof arr === 'string') { try { arr = JSON.parse(arr) } catch (e) { arr = [] } }
+		if (!Array.isArray(arr)) return []
+		return arr.filter((x : any) => x && (x.name || x.title))
+	})
+
+	// 一口价保洁类（保洁/清洗/保姆/月嫂/做饭/收纳/除螨等）第 8 步不使用安装口径「附加费用」
+	const finalStepLabel = computed(() => {
+		const g : any = detail.value?.goods || {}
+		if (g.buy_type == 'reservation') return '附加费用'
+		const text = [g.category_name, g.goods_name, g.goods_subtitle, detail.value?.order_form_template?.industry_tag, g.order_form_template?.industry_tag].filter(Boolean).join(' ')
+		if (/安装|维修|拆装|搬运/.test(text) && !/保洁|清洗/.test(text)) return '附加费用'
+		return '服务完成'
+	})
+
 	// 服务流程说明（后端 service_process：[{step,title,desc}]）
 	const serviceProcess = computed(() => {
 		const d : any = detail.value || {}
@@ -1666,4 +1731,19 @@
 		padding: 10rpx 22rpx;
 	}
 	.hs-coupon-item__btn--done { background: #D8D8D8; color: #fff; }
+	.hs-faq-item + .hs-faq-item { border-top: 1rpx solid #F1F1F1; }
+	.hs-faq-q, .hs-faq-a {
+		width: 34rpx;
+		height: 34rpx;
+		border-radius: 8rpx;
+		font-size: 20rpx;
+		line-height: 34rpx;
+		text-align: center;
+		flex-shrink: 0;
+		margin-top: 3rpx;
+	}
+	.hs-faq-q { background: var(--primary-color); color: #fff; }
+	.hs-faq-a { background: var(--primary-color-light, #F2F3F5); color: var(--primary-color); }
+	.hs-faq-arrow { transition: transform .2s; line-height: 40rpx; }
+	.hs-faq-arrow--open { transform: rotate(180deg); }
 </style>
