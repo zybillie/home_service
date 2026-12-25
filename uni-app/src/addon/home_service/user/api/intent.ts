@@ -105,3 +105,10 @@ export function getTechnicianReservationTime(params: Record<string, any>) {
 export function getTechnicianReservationTimeNew(params: Record<string, any>) {
     return request.get(`home_service/intent/reservationTime`, params)
 }
+
+/**
+ * 意向单列表（静默：失败不弹提示，用于订单页入口角标）
+ */
+export function getIntentListSilent(params: Record<string, any>) {
+    return request.get(`home_service/intent`, params, { showErrorMessage: false })
+}

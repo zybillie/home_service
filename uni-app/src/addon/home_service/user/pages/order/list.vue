@@ -4,8 +4,14 @@
 		<view class="wsf-ord-top">
 			<view class="wsf-ord-nav">
 				<text class="wsf-ord-title">订单</text>
+				<view class="hs-intent-nav-right">
+				<view class="hs-intent-entry" @click="goIntentList">
+					<text class="hs-intent-entry__text">需求/竞价单</text>
+					<view v-if="intentBadgeCount > 0" class="hs-intent-entry__badge">{{ intentBadgeCount > 99 ? '99+' : intentBadgeCount }}</view>
+				</view>
 				<view class="wsf-ord-cart-btn" @click="redirect({ url: '/addon/home_service/user/pages/goods/category' })">
 					<text class="nc-iconfont nc-icon-gouwucheV6xx wsf-ord-cart-ico"></text>
+				</view>
 				</view>
 			</view>
 			<view class="wsf-ord-tabs">
@@ -92,8 +98,12 @@
 
 	<!-- 轻喜到家 1:1 服务日程页 -->
 	<view v-else-if="siteStyle === 'qingxi'" class="qx-cal-page" :style="themeColor()">
-		<view class="qx-cal-nav">
+		<view class="qx-cal-nav qx-cal-nav--with-entry">
 			<text class="qx-cal-nav__title">服务日程</text>
+			<view class="hs-intent-entry" @click="goIntentList">
+				<text class="hs-intent-entry__text">需求/竞价单</text>
+				<view v-if="intentBadgeCount > 0" class="hs-intent-entry__badge">{{ intentBadgeCount > 99 ? '99+' : intentBadgeCount }}</view>
+			</view>
 		</view>
 		<view class="qx-cal-addr-row" @click="redirect({ url: '/addon/home_service/user/pages/address/index' })">
 			<text class="nc-iconfont nc-icon-dingweiV6xx qx-cal-addr-pin"></text>
@@ -358,6 +368,7 @@
 <script setup lang="ts">
 	import { ref ,computed,getCurrentInstance  } from 'vue'
 	import { img, redirect, getToken, getSiteId } from '@/utils/common'
+	import { getIntentListSilent } from '@/addon/home_service/user/api/intent'
 	import { getOrderStatus, getOrderList, cancelOrder, deleteOrder,getRefundNo } from '@/addon/home_service/user/api/order'
 	import MescrollBody from '@/components/mescroll/mescroll-body/mescroll-body.vue'
 	import MescrollEmpty from '@/components/mescroll/mescroll-empty/mescroll-empty.vue'
@@ -550,6 +561,7 @@
 	});
 	onShow(() => {
 		onHomeServiceUserTabShow()
+		loadIntentBadge()
 		if (siteStyle.value === 'qingxi') loadQxOrders()
 		// switchTab 不能带 query：跳转前暂存的 order_status 在这里消费
 		const jump: any = uni.getStorageSync('home_service_order_tab_jump')
@@ -715,6 +727,21 @@
 			qxOrders.value = res?.data?.data || []
 		}).catch(() => {
 			qxOrders.value = []
+		})
+	}
+
+	// 需求/竞价单入口：统计「竞价中」或已有师傅报价的需求单数量（静默容错）
+	const intentBadgeCount = ref(0)
+	const goIntentList = () => {
+		redirect({ url: '/addon/home_service/user/pages/order/intent_order/list' })
+	}
+	const loadIntentBadge = () => {
+		if (!getToken()) { intentBadgeCount.value = 0; return }
+		getIntentListSilent({ page: 1, limit: 50, type: 'bid' }).then((res : any) => {
+			const rows : any[] = res?.data?.data || []
+			intentBadgeCount.value = rows.filter((o : any) => String(o?.status || '') === 'bidding' || Number(o?.bid_count) > 0 || (Array.isArray(o?.item) && o.item.length > 0)).length
+		}).catch(() => {
+			intentBadgeCount.value = 0
 		})
 	}
 
@@ -1261,5 +1288,56 @@
 	}
 	.u-border-top-f2 {
 		border-top: 1rpx solid #f2f2f2;
+	}
+</style>
+
+<style lang="scss">
+	.hs-intent-nav-right {
+		display: flex;
+		align-items: center;
+	}
+	.hs-intent-entry {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 56rpx;
+		padding: 0 24rpx;
+		margin-right: 16rpx;
+		border-radius: 28rpx;
+		background: var(--primary-color);
+		box-sizing: border-box;
+	}
+	.hs-intent-entry__text {
+		font-size: 24rpx;
+		font-weight: 600;
+		color: #ffffff;
+		white-space: nowrap;
+	}
+	.hs-intent-entry__badge {
+		position: absolute;
+		top: -12rpx;
+		right: -10rpx;
+		min-width: 30rpx;
+		height: 30rpx;
+		padding: 0 8rpx;
+		border-radius: 16rpx;
+		background: #FF3B30;
+		color: #ffffff;
+		font-size: 20rpx;
+		line-height: 30rpx;
+		text-align: center;
+		border: 2rpx solid #ffffff;
+		box-sizing: border-box;
+	}
+	.qx-cal-nav--with-entry {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 28rpx;
+		box-sizing: border-box;
+	}
+	.qx-cal-nav--with-entry .hs-intent-entry {
+		margin-right: 0;
 	}
 </style>

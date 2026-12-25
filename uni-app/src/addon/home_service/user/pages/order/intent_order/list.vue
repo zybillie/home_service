@@ -38,7 +38,7 @@
 								已关闭
 							</view>
 							<view
-								class="flex items-center mr-[15rpx] bg-[#00B815] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
+								class="flex items-center mr-[15rpx] bg-[var(--primary-color)] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
 								v-if="item.status == 'signed'">
 								已签约
 							</view>
@@ -48,7 +48,7 @@
 								已取消
 							</view>
 							<view
-								class="flex items-center mr-[15rpx] bg-[#3e9906] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
+								class="flex items-center mr-[15rpx] bg-[var(--primary-color)] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
 								v-if="item.status == 'wait_pay'">
 								待支付
 							</view>
@@ -59,7 +59,7 @@
 						</view>
 					</view>
 					<view class="text-[26rpx]" v-if="typeIndex == 0" :class="[{'text-[#FF0000]':item.status == 'bidding'},{'text-[#999]':item.status == 'close'},
-						{'text-[#00B815]':item.status == 'signed'},{'text-[#999999]':item.status == 'cancel'}]">
+						{'text-[var(--primary-color)]':item.status == 'signed'},{'text-[#999999]':item.status == 'cancel'}]">
 						{{item.status_name}}
 					</view>
 					<view class="text-[26rpx] flex items-center" v-else>
@@ -176,7 +176,7 @@
 					</view>
 				</view>
 				<view class="" v-for="(childItem,childINdex) in item.item" :key="index">
-					<view class="bg-[#EEFAEF] p-[20rpx] flex justify-between mt-[24rpx] rounded-lg items-center" v-if="(childItem.status == 'signed' && childItem.source == 'store') ||
+					<view class="bg-[var(--primary-color-light,#f6f6f6)] p-[20rpx] flex justify-between mt-[24rpx] rounded-lg items-center" v-if="(childItem.status == 'signed' && childItem.source == 'store') ||
 					(childItem.status == 'signed' && childItem.source == 'technician')">
 						<view class="flex" v-if="childItem.status == 'signed' && childItem.source == 'store'">
 							<view>
@@ -235,7 +235,7 @@
 						    : 'var(--primary-color)',
 						  border: btnItem.key == 'cancel_demand' 
 						    ? 'none' 
-						    : '1px solid var(--technician-bg-one)'
+						    : '1px solid var(--primary-color)'
 						}" class="text-[26rpx] h-[70rpx] leading-[70rpx] flex items-center justify-center rounded-[10rpx] flex-1" >
 						{{btnItem.name}}
 					</button>

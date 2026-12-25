@@ -80,7 +80,7 @@
 											{{detail.taker_full_address}}
 										</view>
 									</view>
-									<view class="flex flex-1 items-center justify-end text-[24rpx] text-[#004FFF]"
+									<view class="flex flex-1 items-center justify-end text-[24rpx] text-[var(--primary-color)]"
 										@click.stop="openMapNavigation(detail)">
 										导航<text class="iconfont iconarrow-right text-[22rpx]"></text>
 									</view>
@@ -171,16 +171,16 @@
 								<!-- <view class="flex flex-wrap" v-if="items.source == 'technician'">
 									<view class="relative z-10 flex flex-wrap">
 										<text v-for="(skill,idx) in items.technician?.category_name" :key="tagIndex"
-											class="text-[24rpx] bg-[#f8fff6] mt-[15rpx] leading-[1.4] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[15rpx]"
+											class="text-[24rpx] bg-[var(--primary-color-light,#f6f6f6)] mt-[15rpx] leading-[1.4] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[15rpx]"
 											v-show="idx < 2">{{ skill.category_name }}</text>
 										<text v-if="items.technician?.category_name.length >= 3 && !items.technician?.showMoreTag"
 											@click.stop="items.technician.showMoreTag = true"
-											class="text-[24rpx] leading-[1.4] bg-[#f8fff6] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[15rpx]">...</text>
+											class="text-[24rpx] leading-[1.4] bg-[var(--primary-color-light,#f6f6f6)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[15rpx]">...</text>
 										<text v-for="(skill, idx) in items.technician?.category_name"
-											class="text-[24rpx] leading-[1.4] bg-[#f8fff6] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[15rpx]"
+											class="text-[24rpx] leading-[1.4] bg-[var(--primary-color-light,#f6f6f6)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[15rpx]"
 											v-show="idx >= 2 && items.technician?.showMoreTag">{{ skill.category_name }}</text>
 										<text v-if="items.technician?.showMoreTag" @click.stop="items.technician.showMoreTag = false"
-											class="text-[24rpx] leading-[1.4] bg-[#f8fff6] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[15rpx] flex items-center leading-1"><text
+											class="text-[24rpx] leading-[1.4] bg-[var(--primary-color-light,#f6f6f6)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[15rpx] flex items-center leading-1"><text
 												class="iconfont iconshangV6xx-1"></text></text>
 									</view>
 								</view> -->
@@ -198,7 +198,7 @@
 					<view class="text-[#666] text-[26rpx] my-[25rpx]">
 						{{detail.item[0].remark || detail.item[0].remark || '暂无说明'}}
 					</view>
-					<button type="primary" @click="callPhone(detail.item[0].store?.mobile || detail.item[0].technician?.mobile)" class="text-[26rpx] h-[72rpx] leading-[72rpx] mt-[25rpx]"><text class="nc-iconfont nc-icon-dianhuaV6mm  text-[26rpx] mr-[5rpx]"></text>联系师傅</button>
+					<button @click="callPhone(detail.item[0].store?.mobile || detail.item[0].technician?.mobile)" class="text-[26rpx] h-[72rpx] leading-[72rpx] mt-[25rpx] hs-intent-call"><text class="nc-iconfont nc-icon-dianhuaV6mm  text-[26rpx] mr-[5rpx]"></text>联系师傅</button>
 				</view>
 				<view class="m-[25rpx] p-[25rpx] bg-[#fff] rounded-lg" v-if="childList.length && detail.status != 'signed'">
 					<view class="flex justify-between items-center ">
@@ -239,16 +239,16 @@
 									<!-- <view class="flex flex-wrap " v-if="item.source == 'technician'">
 										<view class="relative z-10 flex flex-wrap">
 											<text v-for="(skill,idx) in item.quote_user?.category_name" :key="tagIndex"
-												class="text-[24rpx] bg-[#f8fff6] mt-[15rpx] leading-[1.4] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[10rpx]"
+												class="text-[24rpx] bg-[var(--primary-color-light,#f6f6f6)] mt-[15rpx] leading-[1.4] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[10rpx]"
 												v-show="idx < 2">{{ skill.category_name }}</text>
 											<text v-if="item.quote_user?.category_name.length >= 3 && !item.quote_user?.showMoreTag"
 												@click.stop="item.quote_user.showMoreTag = true"
-												class="text-[24rpx] leading-[1.4] bg-[#f8fff6] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[10rpx]">...</text>
+												class="text-[24rpx] leading-[1.4] bg-[var(--primary-color-light,#f6f6f6)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[10rpx]">...</text>
 											<text v-for="(skill, idx) in item.quote_user?.category_name"
-												class="text-[24rpx] leading-[1.4] bg-[#f8fff6] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[10rpx]"
+												class="text-[24rpx] leading-[1.4] bg-[var(--primary-color-light,#f6f6f6)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[10rpx]"
 												v-show="idx >= 2 && item.quote_user?.showMoreTag">{{ skill.category_name }}</text>
 											<text v-if="item.quote_user?.showMoreTag" @click.stop="item.quote_user.showMoreTag = false"
-												class="text-[24rpx] leading-[1.4] bg-[#f8fff6] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[10rpx] flex items-center leading-1"><text
+												class="text-[24rpx] leading-[1.4] bg-[var(--primary-color-light,#f6f6f6)] mt-[15rpx] text-gray-600 px-[20rpx] py-[8rpx]  rounded-[6rpx] mr-[10rpx] flex items-center leading-1"><text
 													class="iconfont iconshangV6xx-1"></text></text>
 										</view>
 									</view> -->
@@ -297,7 +297,7 @@
 					:customStyle="{marginRight:'15rpx',marginLeft:'15rpx',width:'auto'}" size=""
 					@click="handleOrderAction(detail, btnItem.key)"
 					class="flex-1 text-[26rpx] justify-center border-1  border-solid border-[#999999] p-[30rpx] flex items-center leading-1 rounded-[5rpx] mb-[10rpx] !rounded-[10rpx] flex-1 px-[25rpx] !mx-[20rpx]"
-					:style="{borderColor:btnItem.color,color:btnItem.color}">
+					:class="btnItem.key == 'cancel_demand' ? 'hs-intent-act--plain' : 'hs-intent-act--primary'">
 						{{btnItem.name}}
 					</view>
 				</view>
@@ -526,5 +526,21 @@
 		border-left: 8rpx solid transparent;  /* 左边框宽度 */
 		border-right: 8rpx solid transparent; /* 右边框宽度 */
 		border-top: 10rpx solid #444444;      /* 顶部边框高度和颜色 */
+	}
+
+	.hs-intent-call {
+		background: var(--primary-color) !important;
+		color: #ffffff !important;
+		border: none;
+	}
+	.hs-intent-act--primary {
+		background: var(--primary-color) !important;
+		border-color: var(--primary-color) !important;
+		color: #ffffff !important;
+	}
+	.hs-intent-act--plain {
+		background: #ffffff !important;
+		border-color: #d0d0d0 !important;
+		color: #666666 !important;
 	}
 </style>
