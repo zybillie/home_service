@@ -302,7 +302,7 @@
 		// #ifdef H5
 		return 58; // H5：固定高度
 		// #endif
-	});
+	});
 
 
 	const clacOrderList = () => {

@@ -287,7 +287,7 @@
 		// #ifdef H5
 		return 50; // H5：固定高度（可根据设计调整）
 		// #endif
-	});
+	});
 	// H5：按固定头部实际渲染高度动态计算列表顶部偏移，避免首张卡片被遮挡
 	const { listTop, measureFixedHeader } = useFixedHeaderOffset(navHeight, techGate)
 
