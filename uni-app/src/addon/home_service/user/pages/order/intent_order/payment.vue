@@ -9,7 +9,7 @@
 				<view class="flex-1">
 					<view class="w-[100%] text-center border-box relative pb-[20rpx]"
 						:class="typeIndex == 0 ? 'active-style' : ''" @click="!isEditMode && chooseType(0)"
-						:style="{paddingTop:typeIndex == 0 ? '40rpx' : '20rpx',backgroundImage:typeIndex == 0 ? 'url(' + img('/addon/home_service/intent/bg-left.png') + ')' : ''}">
+						:style="{paddingTop:typeIndex == 0 ? '40rpx' : '20rpx',backgroundImage:typeIndex == 0 ? leftTabBg : ''}">
 						<text class="text-[28rpx] font-bold">技师报价</text>
 						<text class="block text-[22rpx] text-[var(--text-color-light6)] mt-[4rpx]">发圈描述，多报价选最优</text>
 					</view>
@@ -17,7 +17,7 @@
 				<view class="flex-1">
 					<view class="w-[100%] text-center border-box  pb-[20rpx] "
 						:class="typeIndex == 1 ? 'active-style' : ''" @click="!isEditMode && chooseType(1)"
-						:style="{paddingTop:typeIndex == 1 ? '40rpx' : '20rpx',backgroundImage:typeIndex == 1 ? 'url(' + img('/addon/home_service/intent/right-bg.png') + ')' : ''}">
+						:style="{paddingTop:typeIndex == 1 ? '40rpx' : '20rpx',backgroundImage:typeIndex == 1 ? rightTabBg : ''}">
 						<text class="text-[28rpx] font-bold">一口价</text>
 						<text class="block text-[22rpx] text-[var(--text-color-light6)] mt-[4rpx]">自定价格，技师抢单</text>
 					</view>
@@ -312,10 +312,30 @@
 	import { addIntent, getIntentConfig, getSpecialRequire, getIntentDetail, updateIntent } from '@/addon/home_service/user/api/intent'
 	import orderSelectTime from '@/addon/home_service/user/components/order-select-time/order-select-time'
 	import { uploadImage } from '@/app/api/system'
+	import useConfigStore from '@/stores/config'
 	const topTabarObj = topTabar()
 	let topTabbarData = topTabarObj.setTopTabbarParam({ title: '一键下单', topStatusBar: { textColor: '#333', rollBgColor: "#f6f6f6" } })
 	const typeIndex = ref(0)
 	import useMemberStore from '@/stores/member'
+
+	const intentTabPrimary = computed(() => {
+		const raw = String(useConfigStore().getThemeColor() || '')
+		const matched = raw.match(/--primary-color:\s*([^;]+)/)
+		return (matched && matched[1].trim()) || '#FF4D2D'
+	})
+	const tabBg = (side: 'left' | 'right') => {
+		const color = intentTabPrimary.value
+		const path = side === 'left'
+			? 'M2 80 L2 30 Q2 3 30 3 L306 3 Q324 3 331 18 L356 78'
+			: 'M52 78 L76 18 Q84 3 102 3 L378 3 Q406 3 406 30 L406 80'
+		const fill = side === 'left'
+			? 'M2 80 L2 30 Q2 3 30 3 L306 3 Q324 3 331 18 L356 78 L356 140 L2 140 Z'
+			: 'M52 78 L76 18 Q84 3 102 3 L378 3 Q406 3 406 30 L406 80 L406 140 L0 140 L0 80 Z'
+		const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 140" preserveAspectRatio="none"><path d="${fill}" fill="#ffffff"/><path d="${path}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/></svg>`
+		return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+	}
+	const leftTabBg = computed(() => tabBg('left'))
+	const rightTabBg = computed(() => tabBg('right'))
 	// 会员信息
 	const memberStore = useMemberStore()
 	const userInfo = computed(() => memberStore.info)

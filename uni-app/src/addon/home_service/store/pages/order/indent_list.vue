@@ -9,9 +9,14 @@
 			<view class="w-full h-[20rpx] bg-[var(--primary-color)]"></view>
 			<!-- #endif -->
 			<!-- 新任务标题 -->
-			<view class="flex justify-between">
-				<view class="flex flex-1">
-					<view class="w-[580rpx]">
+			<view class="flex justify-between items-center store-indent-tab-row">
+				<!-- #ifdef H5 -->
+				<view class="indent-back-btn" @click="leftCilick">
+					<text class="nc-iconfont nc-icon-zuoV6xx indent-back-btn__icon"></text>
+				</view>
+				<!-- #endif -->
+				<view class="flex flex-1 min-w-0">
+					<view class="w-full min-w-0 store-indent-tabs">
 						<u-tabs :list="statusList" lineColor="#fff" @change="changeStatusindex" :current="statusIndex" keyName="title" :lineWidth="30" :inactiveStyle="{color:'#efefef'}"
 							:activeStyle="{color:'#fff',fontWeight:'bold',borderColor:'#fff'}"></u-tabs>
 					</view>
@@ -273,6 +278,8 @@
 				</view>
 			</view>
 		</u-popup>
+		<view class="indent-list-bottom-space"></view>
+		<tabbar :value="-1"></tabbar>
 	</view>
 </template>
 
@@ -286,6 +293,7 @@
 	import useMescroll from '@/components/mescroll/hooks/useMescroll.js'
 	import { getMyIntentList,getIntentStatusList} from '@/addon/home_service/store/api/intent'
 	import { t } from '@/locale'
+	import tabbar from '@/addon/home_service/store/components/tabbar/tabbar.vue'
 	const { mescrollInit, downCallback, getMescroll } = useMescroll(onPageScroll, onReachBottom)
 	import { onLoad, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
 	const systemStore = useSystemStore()
@@ -447,10 +455,23 @@ const handleTypeClick = (idx : number) => {
 			mescroll.endErr()
 		})
 	}
-	const leftCilick = () =>{
-		uni.navigateBack({
-		    delta: 1 // 默认值是1，表示返回的页面层数
-		});
+	const leftCilick = () => {
+		const hall = '/addon/home_service/store/pages/index'
+		const pages = getCurrentPages()
+		if (pages.length > 1) {
+			const prev: any = pages[pages.length - 2]
+			const cur: any = pages[pages.length - 1]
+			const prevRoute = String(prev && (prev.route || prev.$page?.fullPath) || '').split('?')[0]
+			const curRoute = String(cur && (cur.route || cur.$page?.fullPath) || '').split('?')[0]
+			if (prevRoute && prevRoute !== curRoute) {
+				uni.navigateBack({
+					delta: 1,
+					fail: () => redirect({ url: hall, mode: 'reLaunch' })
+				})
+				return
+			}
+		}
+		redirect({ url: hall, mode: 'reLaunch' })
 	}
 </script>
 <style>
@@ -472,4 +493,39 @@ const handleTypeClick = (idx : number) => {
 </style>
 <style lang="scss">
 @import '@/addon/home_service/technician/style/index.scss';
+</style>
+<style scoped>
+.indent-back-btn {
+	width: 64rpx;
+	height: 64rpx;
+	margin-right: 4rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	position: relative;
+	z-index: 3;
+}
+.indent-back-btn__icon {
+	color: #fff;
+	font-size: 36rpx;
+	line-height: 1;
+}
+.indent-list-bottom-space {
+	height: 140rpx;
+}
+.mescroll-box {
+	padding-bottom: 140rpx;
+}
+</style>
+
+<style>
+.store-indent-tab-row { width: 100%; min-width: 0; }
+.store-indent-tabs .u-tabs__wrapper__nav__item {
+  padding-left: 10rpx !important;
+  padding-right: 10rpx !important;
+}
+.store-indent-tabs .u-tabs__wrapper__nav__item__text {
+  font-size: 26rpx !important;
+}
 </style>

@@ -1,5 +1,10 @@
 <template>
 	<view :style="themeColor()">
+		<!-- #ifdef H5 -->
+		<view class="hs-h5-back" @click="goH5Back">
+			<text class="nc-iconfont nc-icon-zuoV6xx hs-h5-back__icon"></text>
+		</view>
+		<!-- #endif -->
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
@@ -747,6 +752,25 @@
 
 		return parts.join("");
 	}
+
+	const goH5Back = () => {
+		const hall = '/addon/home_service/technician/pages/index'
+		const pages = getCurrentPages()
+		if (pages.length > 1) {
+			const prev: any = pages[pages.length - 2]
+			const cur: any = pages[pages.length - 1]
+			const prevRoute = String(prev && (prev.route || prev.$page?.fullPath) || '').split('?')[0]
+			const curRoute = String(cur && (cur.route || cur.$page?.fullPath) || '').split('?')[0]
+			if (prevRoute && prevRoute !== curRoute) {
+				uni.navigateBack({
+					delta: 1,
+					fail: () => redirect({ url: hall, mode: 'reLaunch' })
+				})
+				return
+			}
+		}
+		redirect({ url: hall, mode: 'reLaunch' })
+	}
 </script>
 
 <style lang="scss" scoped>
@@ -794,4 +818,26 @@
         width: 100%;
         height: 800rpx;
     }
+</style>
+
+<style scoped>
+.hs-h5-back {
+	position: fixed;
+	top: 16rpx;
+	left: 16rpx;
+	z-index: 1000;
+	width: 64rpx;
+	height: 64rpx;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.94);
+	box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.16);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.hs-h5-back__icon {
+	color: #333;
+	font-size: 36rpx;
+	line-height: 1;
+}
 </style>
