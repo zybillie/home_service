@@ -153,7 +153,7 @@
 								</view>
 								<view  class="flex flex-wrap" >
 									<view class="flex flex-wrap" v-if="item.special_require " v-for="(item,index) in item.special_require.split(',')">
-										<view class="mr-[15rpx] bg-[#EEF2FD] mt-[10rpx] text-[22rpx] p-[10rpx] rounded-[5rpx] text-[var(--technician-bg-one)]">
+										<view class="mr-[15rpx] bg-[#EEF2FD] mt-[10rpx] text-[22rpx] p-[10rpx] rounded-[5rpx] text-[var(--primary-color)]">
 											{{item}}
 										</view>
 									</view>
@@ -167,10 +167,10 @@
 
 					<view class="mt-[20rpx] mb-[10rpx]">
 						<button type=""
-								class="text-[28rpx] h-[80rpx] leading-[80rpx] font-bold text-white !bg-[var(--technician-bg-one)]"
+								class="text-[28rpx] h-[80rpx] leading-[80rpx] font-bold text-white !bg-[var(--primary-color)]"
 								@click.stop="grabOrderFn(item)" v-if="statusIndex == 0">{{t('getOrder')}}</button>
 						<button type=""
-								class="text-[28rpx] h-[80rpx] leading-[80rpx] font-bold text-white !bg-[var(--technician-bg-one)]"
+								class="text-[28rpx] h-[80rpx] leading-[80rpx] font-bold text-white !bg-[var(--primary-color)]"
 								@click.stop="grabOrderFn(item)" v-if="statusIndex == 1">提交报价</button>
 						<button type=""
 								class="text-[28rpx] h-[80rpx] leading-[80rpx] font-bold text-[#fff] !bg-[var(--primary-color)]"
@@ -239,7 +239,7 @@
 							{{t('reset')}}
 						</button>
 						<button type="default"
-								class="!w-[60%] !bg-[var(--technician-bg-one)] !text-[#fff] !rounded-[15rpx] leading-[80rpx] h-[80rpx] flex items-center justify-center text-[26rpx]"
+								class="!w-[60%] !bg-[var(--primary-color)] !text-[#fff] !rounded-[15rpx] leading-[80rpx] h-[80rpx] flex items-center justify-center text-[26rpx]"
 								@click="confirm">{{t('confrim')}}</button>
 					</view>
 				</view>
@@ -522,7 +522,7 @@
 	}
 
 	.activeStyle {
-		background: var(--technician-bg-one);
+		background: var(--primary-color);
 		color: #fff;
 	}
 

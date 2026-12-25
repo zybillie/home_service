@@ -96,7 +96,7 @@
 										{{detail.taker_address}}
 									</view>
 								</view>
-								<view class="flex flex-1 items-center justify-end text-[24rpx] text-[#004FFF]"
+								<view class="flex flex-1 items-center justify-end text-[24rpx] text-[var(--primary-color)]"
 									@click.stop="openMapNavigation(detail)">
 									导航<text class="iconfont iconarrow-right text-[22rpx]"></text>
 								</view>
@@ -148,7 +148,7 @@
 					</view>
 					<view  class="flex flex-wrap" >
 						<view class="flex flex-wrap" v-if="detail.special_require " v-for="(item,index) in detail.special_require.split(',')">
-							<view class="boder-style text-[var(--technician-bg-one)] bg-[#EEF2FD] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
+							<view class="boder-style text-[var(--primary-color)] bg-[#EEF2FD] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
 								{{item}}
 							</view>
 						</view>
@@ -185,7 +185,7 @@
 				<view
 					class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] z-index-999 fixed bottom-0 left-0 right-0 box-border">
 					<button hover-class="none" v-if="detail.type == 'bid'"
-						class=" !text-[#fff] !bg-[var(--technician-bg-one)] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
+						class=" !text-[#fff] !bg-[var(--primary-color)] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
 						@click="submitOrder(detail)" :class="{'opacity-50': btnDisabled}">提交报价
 					</button>
 					<button hover-class="none" v-else

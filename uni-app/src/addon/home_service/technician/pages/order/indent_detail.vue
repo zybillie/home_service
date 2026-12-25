@@ -72,10 +72,10 @@
 							  color: '#fff',
 							  backgroundColor: btnItem.key == 'grab_order' 
 							    ? 'var(--primary-color)' 
-							    : 'var(--technician-bg-one)',
+							    : 'var(--primary-color)',
 							  border: btnItem.key == 'grab_order' 
 							    ? 'none' 
-							    : '1px solid var(--technician-bg-one)'
+							    : '1px solid var(--primary-color)'
 							}" class="text-[26rpx] h-[70rpx] leading-[70rpx] flex items-center justify-center rounded-[10rpx] flex-1 mr-[20rpx]">
 							{{btnItem.name}}
 						</button>
@@ -272,7 +272,7 @@
 										{{detail.intent?.taker_address}}
 									</view>
 								</view>
-								<view class="flex flex-1 items-center justify-end text-[24rpx] text-[#004FFF]"
+								<view class="flex flex-1 items-center justify-end text-[24rpx] text-[var(--primary-color)]"
 									@click.stop="openMapNavigation(detail.intent)">
 									导航<text class="iconfont iconarrow-right text-[22rpx]"></text>
 								</view>
@@ -326,7 +326,7 @@
 						<view class="flex flex-wrap" v-if="detail.intent?.special_require "
 							v-for="(item,index) in detail.intent?.special_require.split(',')">
 							<view
-								class="boder-style text-[var(--technician-bg-one)] bg-[#EEF2FD] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
+								class="boder-style text-[var(--primary-color)] bg-[#EEF2FD] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
 								{{item}}
 							</view>
 						</view>

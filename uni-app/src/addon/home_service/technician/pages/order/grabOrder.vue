@@ -50,7 +50,7 @@
 						</view>
 						<text class="text-[26rpx] text-[#ff0000]">待接单</text>
 					</view>
-					<view class="text-[24rpx] text-[var(--technician-bg-one)]">
+					<view class="text-[24rpx] text-[var(--primary-color)]">
 						{{passedTime}}
 					</view>
 					<view
@@ -92,9 +92,9 @@
 								<view class="">
 									<view class="text-[30rpx] font-bold   leading-[50rpx]">
 										{{detail?.taker_name}} {{maskPhone(detail?.taker_mobile)}}
-										<image :src="img('/addon/home_service/technician/call-phone.png')"
-											@click="callPhone(detail?.taker_mobile)" class="w-[30rpx] ml-[5rpx]"
-											mode="widthFix"></image>
+										<theme-icon src="/addon/home_service/technician/call-phone.png"
+											@click="callPhone(detail?.taker_mobile)" klass="w-[30rpx] ml-[5rpx]"
+											mode="widthFix"></theme-icon>
 									</view>
 								</view>
 								<view class="flex justify-between items-center mt-[15rpx]">
@@ -110,7 +110,7 @@
 							</view>
 							<view>
 								<view
-									class="flex-1 flex items-center justify-end text-[26rpx] text-[var(--technician-bg-one)] w-[100rpx]"
+									class="flex-1 flex items-center justify-end text-[26rpx] text-[var(--primary-color)] w-[100rpx]"
 									@click.stop="openMapNavigation(detail)">
 									{{t('Navigation')}} <text class="iconfont iconarrow-right text-[26rpx]"></text>
 								</view>
@@ -189,7 +189,7 @@
 							class="flex justify-between text-[26rpx] border-top-[2rpx] border-[solid] border-[#f1f1f1] mt-[30rpx]">
 							<view>{{ t('onOrder') }}</view>
 							<view class="flex items-center">{{ detail.order_no }} <text @click="copy(detail?.order_no)"
-									class="text-[var(--technician-bg-one)] text-[26rpx] ml-[10rpx]">复制</text></view>
+									class="text-[var(--primary-color)] text-[26rpx] ml-[10rpx]">复制</text></view>
 						</view>
 						<view
 							class="flex justify-between text-[26rpx] border-top-[2rpx] border-[solid] border-[#f1f1f1] mt-[30rpx]">
@@ -213,7 +213,7 @@
 				<view
 					class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] fixed bottom-0 left-0 right-0 box-border">
 					<button hover-class="none"
-						class=" !text-[#fff] !bg-[var(--technician-bg-one)] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
+						class=" !text-[#fff] !bg-[var(--primary-color)] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
 						@click="submitOrder(detail)" :class="{'opacity-50': btnDisabled}">我要抢单
 					</button>
 				</view>
@@ -240,6 +240,7 @@
 </template>
 
 <script setup lang="ts">
+	import themeIcon from '@/addon/home_service/technician/components/theme-icon/theme-icon.vue'
 	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { ref, computed, onMounted, onUnmounted } from 'vue'
 	import { onLoad, onShow } from '@dcloudio/uni-app'
@@ -526,7 +527,7 @@
 		uni.showModal({
 			title: t('prompt'),
 			content: t('confirmCancelOrder'),
-			confirmColor: useConfigStore().themeColor['--technician-bg-one'],
+			confirmColor: useConfigStore().themeColor['--primary-color'],
 			success: (res) => {
 				if (res.confirm) {
 					cancelOrder(item.order_id).then((res) => {
@@ -545,7 +546,7 @@
 		uni.showModal({
 			title: t('prompt'),
 			content: t('confirmDeleteOrder'),
-			confirmColor: useConfigStore().themeColor['--technician-bg-one'],
+			confirmColor: useConfigStore().themeColor['--primary-color'],
 			success: (res) => {
 				if (res.confirm) {
 					deleteOrder(data.order_id).then((res) => {

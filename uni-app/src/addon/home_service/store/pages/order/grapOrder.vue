@@ -202,7 +202,7 @@
 				<view
 					class="py-[var(--top-m)] px-[var(--sidebar-m)] footer w-full bg-[#fff] fixed bottom-0 left-0 right-0 box-border">
 					<button hover-class="none"
-						class=" !text-[#111] !text-[#fff] !bg-[var(--primary-color)] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
+						class=" !text-[#ffffff] !bg-[var(--primary-color)] h-[80rpx] leading-[80rpx] rounded-[10rpx] text-[26rpx] font-500"
 						@click="submitOrder(detail)"
 						:class="{'opacity-50': btnDisabled}">我要抢单
 					</button>

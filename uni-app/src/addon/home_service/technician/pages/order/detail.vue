@@ -112,9 +112,9 @@
 								<view class="">
 									<view class="text-[30rpx] font-bold   leading-[50rpx]">
 										{{detail?.taker_name}} {{maskPhone(detail?.taker_mobile)}}
-										<image :src="img('/addon/home_service/technician/call-phone.png')"
-											@click="callPhone(detail?.taker_mobile)" class="w-[30rpx] ml-[5rpx]"
-											mode="widthFix"></image>
+										<theme-icon src="/addon/home_service/technician/call-phone.png"
+											@click="callPhone(detail?.taker_mobile)" klass="w-[30rpx] ml-[5rpx]"
+											mode="widthFix"></theme-icon>
 									</view>
 								</view>
 								<view class="flex justify-between items-center">
@@ -293,6 +293,7 @@
 </template>
 
 <script setup lang="ts">
+	import themeIcon from '@/addon/home_service/technician/components/theme-icon/theme-icon.vue'
 	import orderAdditionalGuide from '@/addon/home_service/components/order-additional-guide/order-additional-guide.vue'
 	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { ref, computed, onMounted, onUnmounted } from 'vue'

@@ -68,7 +68,7 @@
 	}
 	.nt-icon-text {
 		font-size: 64rpx;
-		color: #004fff;
+		color: var(--primary-color);
 	}
 	.nt-title {
 		font-size: 34rpx;
@@ -89,7 +89,7 @@
 		line-height: 84rpx;
 		text-align: center;
 		border-radius: 42rpx;
-		background: #004fff;
+		background: var(--primary-color);
 		color: #ffffff;
 		font-size: 30rpx;
 		font-weight: 500;
@@ -97,7 +97,7 @@
 	.nt-link {
 		margin-top: 28rpx;
 		font-size: 26rpx;
-		color: #004fff;
+		color: var(--primary-color);
 	}
 	.nt-link-muted {
 		color: #999999;

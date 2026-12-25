@@ -5,8 +5,8 @@
 	--store-bg-three:#00CB7A;
 	--store-bg-four:#E6E6E6;
 	// 技师端
-	--technician-bg-one:#004FFF;
-	--technician-bg-two:#FFCD00;
+	--technician-bg-one: var(--primary-color, #FF4D2D);
+	--technician-bg-two: var(--primary-color, #FF4D2D);
 	--technician-bg-little:#F3F8FF;
 	--technician-bg-three:#00CB7A;
 	--technician-bg-four:#111111;
@@ -17,8 +17,8 @@
 :global(page),
 :global(uni-page-body),
 :global(body) {
-	--technician-bg-one: #004FFF;
-	--technician-bg-two: #FFCD00;
+	--technician-bg-one: var(--primary-color, #FF4D2D);
+	--technician-bg-two: var(--primary-color, #FF4D2D);
 	--technician-bg-little: #F3F8FF;
 	--technician-bg-three: #00CB7A;
 	--technician-bg-four: #111111;

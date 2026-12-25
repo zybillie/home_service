@@ -137,8 +137,8 @@
 									<text class="mx-[10rpx]">
 										{{maskPhone(item.taker_mobile)}}
 									</text>
-									<image :src="img('/addon/home_service/technician/call-phone.png')"
-										class="w-[25rpx] h-[25rpx] ml-[5rpx]" mode="widthFix"></image>
+									<theme-icon src="/addon/home_service/technician/call-phone.png"
+										klass="w-[25rpx] h-[25rpx] ml-[5rpx]" mode="widthFix"></theme-icon>
 								</view>
 							</view>
 							<view class="">
@@ -158,7 +158,7 @@
 								</view>
 							</view>
 						</view>
-						<view class="flex-1 flex items-center justify-end text-[26rpx] text-[var(--technician-bg-one)]"
+						<view class="flex-1 flex items-center justify-end text-[26rpx] text-[var(--primary-color)]"
 							@click.stop="openMapNavigation(item)">
 							{{t('Navigation')}} <text class="iconfont iconarrow-right text-[26rpx]"></text>
 						</view>
@@ -169,7 +169,7 @@
 							<view>
 								<text class="text-[30rpx] font-bold">{{t('ProjectedRevenue')}}</text>
 								<text v-if="!item.store_id"
-									class="border-1 border-solid border-[var(--technician-bg-one)] text-[var(--technician-bg-one)] text-[22rpx] ml-[15rpx] rounded-[3rpx] px-[8rpx] leading-1">自抢</text>
+									class="border-1 border-solid border-[var(--primary-color)] text-[var(--primary-color)] text-[22rpx] ml-[15rpx] rounded-[3rpx] px-[8rpx] leading-1">自抢</text>
 							</view>
 							<view class="text-[24rpx] text-[#999999] mt-[10rpx]">
 								{{t('orderCommsion')}}￥{{item.technician_commission}}<text
@@ -188,17 +188,17 @@
 							class="text-[28rpx] h-[80rpx] leading-[80rpx] flex items-center justify-center rounded-[20rpx] "
 							:style="{
 							  backgroundColor: btnItem.key === 'action_depart' ||  btnItem.key === 'action_photo_taken'
-							    ? 'var(--technician-bg-two)' 
+							    ? 'var(--primary-color)' 
 							    : (btnItem.key === 'action_action_start')
-							      ? 'var(--technician-bg-one)' 
+							      ? 'var(--primary-color)' 
 							      : '',
-							  color: btnItem.key === 'action_action_start'
-							    ? 'white' 
+							  color: (btnItem.key === 'action_action_start' || btnItem.key === 'action_depart' || btnItem.key === 'action_photo_taken')
+							    ? '#ffffff' 
 							    : ''
 							}">
 							<block v-if="btnItem.key == 'action_depart'">
 								<image :src="img('/addon/home_service/technician/gouout.png')"
-									class="w-[30rpx] h-[30rpx] mr-[15rpx] block" mode="aspectFit">
+									class="w-[30rpx] h-[30rpx] mr-[15rpx] block tech-btn-icon-white" mode="aspectFit">
 								</image> {{t('confirmGoOut')}}
 							</block>
 							<block v-else-if="btnItem.key == 'action_action_start'">
@@ -208,7 +208,7 @@
 							</block>
 							<block v-else-if="btnItem.key == 'action_photo_taken'">
 								<image :src="img('/addon/home_service/technician/zhaoxiangji.png')"
-									class="w-[30rpx] h-[30rpx] mr-[15rpx] block" mode="aspectFit">
+									class="w-[30rpx] h-[30rpx] mr-[15rpx] block tech-btn-icon-white" mode="aspectFit">
 								</image> {{t('callCard')}}
 							</block>
 						</button>
@@ -218,13 +218,13 @@
 						<button v-for="(btnItem,btnIndex) in item.order_status_info.action" :key="btnIndex"
 							@click.stop="handleOrderAction(item, btnItem.key)"
 							:style="{
-							  color: btnItem.key == 'action_save_check' ? 'white' : 'initial',
+							  color: btnItem.key == 'action_save_check' ? '#ffffff' : 'var(--primary-color)',
 							  backgroundColor: btnItem.key == 'action_save_check' 
-							    ? 'var(--technician-bg-one)' 
+							    ? 'var(--primary-color)' 
 							    : 'var(--primary-color-light)',
 							  border: btnItem.key == 'action_save_check' 
 							    ? 'none' 
-							    : '1px solid var(--technician-bg-one)'
+							    : '1px solid var(--primary-color)'
 							}"
 							class="text-[26rpx] h-[80rpx] leading-[80rpx] flex items-center justify-center rounded-[20rpx] flex-1 mx-[10rpx]">
 							{{btnItem.name}}
@@ -250,6 +250,7 @@
 </template>
 
 <script setup lang="ts">
+	import themeIcon from '@/addon/home_service/technician/components/theme-icon/theme-icon.vue'
 	import orderServiceMode from '@/addon/home_service/components/order-service-mode/order-service-mode.vue'
 	import { img, redirect, getToken } from '@/utils/common'
 	import OrderMethods from '@/addon/home_service/technician/pages/order/js/orderMethods';
@@ -473,6 +474,11 @@
 	}
 </script>
 <style>
+	/* 主题色按钮上的深色图标反白 */
+	.tech-btn-icon-white,
+	.tech-btn-icon-white img {
+		filter: brightness(0) invert(1);
+	}
 	.boder-bottom {
 		border-bottom: 4rpx solid #ffffff;
 	}

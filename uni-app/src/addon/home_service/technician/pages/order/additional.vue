@@ -1,9 +1,10 @@
 <template>
 	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden component-class" :style="themeColor()">
+	<view class="bg-[var(--page-bg-color)] min-h-screen overflow-hidden">
 		<!-- #ifdef MP-WEIXIN || APP-PLUS -->
 		<top-tabbar :data="topTabbarData" scrollBool="1" :isBack="true" />
 		<!-- #endif -->
-		<u-tabs :list="orderStatus" @click="click" keyName="label" @change="changeTabs"></u-tabs>
+		<u-tabs :list="orderStatus" @click="click" keyName="label" @change="changeTabs" lineColor="var(--primary-color)" :activeStyle="{ color: 'var(--primary-color)', fontWeight: 'bold' }"></u-tabs>
 		<!-- 按服务模式区分的增项提示 -->
 		<view v-if="modeInfo.name" class="hs-additional-mode m-[25rpx] mb-0 p-[24rpx] rounded-lg" :class="modeInfo.isQuote ? 'is-quote' : 'is-fixed'">
 			<view class="flex items-center">
@@ -91,7 +92,7 @@
 				<view class="flex py-[25rpx] justify-between">
 					<view class="flex items-center">
 						<view
-							class="w-[10rpx] h-[40rpx] rounded-tr-[15rpx] rounded-br-[15rpx] bg-[var(--technician-bg-one)] mr-[25rpx]">
+							class="w-[10rpx] h-[40rpx] rounded-tr-[15rpx] rounded-br-[15rpx] bg-[var(--primary-color)] mr-[25rpx]">
 						</view>
 						<view class="text-[26rpx]">
 							<view class="text-[30rpx] font-bold">可添加服务</view>
@@ -136,7 +137,7 @@
 				<view class="flex py-[25rpx] justify-between">
 					<view class="flex items-center">
 						<view
-							class="w-[10rpx] h-[40rpx] rounded-tr-[15rpx] rounded-br-[15rpx] bg-[var(--technician-bg-one)] mr-[25rpx]">
+							class="w-[10rpx] h-[40rpx] rounded-tr-[15rpx] rounded-br-[15rpx] bg-[var(--primary-color)] mr-[25rpx]">
 						</view>
 						<view class="text-[26rpx]">
 							<view class="text-[30rpx] font-bold">服务费用</view>
@@ -173,6 +174,7 @@
 		</view>
 	</view>
 	<loading-page :loading="loading"></loading-page>
+	</view>
 </template>
 
 <script setup lang="ts">

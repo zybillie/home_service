@@ -151,9 +151,9 @@
 							<view class="">
 								<view class="text-[30rpx] font-bold   leading-[50rpx]">
 									{{item.intent?.taker_name}} {{maskPhone(item.intent?.taker_mobile)}}
-									<image :src="img('/addon/home_service/technician/call-phone.png')"
-										@click.stop="callPhone(item.intent?.taker_mobile)" class="w-[30rpx] ml-[5rpx]"
-										mode="widthFix"></image>
+									<theme-icon src="/addon/home_service/technician/call-phone.png"
+										@click.stop="callPhone(item.intent?.taker_mobile)" klass="w-[30rpx] ml-[5rpx]"
+										mode="widthFix"></theme-icon>
 								</view>
 							</view>
 							<view class="">
@@ -172,7 +172,7 @@
 									</view>
 									<view>
 										<view
-											class="flex-1 flex items-center justify-end text-[26rpx] text-[var(--technician-bg-one)] w-[100rpx]"
+											class="flex-1 flex items-center justify-end text-[26rpx] text-[var(--primary-color)] w-[100rpx]"
 											@click.stop="openMapNavigation(item.intent)">
 											导航 <text class="iconfont iconarrow-right text-[26rpx]"></text>
 										</view>
@@ -185,7 +185,7 @@
 								</view>
 								<view  class="flex flex-wrap w-[400rpx]" >
 									<view class="flex flex-wrap" v-if="item.intent?.special_require " v-for="(item,index) in item.intent?.special_require.split(',')" :key="index"> 
-										<view class="mr-[15rpx] bg-[#EEF2FD] mt-[10rpx] text-[22rpx] p-[10rpx] rounded-[5rpx] text-[var(--technician-bg-one)]">
+										<view class="mr-[15rpx] bg-[#EEF2FD] mt-[10rpx] text-[22rpx] p-[10rpx] rounded-[5rpx] text-[var(--primary-color)]">
 											{{item}}
 										</view>
 									</view>
@@ -202,10 +202,10 @@
 							  color: '#fff',
 							  backgroundColor: btnItem.key == 'grab_order' 
 							    ? 'var(--primary-color)' 
-							    : 'var(--technician-bg-one)',
+							    : 'var(--primary-color)',
 							  border: btnItem.key == 'grab_order' 
 							    ? 'none' 
-							    : '1px solid var(--technician-bg-one)'
+							    : '1px solid var(--primary-color)'
 							}" class="text-[26rpx] h-[70rpx] leading-[70rpx] flex items-center justify-center rounded-[10rpx] flex-1 mr-[20rpx]">
 							{{btnItem.name}}
 						</button>
@@ -275,7 +275,7 @@
 							class="block w-[30rpx] pb-[4rpx] h-[30rpx] mr-[10rpx]" mode="aspectFit"></image>
 						{{t('reset')}}
 					</button>
-					<button type="default" class="!w-[60%] !bg-[var(--technician-bg-one)] !text-[#fff] !rounded-[15rpx] leading-[80rpx] h-[80rpx] flex items-center justify-center text-[26rpx]" @click="confirm">{{t('confrim')}}</button>
+					<button type="default" class="!w-[60%] !bg-[var(--primary-color)] !text-[#fff] !rounded-[15rpx] leading-[80rpx] h-[80rpx] flex items-center justify-center text-[26rpx]" @click="confirm">{{t('confrim')}}</button>
 				</view>
 			</view>
 		</u-popup>
@@ -283,6 +283,7 @@
 </template>
 
 <script setup lang="ts">
+	import themeIcon from '@/addon/home_service/technician/components/theme-icon/theme-icon.vue'
 	import { img, redirect, getToken ,timeStampTurnTime} from '@/utils/common'
 	import { ref, computed, onMounted } from 'vue'
 	import { useFixedHeaderOffset } from '@/addon/home_service/technician/hooks/useFixedHeaderOffset'
@@ -468,7 +469,7 @@ const handleTypeClick = (idx : number) => {
 		border-bottom: 4rpx solid #ffffff;
 	}
 	.activeStyle{
-		background: var(--technician-bg-one);
+		background: var(--primary-color);
 		color: #fff;
 	}
 	.mp-border{
