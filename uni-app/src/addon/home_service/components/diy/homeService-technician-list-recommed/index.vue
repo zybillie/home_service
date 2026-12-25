@@ -159,7 +159,7 @@
 	import { ref, computed, watch, onMounted } from 'vue';
 	import useDiyStore from '@/app/stores/diy';
 	import { getTechnicianList } from '@/addon/home_service/api/diy';
-	import { img, redirect } from '@/utils/common';
+	import { img, redirect, getToken } from '@/utils/common';
 	import useSystemStore from '@/stores/system';
 	const systemStore = useSystemStore()
 	const props = defineProps(['component', 'index']);
@@ -200,8 +200,11 @@
 			calculate_address_array:JSON.stringify(systemStore.diyAddressInfo),
 			order:diyComponent.value?.source
 		}
+		if (!getToken()) return
 		getTechnicianList(data).then((res) => {
 			goodsList.value = res.data.data;
+		}).catch(() => {
+		    // 未登录或接口异常时静默兜底，避免未捕获的 Promise rejection
 		});
 	}
 	onMounted(() => {
