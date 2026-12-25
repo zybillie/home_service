@@ -41,7 +41,7 @@
 								</text>
 								<text class="text-[24rpx] text-[#666]">{{technician.age}}岁</text>
 							</view>
-							<view class="flex items-center text-[26rpx]">
+							<view class="flex items-center text-[26rpx]" v-if="hasDistance(technician.distance)">
 								{{technician.distance}}km
 							</view>
 						</view>
@@ -188,6 +188,13 @@
 			price: '100.00'
 		},
 	])
+	// 距离为空 / null / undefined / '' / NaN 时不渲染距离（避免裸露 km）
+	const hasDistance = (d: any) => {
+		if (d === null || d === undefined) return false;
+		if (typeof d === 'string' && d.trim() === '') return false;
+		const n = Number(d);
+		return Number.isFinite(n);
+	};
 	const goodsList = ref<Array<any>>([]);
 	const getGoodsListFn = () => {
 		let data = {

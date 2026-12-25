@@ -147,12 +147,8 @@
 						<button v-for="(btnItem,btnIndex) in item.grab_status_info?.action" :key="btnIndex"
 							@click.stop="handleOrderAction(item, btnItem.key)" :style="{
 							  color: '#fff',
-							  backgroundColor: btnItem.key == 'grab_order' 
-							    ? 'var(--primary-color)' 
-							    : 'var(--technician-bg-one)',
-							  border: btnItem.key == 'grab_order' 
-							    ? 'none' 
-							    : '1px solid var(--technician-bg-one)'
+							backgroundColor: 'var(--primary-color)',
+							border: 'none'
 							}" class="text-[26rpx] h-[70rpx] leading-[70rpx] flex items-center justify-center rounded-[10rpx] flex-1 mr-[20rpx]">
 							{{btnItem.name}}
 						</button>

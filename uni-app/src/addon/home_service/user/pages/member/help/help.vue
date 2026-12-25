@@ -90,7 +90,7 @@
 			<!-- 联系客服按钮 -->
 			<view class="mt-[40rpx] mb-[60rpx]">
 				<button
-					class=" h-[88rpx] rounded-full flex items-center justify-center text-[30rpx] font-medium mx-auto border border-gray-200 bg-white text-[#004FFF]"
+					class=" h-[88rpx] rounded-full flex items-center justify-center text-[30rpx] font-medium mx-auto border border-gray-200 bg-white text-[var(--primary-color)]"
 					@click="redirect({ url: '/app/pages/member/contact' })">
 					<image class="w-[40rpx] h-[40rpx] mr-[12rpx]" :src="img('addon/home_service/technician/phone.png')"
 						@error="handleImageError($event, 'phone')" />
@@ -132,11 +132,6 @@
 	})
 
 	// 主题颜色计算
-	const themeColor = () => {
-		return {
-			'--primary-color': '#4a6bff'
-		}
-	}
 
 	// 跳转到问题详情
 	const redirectToProblemDetail = (helpId : number) => {

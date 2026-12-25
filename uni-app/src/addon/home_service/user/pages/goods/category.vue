@@ -22,7 +22,8 @@
 
 			<!-- 一级分类横排 5 列图标 + 展开 -->
 			<view v-if="catConfig.show_top_level_bar !== false" class="wsf-cat-l1-wrap">
-				<scroll-view scroll-x="true" class="wsf-cat-l1-scroll" :show-scrollbar="false">
+				<view class="wsf-cat-l1-col">
+					<scroll-view scroll-x="true" class="wsf-cat-l1-scroll" :show-scrollbar="false">
 					<view class="wsf-cat-l1-row">
 						<view
 							v-for="(item, idx) in wsfL1List"
@@ -40,6 +41,7 @@
 						</view>
 					</view>
 				</scroll-view>
+				</view>
 				<view class="wsf-cat-expand-btn" @click="showWsfAllCats = !showWsfAllCats">
 					<text class="wsf-cat-expand-btn__text">展</text>
 					<text class="wsf-cat-expand-btn__text">开</text>
@@ -1318,22 +1320,38 @@
 }
 .wsf-cat-l1-wrap {
 	display: flex;
+	flex-direction: row;
 	align-items: center;
+	position: relative;
+	overflow: hidden;
+}
+/* 左列：横向滚动一级分类，独立占位，不与右侧「展开」重叠 */
+.wsf-cat-l1-col {
+	flex: 1 1 0%;
+	min-width: 0;
+	width: 0;
+	overflow: hidden;
 	position: relative;
 }
 .wsf-cat-l1-scroll {
-	flex: 1;
+	display: block;
 	white-space: nowrap;
-	width: 0;
+	width: 100%;
 	min-width: 0;
-	padding-right: 8rpx;
 	box-sizing: border-box;
 	overflow: hidden;
+}
+.wsf-cat-l1-col :deep(.uni-scroll-view) {
+	overflow: hidden !important;
+}
+.wsf-cat-l1-col :deep(.uni-scroll-view .uni-scroll-view) {
+	overflow-x: auto !important;
+	overflow-y: hidden !important;
 }
 .wsf-cat-l1-row {
 	display: inline-flex;
 	align-items: flex-start;
-	gap: 6rpx;
+	gap: 16rpx;
 	padding-right: 20rpx;
 }
 .wsf-cat-l1-item {
