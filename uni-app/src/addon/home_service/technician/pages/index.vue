@@ -13,13 +13,13 @@
 			<!-- 新任务标题 -->
 			<view class="flex justify-between items-center tech-tab-row">
 				<view class="flex flex-1 min-w-0 tech-tab-left">
-					<view class="text-[#efefef] leading-[70rpx] text-[28rpx] mr-[40rpx] relative whitespace-nowrap tech-tab-item"
+					<view class="text-[#efefef] leading-[70rpx] text-[28rpx] mr-[28rpx] relative whitespace-nowrap tech-tab-item"
 						  @click="changeStatusindex(index)" :class="statusIndex == index ? 'active-style' : ''"
 						  v-for="(item,index) in statusList" :key="index">
 						{{item.title}}
-						<!-- <text
-							class="text-[18rpx] w-[30rpx] h-[30rpx]  leading-[1] flex items-center justify-center top-[5rpx] right-[-25rpx] text-[#fff] bg-[#ff0000] absolute font-400 rounded-[50%]"
-							v-if="item.count">{{item.count}}</text> -->
+						<text
+							class="tech-tab-badge"
+							v-if="item.count > 0">{{ item.count > 99 ? '99+' : item.count }}</text>
 					</view>
 				</view>
 				<view class="flex items-center flex-shrink-0 tech-tab-right">
@@ -72,7 +72,7 @@
 						<view v-else>
 							<view >
 								<view class="text-[26rpx]" v-if="item.type == 'bid'" :class="[{'text-[#FF0000]':item.status == 'bidding'},{'text-[#999]':item.status == 'close'},
-									{'text-[#00B815]':item.status == 'signed'},{'text-[#999999]':item.status == 'cancel'}]">
+									{'text-[var(--primary-color)]':item.status == 'signed'},{'text-[#999999]':item.status == 'cancel'}]">
 									{{item.status_name}}
 								</view>
 								<view class="text-[26rpx] flex items-center" v-else >
@@ -153,7 +153,7 @@
 								</view>
 								<view  class="flex flex-wrap" >
 									<view class="flex flex-wrap" v-if="item.special_require " v-for="(item,index) in item.special_require.split(',')">
-										<view class="mr-[15rpx] bg-[#EEF2FD] mt-[10rpx] text-[22rpx] p-[10rpx] rounded-[5rpx] text-[var(--primary-color)]">
+										<view class="mr-[15rpx] bg-[var(--primary-color-light,#f6f6f6)] mt-[10rpx] text-[22rpx] p-[10rpx] rounded-[5rpx] text-[var(--primary-color)]">
 											{{item}}
 										</view>
 									</view>
@@ -289,10 +289,54 @@
 	const onChange = (e : any, index) => {
 		orderList.value[index].timeData = e
 	}
-	const getGrapStatusFn = () =>{
-		getGrapStatus().then((res)=>{
-			console.log(res)
-		}).catch(() => {})
+	const readTotal = (node : any) => {
+		if (node === null || node === undefined || node === '') return null
+		if (typeof node === 'number' || typeof node === 'string') {
+			const n = Number(node)
+			return Number.isFinite(n) ? n : null
+		}
+		if (typeof node === 'object' && node.total !== undefined && node.total !== null && node.total !== '') {
+			const n = Number(node.total)
+			return Number.isFinite(n) ? n : null
+		}
+		return null
+	}
+	const pickStatusTotal = (data : any, key : string) => {
+		if (!data) return null
+		if (Array.isArray(data)) {
+			const hit = data.find((row : any) => String(row?.status || '') === key)
+			return readTotal(hit)
+		}
+		if (data[key] !== undefined) return readTotal(data[key])
+		if (data[key + '_total'] !== undefined) return readTotal(data[key + '_total'])
+		return null
+	}
+	const applyTabCount = (index : number, total : number | null) => {
+		statusList.value[index].count = total && total > 0 ? total : 0
+	}
+	const loadTabTotalFromList = (index : number, type : string) => {
+		return getIntentList({ page: 1, limit: 1, type }).then((res : any) => {
+			const total = Number(res?.data?.total)
+			applyTabCount(index, Number.isFinite(total) ? total : 0)
+		}).catch(() => {
+			applyTabCount(index, 0)
+		})
+	}
+	const getGrapStatusFn = () => {
+		getGrapStatus().then((res : any) => {
+			const data = res?.data
+			const bid = pickStatusTotal(data, 'bidding')
+			const grab = pickStatusTotal(data, 'grabbing')
+			const jobs : Promise<any>[] = []
+			if (bid === null) jobs.push(loadTabTotalFromList(1, 'bid'))
+			else applyTabCount(1, bid)
+			if (grab === null) jobs.push(loadTabTotalFromList(2, 'buy'))
+			else applyTabCount(2, grab)
+			return Promise.all(jobs)
+		}).catch(() => {
+			applyTabCount(1, 0)
+			applyTabCount(2, 0)
+		})
 	}
 	const statusList = ref([
 		{
@@ -301,11 +345,11 @@
 		},
 		{
 			title: '可报价',
-			count: 5
+			count: 0
 		},
 		{
 			title: '可抢单',
-			count: 15
+			count: 0
 		}
 	])
 	const statusIndex = ref(0)
@@ -578,5 +622,23 @@
 			margin-right: 10rpx !important;
 			margin-left: 10rpx !important;
 		}
+	}
+
+	.tech-tab-badge {
+		display: inline-block;
+		vertical-align: top;
+		margin-left: 6rpx;
+		margin-top: 8rpx;
+		min-width: 28rpx;
+		height: 28rpx;
+		padding: 0 6rpx;
+		line-height: 28rpx;
+		text-align: center;
+		font-size: 18rpx;
+		font-weight: 400;
+		color: #fff;
+		background: #ff3b30;
+		border-radius: 16rpx;
+		box-sizing: border-box;
 	}
 </style>

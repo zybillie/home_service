@@ -326,7 +326,7 @@
 						<view class="flex flex-wrap" v-if="detail.intent?.special_require "
 							v-for="(item,index) in detail.intent?.special_require.split(',')">
 							<view
-								class="boder-style text-[var(--primary-color)] bg-[#EEF2FD] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
+								class="boder-style text-[var(--primary-color)] bg-[var(--primary-color-light,#f6f6f6)] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
 								{{item}}
 							</view>
 						</view>

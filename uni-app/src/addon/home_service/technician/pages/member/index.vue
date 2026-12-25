@@ -198,7 +198,7 @@
 		                       class="block w-[44rpx] h-[44rpx]" mode="aspectFit"></image>
 		            </view>
 		            <view class="text-[26rpx] mt-[18rpx] text-center">
-		                一键下单
+		                我的报价单
 		            </view>
 		        </view>
 		        <view class="flex flex-col items-center justify-center w-1/4 mb-[20rpx] ml-[40rpx]" v-if="isShowFareInfo.open_technician_fare" @click="redirect({url:'/addon/home_service/technician/pages/member/fare/fare'})">

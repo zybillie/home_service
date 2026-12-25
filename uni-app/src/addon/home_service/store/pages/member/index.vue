@@ -73,7 +73,7 @@
 							class="block w-[60rpx] h-[60rpx] mr-[10rpx]" mode="aspectFit"></image>
 					</view>
 					<view class="text-[26rpx] mt-[20rpx]">
-						一键下单
+						门店报价单
 					</view>
 				</view>
 			</view>

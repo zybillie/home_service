@@ -46,7 +46,7 @@
 						</view>
 						<view >
 							<view class="text-[26rpx]" v-if="detail.type == 'bid'" :class="[{'text-[#FF0000]':detail.status == 'bidding'},{'text-[#999]':detail.status == 'close'},
-								{'text-[#00B815]':detail.status == 'signed'},{'text-[#999999]':detail.status == 'cancel'}]">
+								{'text-[var(--primary-color)]':detail.status == 'signed'},{'text-[#999999]':detail.status == 'cancel'}]">
 								{{detail.status_name}}
 							</view>
 							<view class="text-[26rpx] flex items-center" v-else >
@@ -148,7 +148,7 @@
 					</view>
 					<view  class="flex flex-wrap" >
 						<view class="flex flex-wrap" v-if="detail.special_require " v-for="(item,index) in detail.special_require.split(',')">
-							<view class="boder-style text-[var(--primary-color)] bg-[#EEF2FD] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
+							<view class="boder-style text-[var(--primary-color)] bg-[var(--primary-color-light,#f6f6f6)] text-[24rpx] rounded-[8rpx] px-[15rpx] py-[10rpx] mr-[15rpx] mt-[15rpx]">
 								{{item}}
 							</view>
 						</view>

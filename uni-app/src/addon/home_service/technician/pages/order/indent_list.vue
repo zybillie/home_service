@@ -1,5 +1,5 @@
 <template>
-	<view class="bg-[#f6f6f6]">
+	<view class="bg-[#f6f6f6]" :style="themeColor()">
 		<!-- #ifdef MP-WEIXIN -->
 		<u-navbar title="一键下单" bgColor="var(--primary-color)" :placeholder="true" :titleStyle="{ color:'#fff'}" leftIconColor="#fff" @leftClick="leftCilick">
 		</u-navbar>
@@ -36,7 +36,7 @@
 					<view class="flex justify-between items-center">
 						<view class="flex items-center">
 							<view
-								class="flex items-center mr-[15rpx] bg-[#223fff] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
+								class="flex items-center mr-[15rpx] bg-[var(--primary-color)] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
 								v-if="item.status_info?.status == 'bidding'">
 								竞价中
 							</view>
@@ -51,7 +51,7 @@
 								已关闭
 							</view>
 							<view
-								class="flex items-center mr-[15rpx] bg-[#00B815] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
+								class="flex items-center mr-[15rpx] bg-[var(--primary-color)] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
 								v-if="item.status_info?.status == 'signed'">
 								已签约
 							</view>
@@ -61,7 +61,7 @@
 								已取消
 							</view>
 							<view
-								class="flex items-center mr-[15rpx] bg-[#3e9906] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
+								class="flex items-center mr-[15rpx] bg-[var(--primary-color)] text-[#fff] rounded-[5rpx] leading-[1] text-[20rpx] px-[8rpx] py-[8rpx]"
 								v-if="item.status_info?.status == 'wait_pay'">
 								待支付
 							</view>
@@ -185,7 +185,7 @@
 								</view>
 								<view  class="flex flex-wrap w-[400rpx]" >
 									<view class="flex flex-wrap" v-if="item.intent?.special_require " v-for="(item,index) in item.intent?.special_require.split(',')" :key="index"> 
-										<view class="mr-[15rpx] bg-[#EEF2FD] mt-[10rpx] text-[22rpx] p-[10rpx] rounded-[5rpx] text-[var(--primary-color)]">
+										<view class="mr-[15rpx] bg-[var(--primary-color-light,#f6f6f6)] mt-[10rpx] text-[22rpx] p-[10rpx] rounded-[5rpx] text-[var(--primary-color)]">
 											{{item}}
 										</view>
 									</view>
